@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>年年的学习角 · 今日任务</title>
+<link rel="stylesheet" href="assets/duo.css?v=1218">
+<link rel="stylesheet" href="assets/duo-art.css?v=1218">
+<link rel="stylesheet" href="assets/home.css?v=1218">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="年年学习角">
+<script src="assets/pwa.js" defer></script>
+</head>
+<body>
+
+<!-- ============ 图标精灵 ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-flame" viewBox="0 0 24 24">
+    <path d="M12.6 22c4.1 0 6.9-2.7 6.9-6.4 0-4-3-6.3-4.6-8.6C13.3 5 12.9 3.2 12.9 2c0 0-3 1.8-3.6 5.3-.3 1.7.2 3 .2 3S8.4 9 7.2 10.5C5.9 12.1 5.2 13.8 5.2 15.6 5.2 19.3 8.2 22 12.6 22Z" fill="#ff9600"/>
+    <path d="M12.2 21.7c2 0 3.4-1.4 3.4-3.3 0-2-1.5-3.2-2.3-4.4-.6-.9-.8-1.8-.8-2.4 0 0-1.6 1-1.9 2.8-.1.9.1 1.6.1 1.6s-.6-.6-1.2.2c-.7.8-1.1 1.7-1.1 2.6 0 1.9 1.6 2.9 3.8 2.9Z" fill="#ffc800"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24">
+    <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z" fill="#ffc800"/>
+  </symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24">
+    <path d="M4 8h9M17 8h3M4 16h3M11 16h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <circle cx="15" cy="8" r="2.6" stroke="currentColor" stroke-width="2.2" fill="none"/>
+    <circle cx="9" cy="16" r="2.6" stroke="currentColor" stroke-width="2.2" fill="none"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24">
+    <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  <symbol id="i-target" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.2" fill="none"/>
+    <circle cx="12" cy="12" r="3" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-user" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="2.2" fill="none"/>
+    <path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="2.2" fill="none"/>
+    <path d="M12 7.6V12l3 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="M4.5 12.6l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24">
+    <path d="M7 4h10v4.5a5 5 0 0 1-10 0V4Z" fill="currentColor"/>
+    <path d="M7 5.5H4.6a1 1 0 0 0-1 1c0 2.4 1.6 4 4 4M17 5.5h2.4a1 1 0 0 1 1 1c0 2.4-1.6 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M12 13.5v4M8 20.5h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24">
+    <path d="M12 21v-7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path d="M12 13.5C8 13.5 5 10.6 5 7c3.9 0 7 2.9 7 6.5Z" fill="currentColor"/>
+    <path d="M12 13.5c4 0 7-2.9 7-6.5-3.9 0-7 2.9-7 6.5Z" fill="currentColor" opacity=".65"/>
+  </symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24">
+    <path d="M5 9.5h3L13 5v14L8 14.5H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z" fill="currentColor"/>
+    <path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24">
+    <path d="M5 9.5h3L13 5v14L8 14.5H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z" fill="currentColor"/>
+    <path d="M16.5 9.5l4 5M20.5 9.5l-4 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="i-save" viewBox="0 0 24 24">
+    <path d="M12 4v10M8 10.5l4 4 4-4M5 19h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  <symbol id="i-load" viewBox="0 0 24 24">
+    <path d="M12 15V5M8 8.5l4-4 4 4M5 19h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 24 24">
+    <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13ZM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5A1.5 1.5 0 0 0 20 18.5v-13Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24">
+    <path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<!-- ============ 顶栏 ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg style="color:#fff"><use href="#i-sprout"/></svg></span>
+      <span class="brand-name" id="brandName">年年的学习角</span>
+    </a>
+    <div class="topbar-right">
+      <div class="stat" title="连续学习天数">
+        <svg><use href="#i-flame"/></svg><span id="statStreak">0</span><small>天</small>
+      </div>
+      <div class="stat" title="累计小星星">
+        <svg><use href="#i-star"/></svg><span id="statStars">0</span>
+      </div>
+      <button class="icon-btn" id="btnSound" title="声音开关" aria-label="声音开关">
+        <svg id="soundIco"><use href="#i-volume"/></svg>
+      </button>
+      <a class="icon-btn" href="家长设置.html" title="家长设置" aria-label="家长设置">
+        <svg><use href="#i-gear"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="hx-shell">
+
+  <!-- ================= HERO：左文右插画，紧凑 ================= -->
+  <section class="hx-hero">
+    <div class="hx-hero-txt">
+      <span class="hx-chip">
+        <span class="hx-chip-dot"><svg><use href="#i-flame"/></svg></span>
+        连续 <b id="hxChipDay">0</b> 天 · 加把劲
+      </span>
+      <h1 id="heroTitle"></h1>
+      <p class="hx-hero-sub" id="heroSub"></p>
+      <div class="hx-hero-acts">
+        <button class="hx-btn" id="hxStart">
+          <svg><use href="#i-play"/></svg><span id="hxStartTxt">开始第一关</span>
+        </button>
+        <button class="hx-btn ghost" id="hxPathGo">看看今天五关</button>
+      </div>
+    </div>
+
+    <div class="hx-cluster" aria-hidden="true">
+      <div class="hx-cluster-main" data-illu="mascot"></div>
+      <div class="hx-float q1" style="left:2%;top:6%;width:56px;height:56px" data-illu="obj-books"></div>
+      <div class="hx-float q2" style="right:4%;top:0;width:52px;height:52px" data-illu="obj-abacus"></div>
+      <div class="hx-float q3" style="left:-2%;top:44%;width:46px;height:46px" data-illu="obj-bubble"></div>
+      <div class="hx-float q4" style="right:2%;top:42%;width:48px;height:48px" data-illu="obj-drum"></div>
+      <div class="hx-float q2" style="left:15%;bottom:-3%;width:44px;height:44px" data-illu="obj-ball"></div>
+    </div>
+  </section>
+
+  <!-- ================= 绿色进度带：整块圆角绿底，白卡浮在中间 ================= -->
+  <div class="hx-band">
+    <div class="hx-band-in">
+      <section class="hx-goal" id="hxGoal">
+        <div class="hx-ring" id="goalRing" style="--hxp:0">
+          <div class="hx-ring-in">
+            <b id="goalCount">0</b><span id="goalTotal">/5</span>
+          </div>
+        </div>
+        <div class="hx-goal-mid">
+          <div class="hx-goal-top">
+            <b>今天的任务</b>
+            <span class="hx-goal-hint" id="goalHint">还没开始</span>
+          </div>
+          <div class="hx-goal-bar"><i id="goalBar"></i></div>
+          <div class="hx-goal-foot">
+            <span>走完五关，点亮今天的奖杯</span>
+            <span id="goalMin">0 / 40 分钟</span>
+          </div>
+        </div>
+        <div class="hx-goal-right">
+          <span class="hx-goal-pill star"><svg><use href="#i-star"/></svg><span id="hxTodayStars">+0</span></span>
+          <span class="hx-goal-pill"><svg><use href="#i-clock"/></svg><span id="hxLeftMin">40</span> 分钟</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= 今日五关：一屏内的大卡片 ================= -->
+  <section class="hx-missions" id="missions">
+    <div class="hx-sec-head">
+      <span class="hx-sec-ico"><svg><use href="#i-sprout"/></svg></span>
+      <div class="hx-sec-txt">
+        <div class="hx-sec-kicker" id="unitKicker">今日关卡</div>
+        <div class="hx-sec-title">今天的五关</div>
+      </div>
+      <span class="hx-sec-count" id="unitRight">0/5</span>
+      <button class="hx-trophy" id="trophyChip" aria-label="今日奖杯">
+        <svg><use href="#i-trophy"/></svg><span>奖杯</span>
+      </button>
+    </div>
+    <div class="mi-row" id="agenda"></div>
+  </section>
+
+  <!-- ================= 下半屏：左加练 + 右记录 ================= -->
+  <div class="hx-below">
+
+    <div class="hx-sec-head">
+      <span class="hx-sec-ico violet"><svg><use href="#i-target"/></svg></span>
+      <div class="hx-sec-txt">
+        <div class="hx-sec-kicker">随时练</div>
+        <div class="hx-sec-title">想练哪一项就点哪一项</div>
+      </div>
+    </div>
+
+    <section class="hx-practice" id="practice">
+      <div class="hx-cards" id="cards"></div>
+    </section>
+
+    <aside class="hx-rail">
+      <div class="hx-panel">
+        <div class="hx-panel-head">
+          <h3><svg><use href="#i-clock"/></svg>这周</h3>
+          <span class="k" id="weekK">0 / 7 天</span>
+        </div>
+        <div class="hx-week" id="week"></div>
+      </div>
+
+      <div class="hx-panel">
+        <div class="hx-panel-head">
+          <h3><svg><use href="#i-user"/></svg>学习档案</h3>
+          <span class="k">只在这台 iPad</span>
+        </div>
+        <div class="hx-kv">
+          <div class="hx-kv-row"><svg><use href="#i-flame"/></svg>连续学习<b id="kvStreak">0 天</b></div>
+          <div class="hx-kv-row"><svg><use href="#i-book"/></svg>已认识的字<b id="kvChars">0 个</b></div>
+          <div class="hx-kv-row"><svg><use href="#i-check"/></svg>累计完成<b id="kvTotal">0 项</b></div>
+          <div class="hx-kv-row"><svg><use href="#i-star"/></svg>小星星<b id="kvStars">0 颗</b></div>
+        </div>
+      </div>
+
+      <div class="hx-panel">
+        <div class="hx-panel-head">
+          <h3><svg><use href="#i-trophy"/></svg>徽章墙</h3>
+          <span class="k">慢慢集</span>
+        </div>
+        <div class="art-badge-row">
+          <div class="art-badge" id="bd-star">
+            <div class="art-badge-art" data-illu="obj-star3"></div><b>第一颗星</b>
+          </div>
+          <div class="art-badge" id="bd-medal">
+            <div class="art-badge-art" data-illu="obj-medal"></div><b>连三章</b>
+          </div>
+          <div class="art-badge" id="bd-chest">
+            <div class="art-badge-art" data-illu="obj-chest"></div><b>小宝箱</b>
+          </div>
+          <div class="art-badge" id="bd-crown">
+            <div class="art-badge-art" data-illu="obj-crown"></div><b>七天冠</b>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ================= 家长区 ================= -->
+  <section class="hx-parent" id="parent">
+    <div class="hx-parent-in">
+      <div class="hx-parent-head">
+        <h2>家长区</h2>
+        <span class="line"></span>
+      </div>
+      <div class="hx-parent-cols">
+        <div class="hx-parent-left">
+          <div class="hx-pbtn-row">
+            <button class="hx-pbtn" id="btnExport"><svg><use href="#i-save"/></svg>备份学习记录</button>
+            <button class="hx-pbtn" id="btnImport"><svg><use href="#i-load"/></svg>恢复学习记录</button>
+            <a class="hx-pbtn" href="家长设置.html"><svg><use href="#i-gear"/></svg>家长设置</a>
+            <a class="hx-pbtn" href="使用说明.md"><svg><use href="#i-book"/></svg>使用说明</a>
+          </div>
+          <p class="hx-parent-note">
+            记录只存在这台电脑的浏览器里，不上传、不联网。点关卡就算完成一项，点错了可以在弹出的卡片里「取消打勾」。
+            换设备时先在这里备份，再到新设备恢复。
+          </p>
+        </div>
+        <div class="hx-tips">
+          <div class="hx-tip"><i></i><span>一次 8–12 分钟就该停，注意力到头了硬撑只会让他讨厌学习。</span></div>
+          <div class="hx-tip"><i></i><span>认字先求「听到能指、看到能读」，写字等大班下学期再要求规范。</span></div>
+          <div class="hx-tip"><i></i><span>做错了别说「这么简单都不会」，说「我们一起再数一遍」。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 收尾 ================= -->
+  <div class="hx-end">
+    <div class="hx-end-art" data-illu="mascot"></div>
+    <div class="hx-end-txt">
+      <b>学完就关掉，去玩吧</b>
+      <span>明天这个时间，小书桌还在这儿等你。</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ 底部导航（窄屏） ============ -->
+<nav class="tabbar">
+  <a class="tab on" href="#" data-go="top"><svg><use href="#i-home"/></svg>学习</a>
+  <a class="tab" href="#" data-go="practice"><svg><use href="#i-target"/></svg>练习</a>
+  <a class="tab" href="#" data-go="parent"><svg><use href="#i-user"/></svg>家长</a>
+</nav>
+
+<!-- ============ 关卡弹层 ============ -->
+<div class="mask" id="mask">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<!-- ============ 备份弹层 ============ -->
+<div class="mask" id="bkMask">
+  <div class="sheet" style="max-width:480px">
+    <button class="sheet-close" id="bkClose"><svg><use href="#i-close"/></svg></button>
+    <h3 id="bkTitle" style="text-align:left;font-size:19px">备份学习记录</h3>
+    <p class="sheet-sub" id="bkDesc" style="text-align:left"></p>
+    <textarea id="bkTa" spellcheck="false" style="width:100%;height:170px;margin-top:14px;border:2px solid var(--line);border-radius:12px;padding:10px;font:12px/1.6 ui-monospace,Consolas,monospace;color:var(--ink2);background:var(--bg2);resize:none;word-break:break-all"></textarea>
+    <div class="sheet-acts">
+      <button class="btn block" id="bkSave">存成文件</button>
+      <button class="btn ghost block" id="bkCopy">复制内容</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 完成庆祝 ============ -->
+<div class="celebrate" id="celebrate">
+  <div class="celebrate-inner">
+    <div class="cel-mascot">
+    <svg class="mascot" viewBox="0 0 120 120" aria-hidden="true">
+      <g class="body">
+        <path d="M60 22c24 0 42 20 42 44s-18 40-42 40S18 90 18 66s18-44 42-44Z" fill="#56c22b"/>
+        <path d="M60 106c-24 0-42-16-42-40 0 24 18 40 42 40s42-16 42-40c0 24-18 40-42 40Z" fill="#479e20" opacity=".5"/>
+        <ellipse cx="60" cy="86" rx="26" ry="15" fill="#74d13a" opacity=".55"/>
+        <g class="leaf-l">
+          <path d="M60 24c-1-6-1-9-1-12" stroke="#479e20" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+          <path d="M59 14C50 14 42 8 41 1c10 0 17 5 18 13Z" fill="#3f8f1c"/>
+          <path d="M59 14c10 0 18-6 19-13-10 0-17 5-18 13Z" fill="#56c22b"/>
+        </g>
+        <g class="eye-g a">
+          <ellipse cx="45" cy="60" rx="14" ry="15.5" fill="#fff"/>
+          <circle cx="46.5" cy="62" r="7" fill="#3c3c3c"/>
+          <circle cx="43.4" cy="58" r="2.6" fill="#fff"/>
+        </g>
+        <g class="eye-g b">
+          <ellipse cx="75" cy="60" rx="14" ry="15.5" fill="#fff"/>
+          <circle cx="76.5" cy="62" r="7" fill="#3c3c3c"/>
+          <circle cx="73.4" cy="58" r="2.6" fill="#fff"/>
+        </g>
+        <ellipse cx="29" cy="79" rx="8" ry="5" fill="#ff8fb1" opacity=".7"/>
+        <ellipse cx="91" cy="79" rx="8" ry="5" fill="#ff8fb1" opacity=".7"/>
+        <path d="M53.5 80c2.6 3.8 5 5 6.5 5s3.9-1.2 6.5-5" stroke="#2f6b14" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      </g>
+    </svg>
+    </div>
+    <h2>今天的关卡全过啦！</h2>
+    <p class="cel-sub" id="celSub">年年，5 项都做完了，真棒</p>
+    <div class="cel-stars">
+      <svg class="s lit"><use href="#i-star"/></svg>
+      <svg class="s lit"><use href="#i-star"/></svg>
+      <svg class="s lit"><use href="#i-star"/></svg>
+    </div>
+    <div class="cel-cards">
+      <div class="cel-card"><div class="k">用时</div><div class="v" id="celMin">40 分</div></div>
+      <div class="cel-card"><div class="k">小星星</div><div class="v" id="celStars">+50</div></div>
+      <div class="cel-card"><div class="k">连续</div><div class="v" id="celStreak">1 天</div></div>
+    </div>
+    <button class="btn block" id="celClose">好耶！</button>
+  </div>
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<script src="assets/illu.js?v=1218"></script>
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   0. 基础
+   ============================================================ */
+var $ = function(s){ return document.querySelector(s); };
+
+function load(k, def){
+  try { var v = JSON.parse(localStorage.getItem(k)); return (v && typeof v === 'object') ? v : def; }
+  catch(e){ return def; }
+}
+function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function dstr(d){
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+var WD = ['日','一','二','三','四','五','六'];
+
+var SET = load('nian_settings_v1', {});
+var KID = (SET.name || '年年').trim() || '年年';
+
+var PKEY = 'nianstudy_plan_v1';   /* 与旧版同一个键，历史打卡不丢 */
+var CKEY = 'nian_duo_v1';
+
+var plan = load(PKEY, {});
+var duo  = load(CKEY, { sound: SET.sound !== false, cel: '' });
+
+var today = dstr(new Date());
+var doneSet = new Set(plan[today] || []);
+
+/* ============================================================
+   1. 内容
+   ============================================================ */
+var SUBS = [
+  { id:'cn', mark:'字', name:'语文', kicker:'汉字 + 拼音', dur:10, illu:'obj-books', scene:'scene-cn',
+    desc:'看图认字、听发音、看笔顺、描红；拼音声母韵母四声都能点读；还有古诗背诵，40 首每天背一首。',
+    tip:'放在最前面，脑子最清醒的时候认字。拼音先认字母，不着急拼。',
+    tags:['320 个字','拼音 63 个','古诗 40 首'],
+    href:'01-语文启蒙/index.html',
+    more:[['拼音启蒙','01-语文启蒙/拼音/index.html'],['古诗背诵','01-语文启蒙/古诗/背诗.html'],['古诗朗读','01-语文启蒙/古诗/index.html'],['10/100 加减','01-语文启蒙/口算/index.html']] },
+
+  { id:'math', mark:'123', name:'数学', kicker:'数感与口算', dur:5, illu:'obj-abacus', scene:'scene-math',
+    desc:'数一数、比多少、10 以内加减、20 以内加减、认图形，每题都有图形提示。',
+    tip:'10 道就停，不追数量。答错会把答案数给他听，不扣分也不批评。',
+    tags:['数数','比多少','10/20 以内'],
+    href:'03-数学启蒙/数感与口算.html',
+    more:[] },
+
+  { id:'en', mark:'ABC', name:'英语', kicker:'字母与单词', dur:5, illu:'obj-bubble', scene:'scene-en',
+    desc:'26 个字母的大小写、字母名，每个字母 3 个常见单词，发音是本机录音，断网也能听；还有 48 个音标启蒙。',
+    tip:'只要求认字母、听单词、敢开口，不要求拼写。',
+    tags:['26 字母','78 个单词','音标 48 个'],
+    href:'02-英语启蒙/字母启蒙.html',
+    more:[['音标启蒙','02-英语启蒙/音标启蒙.html'],['日常短句 20 句','02-英语启蒙/日常短句.html'],['自然拼读（家长陪）','02-英语启蒙/自然拼读/index.html']] },
+
+  { id:'music', mark:'♪', name:'音乐', kicker:'琴键与儿歌', dur:5, illu:'obj-drum', scene:'scene-music',
+    desc:'会响的电钢琴，认音名唱名、听高低音，跟着亮起来的琴键弹儿歌。',
+    tip:'当奖励放在英语后面，弹一首就够，不要求弹对。',
+    tags:['音高','唱名','跟弹'],
+    href:'04-音乐启蒙/音乐启蒙.html',
+    more:[] },
+
+  { id:'sport', mark:'动', name:'体育', kicker:'15 分钟体能', dur:15, illu:'obj-ball', scene:'scene-sport',
+    desc:'热身、金鸡独立、开合跳、小兔跳、抛接球、拉伸，带倒计时和语音提示，做完自动打卡。',
+    tip:'放在最后收尾，把剩下的精力放出去。出汗就算达标。',
+    tags:['平衡','协调','打卡'],
+    href:'05-体育运动/运动打卡.html',
+    more:[] }
+];
+
+var TOTAL_MIN = SUBS.reduce(function(a,s){ return a + s.dur; }, 0);
+
+/* ============================================================
+   2. 声音（WebAudio 合成，不需要音频文件）
+   ============================================================ */
+var AC = null;
+function ac(){
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ AC = null; } }
+  if (AC && AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function tone(freq, at, dur, type, vol){
+  if (!duo.sound) return;
+  var c = ac(); if (!c) return;
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine';
+  o.frequency.value = freq;
+  var t0 = c.currentTime + at;
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol || 0.05, t0 + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0 + dur + 0.02);
+}
+var Snd = {
+  tap:  function(){ tone(520, 0, 0.07, 'triangle', 0.045); },
+  open: function(){ tone(660, 0, 0.07, 'triangle', 0.05); tone(880, 0.06, 0.09, 'triangle', 0.045); },
+  ok:   function(){ tone(784, 0, 0.09, 'sine', 0.06); tone(1046, 0.09, 0.14, 'sine', 0.05); },
+  win:  function(){ [523,659,784,1046].forEach(function(f,i){ tone(f, i*0.1, 0.22, 'triangle', 0.05); }); }
+};
+
+/* ============================================================
+   3. 统计
+   ============================================================ */
+function totalDone(){
+  var n = 0;
+  Object.keys(plan).forEach(function(k){ n += (plan[k] || []).length; });
+  return n;
+}
+function streak(){
+  var n = 0, d = new Date();
+  if (!(plan[dstr(d)] || []).length) d.setDate(d.getDate() - 1);
+  while ((plan[dstr(d)] || []).length) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function learnedChars(){
+  var hz = load('nian_hz_v2', null);
+  if (!hz || !hz.learned) return 0;
+  return Object.keys(hz.learned).length;
+}
+function todayMinutes(){
+  return SUBS.filter(function(s){ return doneSet.has(s.id); })
+             .reduce(function(a,s){ return a + s.dur; }, 0);
+}
+function stars(){ return totalDone() * 10; }
+
+/* ============================================================
+   4. 渲染：英雄区 + 目标条
+   ============================================================ */
+function paintHero(){
+  var n = doneSet.size, all = SUBS.length;
+  var now = new Date();
+  var h = now.getHours();
+  var greet = h < 11 ? '早上好' : (h < 18 ? '下午好' : '晚上好');
+  var t = $('#heroTitle');
+
+  var hi = '<span class="hx-hi">' + KID + '，' + greet + '！</span>';
+  if (n === 0) {
+    t.innerHTML = hi + '<em>今天想先做哪一关？</em>';
+  } else if (n >= all) {
+    t.innerHTML = hi + '<em>今天的五关全部过啦</em>';
+  } else {
+    t.innerHTML = hi + '<em>还剩 ' + (all - n) + ' 关，接着来</em>';
+  }
+
+  $('#heroSub').textContent =
+    (now.getMonth()+1) + '月' + now.getDate() + '日 星期' + WD[now.getDay()] +
+    ' · 一共 ' + TOTAL_MIN + ' 分钟，可以拆成 2–3 段';
+
+  /* 目标环 + 进度条 */
+  var pct = n === 0 ? 0 : Math.round(n / all * 100);
+  $('#goalRing').style.setProperty('--hxp', pct);
+  $('#goalCount').textContent = n;
+  $('#goalTotal').textContent = '/' + all;
+  $('#goalBar').style.width = (n === 0 ? 0 : Math.max(8, pct)) + '%';
+  $('#goalMin').textContent = todayMinutes() + ' / ' + TOTAL_MIN + ' 分钟';
+
+  var left = all - n;
+  $('#goalHint').textContent = n === 0
+    ? '还没开始 · 先认 4 个字热身'
+    : (left === 0 ? '今天的任务完成，剩下时间自由玩' : '还差 ' + left + ' 项，做完点亮奖杯');
+
+  $('#hxChipDay').textContent = streak() || 1;
+  $('#hxTodayStars').textContent = '+' + n * 10;
+  $('#hxLeftMin').textContent = Math.max(0, TOTAL_MIN - todayMinutes());
+
+  var next = null;
+  for (var k = 0; k < SUBS.length; k++) { if (!doneSet.has(SUBS[k].id)) { next = SUBS[k]; break; } }
+  $('#hxStartTxt').textContent = next ? '开始 · ' + next.name : '看看今日奖杯';
+
+  $('#unitRight').textContent = n + '/' + all;
+  var tc = $('#trophyChip');
+  if (tc) { tc.classList.toggle('on', n >= all); }
+  $('#unitKicker').textContent = '今日关卡 · 第 ' + (streak() || 1) + ' 天';
+}
+
+var TROPHY_SVG = '<svg viewBox="0 0 24 24" style="width:32px;height:32px"><use href="#i-trophy"/></svg>';
+
+/* ============================================================
+   6. 渲染：卡片 / 本周 / 档案
+   ============================================================ */
+function renderCards(){
+  var box = $('#cards');
+  box.innerHTML = '';
+  SUBS.forEach(function(s){
+    var done = doneSet.has(s.id);
+    var c = document.createElement('article');
+    c.className = 'hx-card n-' + s.id + (done ? ' done' : '');
+    var more = s.more.map(function(m){
+      return '<a href="' + m[1] + '">' + m[0] + '</a>';
+    }).join('');
+    c.innerHTML =
+      '<div class="hx-card-art">' +
+        '<span class="hx-card-art-illu" data-illu="' + s.illu + '"></span>' +
+      '</div>' +
+      '<div class="hx-card-body">' +
+        '<h3>' + s.name + ' · ' + s.kicker +
+          (done ? '<span class="hx-card-flag">今天已完成</span>' : '') + '</h3>' +
+        '<p class="hx-card-d">' + s.desc + '</p>' +
+        (more ? '<div class="hx-card-links">' + more + '</div>' : '') +
+        '<div class="hx-card-foot">' +
+          '<span class="hx-card-go">' + (done ? '再练一次' : '开始') +
+            '<svg><use href="#i-arrow"/></svg></span>' +
+        '</div>' +
+      '</div>';
+
+    c.addEventListener('click', function(e){
+      if (e.target.closest('a')) return;
+      Snd.tap(); openSheet(s);
+    });
+    box.appendChild(c);
+  });
+
+  var allDone = SUBS.every(function(s){ return doneSet.has(s.id); });
+  var bonus = document.createElement('div');
+  bonus.className = 'hx-bonus' + (allDone ? ' on' : '');
+  bonus.id = 'bonusCard';
+  bonus.innerHTML =
+    '<div class="hx-bonus-art" data-illu="obj-chest"></div>' +
+    '<div class="hx-bonus-txt">' +
+      '<b>' + (allDone ? '小宝箱已经开了' : '五关全过，开小宝箱') + '</b>' +
+      '<span>' + (allDone ? '今天 +50 星星，连续天数 +1' : '今天能拿 50 颗星星，连续天数也会 +1') + '</span>' +
+    '</div>';
+  bonus.addEventListener('click', function(){
+    Snd.tap();
+    openTrophy(SUBS.every(function(s){ return doneSet.has(s.id); }));
+  });
+  box.appendChild(bonus);
+}
+
+/* 今日五关：横排大卡片，点一下就进 */
+function renderAgenda(){
+  var box = $('#agenda');
+  if (!box) return;
+  box.innerHTML = '';
+
+  var firstUndone = null;
+  for (var i = 0; i < SUBS.length; i++) {
+    if (!doneSet.has(SUBS[i].id)) { firstUndone = SUBS[i]; break; }
+  }
+
+  SUBS.forEach(function(s){
+    var done = doneSet.has(s.id);
+    var state = done ? 'done' : (s === firstUndone ? 'now' : 'todo');
+    var el = document.createElement('button');
+    el.className = 'mi n-' + s.id;
+    el.dataset.state = state;
+    el.setAttribute('aria-label', s.name + ' ' + s.kicker + ' ' + s.dur + ' 分钟');
+    el.innerHTML =
+      (done ? '<span class="mi-check"><svg><use href="#i-check"/></svg></span>' : '') +
+      '<span class="mi-illu" data-illu="' + s.illu + '"></span>' +
+      '<span class="mi-name">' + s.name + '</span>' +
+      '<span class="mi-meta">' + s.kicker + ' · ' + s.dur + ' 分</span>' +
+      (state === 'now' ? '<span class="mi-tag"><svg><use href="#i-play"/></svg>开始</span>' : '');
+    el.addEventListener('click', function(){ Snd.tap(); openSheet(s); });
+    box.appendChild(el);
+  });
+}
+
+function renderWeek(){
+  var box = $('#week');
+  box.innerHTML = '';
+  var t = new Date();
+  var dow = (t.getDay() + 6) % 7;
+  var mon = new Date(t); mon.setDate(t.getDate() - dow);
+  var onDays = 0;
+
+  for (var i = 0; i < 7; i++) {
+    var d = new Date(mon); d.setDate(mon.getDate() + i);
+    var k = dstr(d);
+    var arr = plan[k] || [];
+    var isToday = k === today;
+    var full = arr.length >= SUBS.length;
+    if (arr.length) onDays++;
+
+    var cell = document.createElement('div');
+    cell.className = 'hx-wd' + (arr.length ? ' on' : '') + (isToday ? ' today' : '');
+    cell.innerHTML =
+      '<div class="hx-wd-dot">' +
+        (full ? '<svg><use href="#i-check"/></svg>' : (arr.length ? arr.length : '')) +
+      '</div>' +
+      '<div class="hx-wd-lbl">' + '一二三四五六日'[i] + '</div>';
+    box.appendChild(cell);
+  }
+  $('#weekK').textContent = onDays + ' / 7 天';
+}
+
+function paintStats(){
+  $('#statStreak').textContent = streak();
+  $('#statStars').textContent = stars();
+  $('#kvStreak').textContent = streak() + ' 天';
+  $('#kvChars').textContent = learnedChars() + ' 个';
+  $('#kvTotal').textContent = totalDone() + ' 项';
+  $('#kvStars').textContent = stars() + ' 颗';
+}
+
+/* 徽章墙：按累计星星与连续天数解锁 */
+function paintBadges(){
+  var n = streak(), t = totalDone();
+  var rules = { 'bd-star': t >= 1, 'bd-medal': n >= 3, 'bd-chest': t >= 15, 'bd-crown': n >= 7 };
+  Object.keys(rules).forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('on', rules[id]);
+    el.classList.toggle('locked', !rules[id]);
+  });
+}
+
+function paint(){
+  paintHero();
+  renderAgenda();
+  renderCards();
+  renderWeek();
+  paintStats();
+  paintBadges();
+  if (window.ILLU) ILLU.mount();
+}
+
+/* ============================================================
+   7. 弹层：单个关卡
+   ============================================================ */
+var mask = $('#mask'), sheet = $('#sheet');
+
+function openSheet(s){
+  var done = doneSet.has(s.id);
+  var idx = SUBS.indexOf(s) + 1;
+
+  sheet.className = 'sheet n-' + s.id;
+  sheet.innerHTML =
+    '<button class="sheet-close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>' +
+    '<div class="sheet-ico">' + s.mark + '</div>' +
+    '<h3>' + s.name + ' · ' + s.kicker + '</h3>' +
+    '<p class="sheet-sub">' + s.desc + '</p>' +
+    '<div class="sheet-scene" data-illu="' + s.scene + '"></div>' +
+    '<div class="sheet-meta">' +
+      '<span><svg><use href="#i-clock"/></svg>' + s.dur + ' 分钟</span>' +
+      '<span><svg><use href="#i-' + (done ? 'check' : 'play') + '"/></svg>' +
+        (done ? '今天已完成' : '第 ' + idx + ' 个做') + '</span>' +
+    '</div>' +
+    '<div class="sheet-tip">' + s.tip + '</div>' +
+    '<div class="sheet-acts">' +
+      '<button class="btn block" id="sheetGo">' + (done ? '再打开一次' : '开始学习') + '</button>' +
+      (done ? '<button class="link-danger" id="sheetUndo">取消今天的打勾</button>'
+            : '<span class="sheet-hint">在当前页面直接打开，学完点左上角「返回」就回到这里</span>') +
+    '</div>';
+
+  mask.classList.add('on');
+  Snd.open();
+  if (window.ILLU) ILLU.mount();
+
+  sheet.querySelector('.sheet-close').addEventListener('click', closeSheet);
+  $('#sheetGo').addEventListener('click', function(){ goLesson(s); });
+  var undo = $('#sheetUndo');
+  if (undo) undo.addEventListener('click', function(){
+    doneSet.delete(s.id);
+    plan[today] = Array.from(doneSet);
+    save(PKEY, plan);
+    closeSheet(); paint();
+  });
+}
+
+function goLesson(s){
+  if (!doneSet.has(s.id)) {
+    doneSet.add(s.id);
+    plan[today] = Array.from(doneSet);
+    save(PKEY, plan);
+    Snd.ok();
+  }
+  window.location.href = s.href;
+  closeSheet();
+  paint();
+  if (SUBS.every(function(x){ return doneSet.has(x.id); })) {
+    setTimeout(function(){ celebrate(); }, 420);
+  }
+}
+
+function closeSheet(){ mask.classList.remove('on'); }
+
+function openTrophy(allDone){
+  if (allDone) { celebrate(); return; }
+
+  var left = SUBS.filter(function(s){ return !doneSet.has(s.id); });
+  sheet.className = 'sheet';
+  sheet.innerHTML =
+    '<button class="sheet-close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>' +
+    '<div class="sheet-ico" style="background:#fff6d9;color:var(--gold-d)">' + TROPHY_SVG + '</div>' +
+    '<h3>今日奖杯</h3>' +
+    '<p class="sheet-sub">还差 ' + left.length + ' 项就点亮了：' +
+      left.map(function(s){ return s.name; }).join('、') + '</p>' +
+    '<div class="sheet-acts">' +
+      '<button class="btn block" id="trophyGo">去做 ' + left[0].name + '</button>' +
+      '<span class="sheet-hint">5 项全部打勾，奖杯就会亮起来</span>' +
+    '</div>';
+  mask.classList.add('on');
+  sheet.querySelector('.sheet-close').addEventListener('click', closeSheet);
+  $('#trophyGo').addEventListener('click', function(){ closeSheet(); openSheet(left[0]); });
+}
+
+mask.addEventListener('click', function(e){ if (e.target === mask) closeSheet(); });
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') {
+    closeSheet();
+    $('#bkMask').classList.remove('on');
+    $('#celebrate').classList.remove('on');
+  }
+});
+
+/* ============================================================
+   8. 庆祝
+   ============================================================ */
+function confetti(){
+  var box = $('#confetti');
+  var colors = ['#ffc800','#56c22b','#1cb0f6','#ff4b4b','#b96cff','#ff9600'];
+  var html = '';
+  for (var i = 0; i < 56; i++) {
+    var l = Math.random() * 100, delay = Math.random() * 0.5, dur = 1.6 + Math.random() * 0.9;
+    var c = colors[Math.floor(Math.random() * colors.length)];
+    var rot = Math.floor(Math.random() * 360);
+    html += '<i style="left:' + l + '%;background:' + c + ';animation-delay:' + delay +
+            's;animation-duration:' + dur + 's;transform:rotate(' + rot + 'deg)"></i>';
+  }
+  box.innerHTML = html;
+  setTimeout(function(){ box.innerHTML = ''; }, 3400);
+}
+
+function celebrate(){
+  closeSheet();
+  var n = doneSet.size;
+  $('#celSub').textContent = KID + '，' + n + ' 项都做完了，真棒';
+  $('#celMin').textContent = todayMinutes() + ' 分';
+  $('#celStars').textContent = '+' + (n * 10);
+  $('#celStreak').textContent = streak() + ' 天';
+  $('#celebrate').classList.add('on');
+  Snd.win();
+  confetti();
+  duo.cel = today;
+  save(CKEY, duo);
+}
+$('#celClose').addEventListener('click', function(){
+  $('#celebrate').classList.remove('on');
+  paint();
+});
+
+/* ============================================================
+   9. 备份 / 恢复
+   ============================================================ */
+var BK_KEYS = [
+  ['nian_hz_v2', '识字进度'],
+  ['nianstudy_plan_v1', '今日学习单'],
+  ['nianstudy_sport_v1', '运动打卡'],
+  ['nian_duo_v1', '星星与奖杯']
+];
+var bkMask = $('#bkMask'), bkTa = $('#bkTa');
+var bkMode = 'export';
+
+function bkOpen(mode){
+  bkMode = mode;
+  bkMask.classList.add('on');
+  if (mode === 'export') {
+    var data = { app:'NianStudy', v:1, at:new Date().toISOString(), data:{} };
+    var got = 0;
+    BK_KEYS.forEach(function(p){
+      var v = localStorage.getItem(p[0]);
+      if (v !== null) { data.data[p[0]] = v; got++; }
+    });
+    bkTa.value = JSON.stringify(data);
+    bkTa.readOnly = true;
+    $('#bkTitle').textContent = '备份学习记录';
+    $('#bkDesc').textContent = got === 0
+      ? '现在还没有记录，先带孩子学一次再来。'
+      : '已打包 ' + got + ' 份记录。点「复制内容」贴到微信收藏，或「存成文件」存到本机。';
+    $('#bkSave').textContent = '存成文件';
+    $('#bkCopy').style.display = '';
+  } else {
+    bkTa.value = '';
+    bkTa.readOnly = false;
+    bkTa.placeholder = '把之前备份的内容整段粘到这里';
+    $('#bkTitle').textContent = '恢复学习记录';
+    $('#bkDesc').textContent = '把上次备份的内容粘进来，点「确认恢复」。会覆盖这台设备上现有的记录。';
+    $('#bkSave').textContent = '确认恢复';
+    $('#bkCopy').style.display = 'none';
+  }
+}
+$('#bkClose').addEventListener('click', function(){ bkMask.classList.remove('on'); });
+bkMask.addEventListener('click', function(e){ if (e.target === bkMask) bkMask.classList.remove('on'); });
+$('#btnExport').addEventListener('click', function(){ bkOpen('export'); });
+$('#btnImport').addEventListener('click', function(){ bkOpen('import'); });
+
+$('#bkCopy').addEventListener('click', function(){
+  if (!bkTa.value) return;
+  var btn = this;
+  function ok(){ btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制内容'; }, 1600); }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(bkTa.value).then(ok, function(){ bkTa.select(); document.execCommand('copy'); ok(); });
+  } else { bkTa.select(); document.execCommand('copy'); ok(); }
+});
+
+$('#bkSave').addEventListener('click', function(){
+  if (bkMode === 'export') {
+    if (!bkTa.value) return;
+    var blob = new Blob([bkTa.value], { type:'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = KID + '学习记录-' + dstr(new Date()) + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 400);
+    return;
+  }
+  var o;
+  try { o = JSON.parse(bkTa.value); } catch(e){ alert('这段内容读不出来，确认是完整复制的吗？'); return; }
+  var data = (o && o.data) ? o.data : o;
+  if (!data || typeof data !== 'object') { alert('里面没有找到学习记录。'); return; }
+  var n = 0;
+  BK_KEYS.forEach(function(p){ if (typeof data[p[0]] === 'string') n++; });
+  if (!n) { alert('里面没有认得的学习记录。'); return; }
+  if (!confirm('会覆盖这台设备上现有的 ' + n + ' 份记录，确定恢复吗？')) return;
+  BK_KEYS.forEach(function(p){ if (typeof data[p[0]] === 'string') localStorage.setItem(p[0], data[p[0]]); });
+  alert('恢复完成，页面会刷新一下。');
+  location.reload();
+});
+
+/* ============================================================
+   10. 其它
+   ============================================================ */
+function paintSound(){
+  $('#soundIco').innerHTML = '<use href="#i-' + (duo.sound ? 'volume' : 'mute') + '"/>';
+}
+$('#btnSound').addEventListener('click', function(){
+  duo.sound = !duo.sound;
+  save(CKEY, duo);
+  paintSound();
+  if (duo.sound) Snd.ok();
+});
+paintSound();
+
+document.querySelectorAll('.tab').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    var go = a.dataset.go;
+    document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('on'); });
+    a.classList.add('on');
+    if (go === 'top') window.scrollTo({ top:0, behavior:'smooth' });
+    else {
+      var t = document.getElementById(go);
+      if (t) t.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  });
+});
+
+/* HERO 主按钮：直接进第一个没做的关卡 */
+function startNext(){
+  var next = null;
+  for (var i = 0; i < SUBS.length; i++) { if (!doneSet.has(SUBS[i].id)) { next = SUBS[i]; break; } }
+  Snd.tap();
+  if (next) openSheet(next); else celebrate();
+}
+$('#hxStart').addEventListener('click', startNext);
+$('#hxPathGo').addEventListener('click', function(){
+  Snd.tap();
+  var el = $('#missions');
+  if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+});
+$('#trophyChip').addEventListener('click', function(){
+  Snd.tap();
+  openTrophy(SUBS.every(function(s){ return doneSet.has(s.id); }));
+});
+
+$('#brandName').textContent = KID + '的学习角';
+document.title = KID + '的学习角 · 今日任务';
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(function(){ if (window.ILLU) ILLU.mount(); });
+}
+
+paint();
+
+})();
+</script>
+</body>
+</html>
