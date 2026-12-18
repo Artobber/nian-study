@@ -364,15 +364,18 @@
       askStatus();
     }
     function ready(reg){
-      if (!reg) { cntEl.textContent = '未启用'; tipEl.textContent = '离线缓存还没启动，请确认是联网用 https 打开的，然后刷新一次。'; return; }
-      if (reg.active) { hook(reg); return; }
-      navigator.serviceWorker.ready.then(hook).catch(function(){});
-      setTimeout(function(){ if (!sw) { cntEl.textContent = '准备中…'; tipEl.textContent = '正在准备离线缓存，请稍等几秒后刷新本页查看。'; } }, 8000);
+      if (reg && reg.active) { hook(reg); return; }
+      cntEl.textContent = '准备中…';
+      tipEl.textContent = '首次打开需要几分钟把全部内容存到本机，请保持联网稍等片刻。';
+      navigator.serviceWorker.ready.then(function(r){ if (r && r.active) hook(r); }).catch(function(){});
+      setTimeout(function(){
+        if (!sw) {
+          cntEl.textContent = '还没启动';
+          tipEl.textContent = '离线缓存还没启动：如果是第一次打开，请等几秒后刷新本页；如果一直这样，请确认是联网用 Safari 的 https 地址打开的。';
+        }
+      }, 10000);
     }
-    navigator.serviceWorker.getRegistration().then(ready).catch(function(){
-      cntEl.textContent = '未启用';
-      tipEl.textContent = '离线缓存还没启动，请确认是联网用 https 打开的，然后刷新一次。';
-    });
+    navigator.serviceWorker.getRegistration().then(ready).catch(ready);
   })();
   applyFont(); applyPinyin(); refreshRate(); refreshMin();
   if (S.name) {

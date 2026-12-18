@@ -1,5 +1,5 @@
 /* 自动生成，请勿手改。改了站点文件后运行「生成离线清单.bat」重新生成。 */
-self.NIAN_VERSION = '20261219-0042';
+self.NIAN_VERSION = '20261219-0103';
 self.NIAN_FILES = [
   './01-语文启蒙/古诗/背诗.html',
   './01-语文启蒙/古诗/来源与许可.txt',
@@ -341,6 +341,7 @@ self.NIAN_FILES = [
   './04-音乐启蒙/音乐启蒙.html',
   './05-体育运动/运动打卡.html',
   './家长设置.html',
+  './使用说明.md',
   './assets/duo-art.css',
   './assets/duo-inner.css',
   './assets/duo.css',
