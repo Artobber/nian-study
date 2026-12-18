@@ -369,11 +369,19 @@
       tipEl.textContent = '首次打开需要几分钟把全部内容存到本机，请保持联网稍等片刻。';
       navigator.serviceWorker.ready.then(function(r){ if (r && r.active) hook(r); }).catch(function(){});
       setTimeout(function(){
-        if (!sw) {
-          cntEl.textContent = '还没启动';
-          tipEl.textContent = '离线缓存还没启动：如果是第一次打开，请等几秒后刷新本页；如果一直这样，请确认是联网用 Safari 的 https 地址打开的。';
-        }
-      }, 10000);
+        if (sw) return;
+        navigator.serviceWorker.getRegistration().then(function(r){
+          if (sw) return;
+          if (r && (r.installing || r.waiting || r.active)) {
+            cntEl.textContent = '准备中…';
+            tipEl.textContent = '正在把全部内容存到本机（约 26MB），首次需要几分钟，请保持联网，存满后这里会显示「已全部存好」。';
+            navigator.serviceWorker.ready.then(function(x){ if (x && x.active) hook(x); }).catch(function(){});
+          } else {
+            cntEl.textContent = '还没启动';
+            tipEl.textContent = '离线缓存还没启动：请刷新本页试一次；如果一直这样，请确认是联网用 Safari 的 https 地址打开的。';
+          }
+        }).catch(function(){});
+      }, 6000);
     }
     navigator.serviceWorker.getRegistration().then(ready).catch(ready);
   })();
