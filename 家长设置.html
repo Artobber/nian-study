@@ -323,7 +323,7 @@
       tipEl.textContent = '这个浏览器不支持离线缓存，请用 Safari 打开。';
       return;
     }
-    var sw = null;
+    var sw = null, warmAskedAt = 0;
     function showStatus(n, total, ver){
       if (!total) { cntEl.textContent = '检测中…'; return; }
       cntEl.textContent = n + ' / ' + total + ' 份';
@@ -332,25 +332,38 @@
         tipEl.textContent = '已全部存好，断网也能用。' + (ver ? '（版本 ' + ver + '）' : '');
         btn.style.display = '';
       } else {
-        tipEl.textContent = '正在下载离线内容，请保持联网，等显示「已全部存好」再退出。';
+        var pct = Math.floor(n * 100 / total);
+        tipEl.textContent = '正在下载离线内容（' + pct + '%）…请保持联网、不要关闭本页。也可以先让应用退到后台挂着，过几分钟回来再看；没存满之前先别断网。';
         btn.style.display = '';
       }
     }
     function askStatus(){ if (sw) sw.postMessage({ type: 'STATUS' }); }
+    function askWarm(){
+      if (!sw) return;
+      var now = Date.now();
+      if (now - warmAskedAt < 15000) return;
+      warmAskedAt = now;
+      sw.postMessage({ type: 'WARM' });
+    }
     navigator.serviceWorker.addEventListener('message', function(ev){
       var d = ev.data || {};
-      if (d.type === 'STATUS') showStatus(d.cached, d.total, d.version);
+      if (d.type === 'PROGRESS') showStatus(d.cached, d.total, d.version);
+      if (d.type === 'STATUS') {
+        showStatus(d.cached, d.total, d.version);
+        if (d.cached < d.total && !d.warming) askWarm();
+      }
       if (d.type === 'WARMED') {
         btn.disabled = false;
         showStatus(d.cached, d.total, d.version);
-        toast(d.cached >= d.total ? '离线内容已全部存好' : '还有 ' + (d.total - d.cached) + ' 份没存上，稍后再试');
+        toast(d.cached >= d.total ? '离线内容已全部存好' : '还有 ' + (d.total - d.cached) + ' 份没存上，点下面按钮或稍后再试');
       }
     });
     btn.addEventListener('click', function(){
       if (!sw) return;
       btn.disabled = true;
       cntEl.textContent = '下载中…';
-      tipEl.textContent = '正在重新下载离线内容，请保持联网，不要关闭页面。';
+      tipEl.textContent = '正在检查并补下还没存好的内容，请保持联网，不要关闭页面。';
+      warmAskedAt = Date.now();
       sw.postMessage({ type: 'WARM' });
     });
     function hook(reg){
@@ -358,33 +371,25 @@
       if (!sw) return;
       var tries = 0;
       pollTimer = setInterval(function(){
-        if (++tries > 30) { clearInterval(pollTimer); pollTimer = null; return; }
+        if (++tries > 160) { clearInterval(pollTimer); pollTimer = null; return; }
         askStatus();
-      }, 1500);
+      }, 2000);
       askStatus();
     }
     function ready(reg){
       if (reg && reg.active) { hook(reg); return; }
       cntEl.textContent = '准备中…';
-      tipEl.textContent = '首次打开需要几分钟把全部内容存到本机，请保持联网稍等片刻。';
+      tipEl.textContent = '正在启动离线缓存，马上会开始下载并显示进度…';
       navigator.serviceWorker.ready.then(function(r){ if (r && r.active) hook(r); }).catch(function(){});
       setTimeout(function(){
         if (sw) return;
-        navigator.serviceWorker.getRegistration().then(function(r){
-          if (sw) return;
-          if (r && (r.installing || r.waiting || r.active)) {
-            cntEl.textContent = '准备中…';
-            tipEl.textContent = '正在把全部内容存到本机（约 26MB），首次需要几分钟，请保持联网，存满后这里会显示「已全部存好」。';
-            navigator.serviceWorker.ready.then(function(x){ if (x && x.active) hook(x); }).catch(function(){});
-          } else {
-            cntEl.textContent = '还没启动';
-            tipEl.textContent = '离线缓存还没启动：请刷新本页试一次；如果一直这样，请确认是联网用 Safari 的 https 地址打开的。';
-          }
-        }).catch(function(){});
-      }, 6000);
+        cntEl.textContent = '还没启动';
+        tipEl.textContent = '离线缓存还没启动：请点一下刷新（地址栏右边的刷新按钮）再试；如果仍然这样，请确认是用 Safari 打开的 https 地址并且联网。';
+      }, 20000);
     }
     navigator.serviceWorker.getRegistration().then(ready).catch(ready);
   })();
+
   applyFont(); applyPinyin(); refreshRate(); refreshMin();
   if (S.name) {
     document.title = S.name + '的学习角 · 家长设置';

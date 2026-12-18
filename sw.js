@@ -2,6 +2,7 @@
  *
  * 作用：把整个站点存进 iPad / 浏览器本地，之后断网也能打开。
  * 策略：缓存优先 + 后台静默更新（先给本地那份，同时悄悄向服务器要最新的写回缓存）。
+ *       首次安装：激活后在后台逐个下载（带 15 秒超时与重试），有进度广播，缺的可以续传。
  * 文件清单是同目录的 sw-files.js（自动生成，别手改）。
  */
 
@@ -10,26 +11,74 @@ importScripts('sw-files.js');
 var VERSION = (self.NIAN_VERSION || 'dev');
 var CACHE = 'nian-' + VERSION;
 var FILES = (self.NIAN_FILES || []).slice();
+var warming = null;
 
-/* 把清单分批塞进缓存：某一批整体失败时，退化成逐个重试，一个坏文件不至于拖垮全部 */
-function warm(cache, list) {
-  var i, chunk, jobs = [];
-  for (i = 0; i < list.length; i += 10) {
-    chunk = list.slice(i, i + 10);
-    jobs.push((function (part) {
-      return function () {
-        return cache.addAll(part).catch(function () {
-          return Promise.all(part.map(function (u) {
-            return cache.add(new Request(u, { cache: 'reload' })).catch(function () { });
-          }));
-        });
-      };
-    })(chunk));
-  }
-  return jobs.reduce(function (p, fn) { return p.then(fn); }, Promise.resolve());
+/* 给所有打开的页面发消息（进度 / 完成） */
+function broadcast(msg) {
+  self.clients.matchAll({ includeUncontrolled: true, type: 'window' }).then(function (list) {
+    list.forEach(function (c) { c.postMessage(msg); });
+  }).catch(function () { });
 }
 
-/* 数一数清单里有多少个文件已经存进缓存（给家长设置页显示进度用） */
+/* 单个文件下载：15 秒超时，只认完整的 200 响应，失败返回 null */
+function fetchOne(u) {
+  return new Promise(function (resolve) {
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var done = false;
+    var timer = setTimeout(function () {
+      if (done) return;
+      done = true;
+      if (ctrl) { try { ctrl.abort(); } catch (e) { } }
+      resolve(null);
+    }, 15000);
+    var opt = { cache: 'reload' };
+    if (ctrl) opt.signal = ctrl.signal;
+    fetch(new Request(u, opt)).then(function (res) {
+      if (done) return;
+      done = true; clearTimeout(timer);
+      resolve(res && res.status === 200 ? res : null);
+    }).catch(function () {
+      if (done) return;
+      done = true; clearTimeout(timer);
+      resolve(null);
+    });
+  });
+}
+
+/* 把清单里还缺的文件补进缓存：已有的跳过（所以可以随时续传） */
+function warmAll(onProgress) {
+  if (warming) return warming;
+  var total = FILES.length, idx = 0, ok = 0;
+  warming = caches.open(CACHE).then(function (cache) {
+    function step() {
+      if (idx >= total) return ok;
+      var batch = FILES.slice(idx, idx + 8);
+      return Promise.all(batch.map(function (u) {
+        return cache.match(u, { ignoreSearch: true }).then(function (hit) {
+          if (hit) { ok++; return; }
+          return fetchOne(u).then(function (res) {
+            if (!res) return;
+            return cache.put(u, res).then(function () { ok++; }).catch(function () { });
+          });
+        }).catch(function () { });
+      })).then(function () {
+        idx += batch.length;
+        if (onProgress) { try { onProgress(ok, total); } catch (e) { } }
+        return step();
+      });
+    }
+    return step();
+  }).then(function (count) {
+    warming = null;
+    return count;
+  }).catch(function () {
+    warming = null;
+    return 0;
+  });
+  return warming;
+}
+
+/* 数一数清单里有多少个文件已经存进缓存 */
 function countCached() {
   return caches.open(CACHE).then(function (cache) {
     var hit = 0, i = 0;
@@ -45,14 +94,12 @@ function countCached() {
   }).catch(function () { return 0; });
 }
 
+/* 安装：不等下载，立刻进入下一步，避免网络慢时一直卡在「准备中」 */
 self.addEventListener('install', function (e) {
-  e.waitUntil(
-    caches.open(CACHE)
-      .then(function (c) { return warm(c, FILES); })
-      .then(function () { return self.skipWaiting(); })
-  );
+  e.waitUntil(caches.open(CACHE).then(function () { return self.skipWaiting(); }));
 });
 
+/* 激活：清掉旧版本缓存，接管页面，然后在后台补下载（带进度广播） */
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
@@ -60,6 +107,14 @@ self.addEventListener('activate', function (e) {
         if (k !== CACHE) return caches.delete(k);
       }));
     }).then(function () { return self.clients.claim(); })
+      .then(function () {
+        return warmAll(function (ok, total) {
+          broadcast({ type: 'PROGRESS', version: VERSION, cached: ok, total: total });
+        });
+      })
+      .then(function (ok) {
+        broadcast({ type: 'WARMED', version: VERSION, cached: ok, total: FILES.length });
+      }).catch(function () { })
   );
 });
 
@@ -69,13 +124,14 @@ self.addEventListener('message', function (e) {
   var reply = function (msg) { if (e.source) e.source.postMessage(msg); };
   if (d.type === 'STATUS') {
     e.waitUntil(countCached().then(function (n) {
-      reply({ type: 'STATUS', version: VERSION, cached: n, total: FILES.length });
+      reply({ type: 'STATUS', version: VERSION, cached: n, total: FILES.length, warming: !!warming });
     }));
   } else if (d.type === 'WARM') {
-    e.waitUntil(caches.open(CACHE).then(function (c) { return warm(c, FILES); })
-      .then(countCached).then(function (n) {
-        reply({ type: 'WARMED', version: VERSION, cached: n, total: FILES.length });
-      }));
+    e.waitUntil(warmAll(function (ok, total) {
+      broadcast({ type: 'PROGRESS', version: VERSION, cached: ok, total: total });
+    }).then(countCached).then(function (n) {
+      broadcast({ type: 'WARMED', version: VERSION, cached: n, total: FILES.length });
+    }));
   }
 });
 
