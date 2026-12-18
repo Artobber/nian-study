@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音乐启蒙 · 听音、认琴键、跟弹儿歌</title>
+<link rel="stylesheet" href="../assets/duo-inner.css">
+<link rel="stylesheet" href="../assets/duo-art.css">
+<style>
+  .panel{
+    margin-top:14px; background:#fff;
+    border:2px solid var(--line); border-radius:var(--r-lg);
+    box-shadow:0 2px 0 var(--line);
+    padding:20px 18px 22px;
+  }
+  .songs{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  .songs .label{ font-family:var(--font-cn); font-size:13px; color:var(--ink3); margin-right:2px; }
+  .songs button{
+    border:2px solid var(--line); background:#fff; color:var(--ink2);
+    font-family:var(--font-cn); font-size:13.5px; letter-spacing:.3px;
+    padding:8px 16px; border-radius:var(--r-pill);
+    box-shadow:0 3px 0 var(--line); cursor:pointer;
+    transition:transform .07s, box-shadow .07s, background .15s, color .15s, border-color .15s;
+  }
+  .songs button:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line); }
+  .songs button.on{
+    background:var(--accent); border-color:var(--accent-d); color:#fff;
+    box-shadow:0 3px 0 var(--accent-d);
+  }
+  .songs .demo{ margin-left:auto; background:var(--accent-t); color:var(--accent-d); border-color:transparent; box-shadow:0 3px 0 rgba(0,0,0,.06); }
+
+  .seq{ display:flex; gap:7px; flex-wrap:wrap; min-height:42px; margin:8px 0 4px; }
+  .chip{
+    width:38px; height:38px; border-radius:11px;
+    background:var(--bg2); color:var(--ink3);
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Nunito",Georgia,serif; font-size:17px; font-weight:900;
+    transition:transform .18s, background .18s, color .18s;
+  }
+  .chip.now{
+    background:var(--accent); color:#fff; transform:translateY(-4px);
+    box-shadow:0 4px 0 var(--accent-d);
+  }
+  .chip.done{ background:var(--green-t); color:var(--green-d); }
+  .hint{ font-family:var(--font-cn); font-size:13px; color:var(--ink2); margin-top:8px; min-height:22px; letter-spacing:.3px; }
+
+  .pianoWrap{ position:relative; width:100%; height:206px; margin-top:18px; }
+  .white{ display:flex; height:100%; position:absolute; inset:0; z-index:1; }
+  .key{
+    flex:1; border:2px solid var(--line); border-bottom-width:5px;
+    border-radius:0 0 14px 14px;
+    background:linear-gradient(#fff,#fbfbfb);
+    display:flex; flex-direction:column; justify-content:flex-end; align-items:center;
+    padding-bottom:14px; cursor:pointer; user-select:none; position:relative;
+    transition:transform .06s, background .1s, border-color .1s;
+  }
+  .key:first-child{ border-radius:14px 0 14px 14px; }
+  .key:last-child{ border-radius:0 14px 14px 14px; }
+  .key .name{ font-family:"Nunito",Georgia,serif; font-size:19px; font-weight:900; color:var(--ink2); }
+  .key .num{ font-family:"Nunito",sans-serif; font-size:11.5px; font-weight:800; color:var(--ink3); margin-top:2px; }
+  .key.pressed{ background:linear-gradient(#fff,var(--accent-t)); border-color:var(--accent); transform:translateY(3px); border-bottom-width:2px; }
+  .black{
+    position:absolute; top:0; height:62%; width:8%; border-radius:0 0 10px 10px;
+    background:linear-gradient(#4a4a4a,#2b2b2b); z-index:2; cursor:pointer;
+    display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px;
+    color:#d0d0d0; font-family:"Nunito",sans-serif; font-size:11px; font-weight:800;
+    box-shadow:0 4px 0 #1a1a1a;
+    transition:transform .06s, box-shadow .06s;
+  }
+  .black.pressed{ transform:translateY(4px); box-shadow:0 0 0 #1a1a1a; background:linear-gradient(#5f5f5f,#3a3a3a); }
+
+  .toast{
+    position:fixed; left:50%; top:20%; transform:translateX(-50%);
+    background:var(--accent); color:#fff;
+    padding:14px 26px; border-radius:var(--r-md);
+    font-family:var(--font-cn); font-size:17px; letter-spacing:.5px;
+    box-shadow:0 5px 0 var(--accent-d);
+    opacity:0; pointer-events:none; transition:.3s; z-index:100;
+  }
+  .toast.show{ opacity:1; transform:translate(-50%,-8px); }
+
+  @media (max-width:560px){
+    .pianoWrap{ height:170px; }
+    .key .name{ font-size:15px; }
+    .key .num{ font-size:10px; }
+    .songs .demo{ margin-left:0; }
+  }
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="年年学习角">
+<script src="../assets/pwa.js" defer></script>
+</head>
+<body class="t-music">
+
+<header class="di-bar">
+  <div class="di-bar-in">
+    <a class="di-back" href="../index.html"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>学习中心</a>
+    <div class="di-brand">
+      <span class="di-brand-mark"><b data-illu="music"></b></span>
+      <div style="min-width:0">
+        <div class="di-title">音乐启蒙</div>
+        <small style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-top:1px">认琴键 · 听音高 · 跟弹</small>
+      </div>
+    </div>
+    <span class="di-pill">♪ 5 分钟</span>
+  </div>
+</header>
+
+<main class="di-page">
+  <section class="di-hero">
+    <div class="di-hero-txt">
+      <div class="di-hero-kicker">5 岁 · 音乐</div>
+      <h1>八个小琴键<br>十首儿歌</h1>
+      <p>先自由弹，感受高音低音；再跟着亮起来的键一个音一个音弹。</p>
+    </div>
+    <div class="di-hero-art" data-illu="hero-music"></div>
+  </section>
+
+  <div class="art-say">
+    <span class="art-say-art art-float" data-illu="mascot"></span>
+    <div class="art-say-balloon">
+      <b>先随便按。</b>听到「高音」和「低音」不一样，就已经在学音乐了，不用弹对。
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="songs">
+      <span class="label">跟弹：</span>
+      <button data-s="free" class="on">自由弹</button>
+      <button data-s="star">小星星</button>
+      <button data-s="tiger">两只老虎</button>
+      <button data-s="bee">小蜜蜂</button>
+      <button data-s="birth">生日快乐</button>
+      <button data-s="swallow">小燕子</button>
+      <button data-s="turnip">拔萝卜</button>
+      <button data-s="friend">找朋友</button>
+      <button data-s="doll">洋娃娃和小熊跳舞</button>
+      <button data-s="cuckoo">布谷鸟</button>
+      <button data-s="train">火车开啦</button>
+      <button class="demo" id="demo">▶ 听一遍</button>
+    </div>
+
+    <div class="seq" id="seq"></div>
+    <div class="hint" id="hint">点琴键就能发声。先让孩子随便按，熟悉「高音、低音」。</div>
+
+    <div class="pianoWrap" id="piano">
+      <div class="white" id="white"></div>
+    </div>
+  </div>
+
+  <div class="art-badge-row">
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-drum"></div><b>八个琴键</b>
+    </div>
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-star3"></div><b>十首儿歌</b>
+    </div>
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-bulb"></div><b>听高低音</b>
+    </div>
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-spark"></div><b>跟着弹</b>
+    </div>
+  </div>
+
+  <p class="di-foot">
+    <b>家长用法</b>：一次 5 分钟。①先自由弹，感受高低；②点「听一遍」让他听旋律；
+    ③跟着亮起来的琴键一个音一个音弹。5 岁不需要识五线谱，先建立「音高—琴键」的对应和节奏感就够了。
+    电脑键盘的 1234567 也能弹。
+  </p>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="../assets/illu.js"></script>
+<script>
+const WHITE = [
+  {n:"C4", s:"do", k:"1"}, {n:"D4", s:"re", k:"2"}, {n:"E4", s:"mi", k:"3"},
+  {n:"F4", s:"fa", k:"4"}, {n:"G4", s:"so", k:"5"}, {n:"A4", s:"la", k:"6"},
+  {n:"B4", s:"si", k:"7"}, {n:"C5", s:"do", k:"1"}
+];
+const BLACK = [
+  {n:"C#4", left:"8.5%"}, {n:"D#4", left:"21%"}, {n:"F#4", left:"46%"},
+  {n:"G#4", left:"58.5%"}, {n:"A#4", left:"71%"}
+];
+const FREQ = {
+  "C4":261.63,"C#4":277.18,"D4":293.66,"D#4":311.13,"E4":329.63,"F4":349.23,
+  "F#4":369.99,"G4":392.00,"G#4":415.30,"A4":440.00,"A#4":466.16,"B4":493.88,"C5":523.25
+};
+
+const SONGS = {
+  star:  { name:"小星星", notes:["C4","C4","G4","G4","A4","A4","G4","F4","F4","E4","E4","D4","D4","C4",
+                                 "G4","G4","F4","F4","E4","E4","D4","G4","G4","F4","F4","E4","E4","D4",
+                                 "C4","C4","G4","G4","A4","A4","G4","F4","F4","E4","E4","D4","D4","C4"] },
+  tiger: { name:"两只老虎", notes:["C4","D4","E4","C4","C4","D4","E4","C4","E4","F4","G4","E4","F4","G4",
+                                   "G4","A4","G4","F4","E4","C4","G4","A4","G4","F4","E4","C4","C4","G4","C5","C4","G4","C5"] },
+  bee:   { name:"小蜜蜂", notes:["G4","E4","E4","F4","D4","D4","C4","D4","E4","F4","G4","G4","G4"] },
+  birth: { name:"生日快乐", notes:["C4","C4","D4","C4","F4","E4",
+                                   "C4","C4","D4","C4","G4","F4",
+                                   "C4","C4","C5","A4","F4","E4","D4",
+                                   "B4","B4","A4","F4","G4","F4"] },
+  swallow:{ name:"小燕子", notes:["C4","C4","D4","E4","E4","D4","C4","D4","E4","E4","F4","D4",
+                                  "E4","E4","F4","G4","G4","F4","E4","D4","C4"] },
+  turnip:{ name:"拔萝卜", notes:["C4","D4","E4","C4","C4","D4","E4","C4",
+                                 "E4","F4","G4","E4","F4","G4","G4","A4","G4","F4","E4","C4"] },
+  friend:{ name:"找朋友", notes:["C4","C4","C4","C4","D4","E4","D4","C4","C4","D4","E4","C4",
+                                 "G4","E4","D4","E4","C4","D4","E4","C4"] },
+  doll:  { name:"洋娃娃和小熊跳舞", notes:["C4","C4","D4","E4","E4","D4","C4","D4","E4","E4","F4","E4","D4","C4",
+                                         "D4","D4","E4","F4","F4","E4","D4","E4","F4","G4","F4","E4","D4"] },
+  cuckoo:{ name:"布谷鸟", notes:["F4","E4","D4","C4","F4","E4","D4","C4",
+                                 "G4","F4","E4","D4","G4","F4","E4","D4","C4"] },
+  train: { name:"火车开啦", notes:["C4","D4","E4","F4","G4","A4","G4","F4","E4","D4","C4",
+                                   "C4","D4","E4","F4","E4","D4","C4"] }
+};
+
+let audioCtx = null;
+function ctx(){
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function tone(note, dur){
+  const c = ctx(), f = FREQ[note];
+  if (!f) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = 'triangle'; o.frequency.value = f;
+  const t = c.currentTime;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.32, t + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.45));
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + (dur || 0.45) + 0.02);
+}
+
+/* 键盘渲染 */
+const whiteBox = document.getElementById('white');
+whiteBox.innerHTML = WHITE.map(k =>
+  `<div class="key" data-n="${k.n}"><div class="num">${k.k} · ${k.s}</div><div class="name">${k.n.replace('4','').replace('5','')}</div></div>`
+).join('');
+BLACK.forEach(b => {
+  const el = document.createElement('div');
+  el.className = 'black'; el.style.left = b.left; el.dataset.n = b.n;
+  el.textContent = b.n.replace('#','♯').replace('4','');
+  document.getElementById('piano').appendChild(el);
+});
+
+function flash(el){
+  el.classList.add('pressed');
+  setTimeout(() => el.classList.remove('pressed'), 160);
+}
+
+/* 跟弹状态 */
+let curSong = 'free', pos = 0, playingDemo = false;
+
+function renderSeq(){
+  const s = SONGS[curSong];
+  const seq = document.getElementById('seq');
+  if (curSong === 'free') { seq.innerHTML = ''; document.getElementById('hint').textContent = '点琴键就能发声。先让孩子随便按，熟悉“高音、低音”。'; return; }
+  seq.innerHTML = s.notes.map((n, i) => {
+    const w = WHITE.find(x => x.n === n);
+    const label = w ? w.k : '♯';
+    return `<div class="chip ${i < pos ? 'done' : ''} ${i === pos ? 'now' : ''}">${label}</div>`;
+  }).join('');
+  document.getElementById('hint').textContent = pos >= s.notes.length
+    ? `🎉 《${s.name}》弹完啦！再点一次“${s.name}”可以重新弹。`
+    : `《${s.name}》第 ${pos+1} / ${s.notes.length} 个音：弹亮起来的那个键`;
+  if (pos === 0 || pos >= s.notes.length) {
+    // 提示下一键名称
+  }
+}
+
+function pressNote(note, fromUser){
+  tone(note, 0.4);
+  const el = document.querySelector(`[data-n="${note}"]`);
+  if (el) flash(el);
+
+  if (!fromUser || curSong === 'free' || playingDemo) return;
+  const s = SONGS[curSong];
+  if (pos >= s.notes.length) return;
+  if (s.notes[pos] === note) {
+    pos++;
+    renderSeq();
+    if (pos >= s.notes.length) {
+      toast(`🎉 《${s.name}》完成！`);
+      setTimeout(() => say(`太棒了，${s.name}弹完了`), 300);
+    }
+  }
+}
+
+function say(t){
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'zh-CN'; u.rate = 1; u.pitch = 1.3;
+  speechSynthesis.speak(u);
+}
+
+function toast(t){
+  const el = document.getElementById('toast');
+  el.textContent = t; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 1600);
+}
+
+document.getElementById('piano').addEventListener('pointerdown', e => {
+  const el = e.target.closest('[data-n]');
+  if (!el) return;
+  pressNote(el.dataset.n, true);
+});
+
+/* 电脑键盘也能弹：1234567 */
+const KEYMAP = { "1":"C4","2":"D4","3":"E4","4":"F4","5":"G4","6":"A4","7":"B4","8":"C5" };
+document.addEventListener('keydown', e => {
+  const n = KEYMAP[e.key];
+  if (n) pressNote(n, true);
+});
+
+/* 选歌 */
+document.querySelectorAll('.songs button[data-s]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.songs button[data-s]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  curSong = b.dataset.s; pos = 0; renderSeq();
+  if (curSong !== 'free') say(`我们来弹${SONGS[curSong].name}`);
+});
+
+/* 听一遍 */
+document.getElementById('demo').onclick = async () => {
+  if (curSong === 'free') { toast('先选一首儿歌'); return; }
+  if (playingDemo) return;
+  playingDemo = true;
+  const notes = SONGS[curSong].notes;
+  pos = 0; renderSeq();
+  for (let i = 0; i < notes.length; i++) {
+    tone(notes[i], 0.38);
+    const el = document.querySelector(`[data-n="${notes[i]}"]`);
+    if (el) flash(el);
+    pos = i + 1; renderSeq();
+    await new Promise(r => setTimeout(r, 520));
+  }
+  playingDemo = false;
+  pos = 0; renderSeq();
+  document.getElementById('hint').textContent = '该你啦！跟着亮起来的琴键弹一遍。';
+};
+
+renderSeq();
+</script>
+</body>
+</html>

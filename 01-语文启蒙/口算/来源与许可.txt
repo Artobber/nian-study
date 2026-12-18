@@ -1,0 +1,8 @@
+本页来自开源项目 dhjz/hanzi-study
+https://github.com/dhjz/hanzi-study
+
+Licensed under the MIT License.
+版权归原作者 dhjz 所有。
+
+原项目的识字闯关部分（1520 字）未被采用，已从本地学习中心中移除；
+仅保留本页与"口算"页，作为古诗诵读与加减法练习的补充。

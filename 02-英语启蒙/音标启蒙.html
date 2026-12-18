@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音标启蒙 · 48 个国际音标</title>
+<link rel="stylesheet" href="../assets/duo-inner.css">
+<link rel="stylesheet" href="../assets/duo-art.css">
+<style>
+  /* ---------- 音标页专属（ipa- 前缀） ---------- */
+  body{ background:#fff; }
+
+  .ipa-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(126px,1fr));
+    gap:10px; margin-top:14px;
+  }
+  .ipa-card{
+    position:relative; cursor:pointer;
+    background:#fff; border:2px solid var(--line); border-radius:var(--r-md);
+    box-shadow:0 3px 0 var(--line);
+    padding:11px 6px 9px; text-align:center;
+    transition:transform .1s, box-shadow .1s, border-color .16s, background .16s;
+  }
+  .ipa-card:hover{ transform:translateY(-2px); box-shadow:0 5px 0 var(--line); }
+  .ipa-card:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line); }
+  .ipa-card.on{
+    border-color:var(--accent); background:var(--accent-t);
+    box-shadow:0 3px 0 #b9e4f8;
+  }
+  .ipa-card .big{
+    /* 音标符号用系统字体：Nunito 的 IPA 字形太像拉丁字母（ʌ 成 Λ、ɒ 成 D），
+       系统字体（Segoe UI / 苹方 / Helvetica）的 IPA 才标准 */
+    font-family:"Segoe UI","Helvetica Neue","Arial Unicode MS",Arial,sans-serif; font-weight:700;
+    font-size:23px; line-height:1.35; color:var(--ink); letter-spacing:.2px;
+  }
+  .ipa-card.on .big{ color:var(--accent-d); }
+  .ipa-card .ex{
+    margin-top:1px; font-family:"Nunito",sans-serif; font-weight:800;
+    font-size:12.5px; color:var(--ink2);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .ipa-card .cn{ font-size:10.5px; color:var(--ink3); margin-top:1px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  /* 清浊标记：辅音才有 */
+  .ipa-card .vc{
+    position:absolute; top:5px; right:6px;
+    font-size:9.5px; font-weight:900; letter-spacing:0;
+    padding:0 4px; border-radius:6px; line-height:15px;
+    background:var(--bg2); color:var(--ink3);
+  }
+  .ipa-card .vc.vd{ background:#eef6ff; color:#3f7fb0; }
+  .ipa-card.on .vc{ background:#fff; color:var(--accent-d); }
+
+  /* 选中后的说明条 */
+  .ipa-detail{
+    margin-top:12px; padding:13px 16px; border-radius:14px;
+    background:var(--accent-t); border:2px solid #b9e4f8;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    min-height:60px;
+  }
+  .ipa-detail .sym{
+    font-family:"Segoe UI","Helvetica Neue","Arial Unicode MS",Arial,sans-serif; font-weight:700;
+    font-size:26px; color:var(--accent-d); flex:0 0 auto;
+  }
+  .ipa-detail .txt{ flex:1 1 220px; min-width:0; }
+  .ipa-detail .txt b{ display:block; font-size:14px; color:#1d5f86; letter-spacing:.3px; }
+  .ipa-detail .txt small{ display:block; font-size:12.5px; color:#4a7f9e; margin-top:3px; line-height:1.6; }
+  .ipa-say{
+    display:inline-flex; align-items:center; gap:7px; flex:0 0 auto;
+    padding:9px 16px; border-radius:var(--r-pill); cursor:pointer;
+    background:#fff; color:var(--accent-d); border:2px solid #9ed6f2;
+    box-shadow:0 3px 0 #9ed6f2;
+    font-family:var(--font-cn); font-size:14px; letter-spacing:.4px;
+    transition:transform .07s, box-shadow .07s;
+  }
+  .ipa-say:active{ transform:translateY(3px); box-shadow:0 0 0 #9ed6f2; }
+  .ipa-say svg{ width:16px; height:16px; }
+  .ipa-say.playing{ animation:pulse .6s ease 2; }
+  @keyframes pulse{ 50%{ transform:scale(1.06) } }
+
+  /* 练习区 */
+  .ipa-board{
+    margin-top:14px; background:#fff;
+    border:2px solid var(--line); border-radius:var(--r-lg);
+    box-shadow:0 2px 0 var(--line);
+    padding:20px 18px; min-height:340px;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .ipa-q{
+    font-family:var(--font-cn); font-size:16.5px; color:var(--ink2);
+    text-align:center; line-height:1.7; letter-spacing:.3px;
+  }
+  .ipa-q b{ color:var(--accent-d); }
+  .ipa-stage{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:12px; min-height:132px; margin:8px 0 2px;
+  }
+  /* 大喇叭：题目就靠听，所以给一个可以反复点的实体按钮 */
+  .ipa-bigspk{
+    width:84px; height:84px; border-radius:50%; border:0; cursor:pointer;
+    background:var(--accent); color:#fff; display:grid; place-items:center;
+    box-shadow:0 5px 0 var(--accent-d);
+    transition:transform .07s, box-shadow .07s, filter .15s;
+  }
+  .ipa-bigspk:hover{ filter:brightness(1.06); }
+  .ipa-bigspk:active{ transform:translateY(5px); box-shadow:0 0 0 var(--accent-d); }
+  .ipa-bigspk svg{ width:38px; height:38px; }
+  .ipa-bigspk.playing{ animation:pulse .6s ease 2; }
+  .ipa-reveal{
+    font-family:"Nunito",var(--font-cn); font-size:15px; font-weight:800;
+    color:var(--ink3); letter-spacing:.3px; text-align:center; line-height:1.5;
+    min-height:24px;
+  }
+  .ipa-reveal b{ color:var(--accent-d); font-size:22px; }
+  .ipa-stage .word{
+    font-family:"Nunito",sans-serif; font-weight:900; font-size:46px; line-height:1.1;
+    color:var(--ink); letter-spacing:.5px;
+  }
+  .ipa-stage .cnw{ font-size:13px; color:var(--ink3); }
+  .ipa-opts{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:10px;
+    width:100%; max-width:640px; margin-top:16px;
+  }
+  .ipa-opt{
+    background:#fff; border:2px solid var(--line); border-radius:var(--r-md);
+    padding:15px 4px; text-align:center;
+    font-family:"Segoe UI","Helvetica Neue","Arial Unicode MS",Arial,sans-serif;
+    font-size:22px; font-weight:700; color:var(--ink);
+    box-shadow:0 4px 0 var(--line); cursor:pointer; user-select:none;
+    transition:transform .07s, box-shadow .07s, border-color .15s, background .15s;
+  }
+  .ipa-opt:hover{ border-color:var(--line2); }
+  .ipa-opt:active{ transform:translateY(4px); box-shadow:0 0 0 var(--line); }
+  .ipa-opt.ok{ border-color:var(--green); background:var(--green-t); color:var(--green-d); box-shadow:0 4px 0 #cbeab8; }
+  .ipa-opt.no{ border-color:#ff9c9c; background:#fff2f2; color:#e35b5b; box-shadow:0 4px 0 #ffd6d6; animation:diShake .36s; }
+  @keyframes diShake{
+    0%,100%{ transform:translateX(0) } 20%{ transform:translateX(-8px) }
+    40%{ transform:translateX(7px) } 60%{ transform:translateX(-5px) } 80%{ transform:translateX(3px) }
+  }
+  .ipa-bar{
+    width:100%; max-width:640px; display:flex; justify-content:space-between; align-items:center;
+    margin-top:16px; font-size:13px; color:var(--ink3); font-weight:700;
+  }
+  .ipa-stars{ display:flex; align-items:center; gap:2px; }
+  .ipa-stars .st{ width:15px; height:15px; }
+  .ipa-stars .more{ margin-left:3px; font-size:12px; font-weight:900; color:#b58a00; }
+  .ipa-again{
+    display:none; margin-top:18px;
+    background:var(--accent); color:#fff;
+    font-family:var(--font-cn); font-size:16px; letter-spacing:.8px;
+    padding:13px 28px; border-radius:var(--r-md);
+    box-shadow:0 4px 0 var(--accent-d);
+    transition:transform .07s, box-shadow .07s, filter .15s;
+  }
+  .ipa-again:hover{ filter:brightness(1.06); }
+  .ipa-again:active{ transform:translateY(4px); box-shadow:0 0 0 var(--accent-d); }
+
+  .ipa-tip{
+    margin-top:16px; padding:12px 16px; border-radius:14px;
+    background:#FFF8EC; color:#8A6A3A; font-size:12.5px; line-height:1.8;
+  }
+  .ipa-tip b{ color:#7a5522; }
+
+  /* 易混对比 */
+  .ipa-pairs{ display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; margin-top:12px; }
+  .ipa-pair{
+    background:#fff; border:2px solid var(--line); border-radius:var(--r-md);
+    box-shadow:0 3px 0 var(--line); padding:11px 13px; cursor:pointer;
+    display:flex; align-items:center; gap:10px;
+    transition:transform .1s, box-shadow .1s, border-color .15s;
+  }
+  .ipa-pair:hover{ transform:translateY(-2px); box-shadow:0 5px 0 var(--line); border-color:var(--line2); }
+  .ipa-pair .pp{ font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; font-weight:700; font-size:17px; color:var(--accent-d); }
+  .ipa-pair .pw{ font-family:"Nunito",sans-serif; font-weight:800; font-size:13px; color:var(--ink2); }
+  .ipa-pair .sep{ width:1px; height:26px; background:var(--line); }
+
+  @media (max-width:720px){
+    .ipa-grid{ grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:8px; }
+    .ipa-card .big{ font-size:20px; }
+    .ipa-opts{ grid-template-columns:repeat(2,1fr); }
+    .ipa-stage .word{ font-size:36px; }
+  }
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="年年学习角">
+<script src="../assets/pwa.js" defer></script>
+</head>
+<body class="t-en">
+
+<div class="di-bar">
+  <div class="di-bar-in">
+    <a class="di-back" href="../index.html"><span data-illu="back"></span>学习中心</a>
+    <div class="di-brand">
+      <span class="di-brand-mark" data-illu="book"></span>
+      <div class="di-title">音标启蒙<small>48 个国际音标 · 听词辨音</small></div>
+    </div>
+    <a class="di-pill" href="字母启蒙.html">字母</a>
+  </div>
+</div>
+
+<main class="di-page">
+
+  <section class="di-hero">
+    <div class="di-hero-txt">
+      <div class="di-hero-kicker">5 岁 · 英语</div>
+      <h1>先听清声音，再看符号</h1>
+      <p>48 个音标分三组：单元音、双元音、辅音。点一张卡就听它所在的单词，再听一次，跟着说。</p>
+    </div>
+    <span class="di-hero-art" data-illu="hero-en"></span>
+  </section>
+
+  <div class="art-say">
+    <span class="art-say-art art-float" data-illu="mascot"></span>
+    <div class="art-say-balloon">
+      <b>5 岁别急着记符号。</b>先让耳朵分得清「长音短音」，符号见多了自然就认了。
+    </div>
+  </div>
+
+  <div class="di-seg" id="seg">
+    <button class="on" data-m="learn">认音标</button>
+    <button data-m="play">练一练</button>
+  </div>
+
+  <!-- ========== 认音标 ========== -->
+  <section id="panel-learn">
+    <div class="di-seg" id="groupSeg" style="margin-top:12px">
+      <button class="on" data-g="m">单元音 12</button>
+      <button data-g="d">双元音 8</button>
+      <button data-g="c">辅音 28</button>
+    </div>
+
+    <div class="di-sec" style="margin-top:18px">
+      <h2 id="gTitle">单元音</h2>
+      <span id="gSub">点一张卡听例词</span>
+    </div>
+
+    <div class="ipa-grid" id="grid"></div>
+
+    <div class="ipa-detail" id="detail" style="display:none">
+      <span class="sym" id="dSym">/iː/</span>
+      <span class="txt"><b id="dName">长衣音</b><small id="dTip">嘴角往两边拉开</small></span>
+      <button class="ipa-say" id="dSay">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        再听一次
+      </button>
+    </div>
+
+    <div class="di-sec" style="margin-top:22px">
+      <h2>最容易混的六组</h2>
+      <span>点一下，两个词连着听</span>
+    </div>
+    <div class="ipa-pairs" id="pairs"></div>
+
+    <div class="ipa-tip">
+      <b>怎么教</b>：先别讲符号，先让孩子听出差别。比如 /iː/ 和 /ɪ/——tree 的「衣」要拉长，six 的「衣」短而松。
+      听得出来，再指着卡片告诉他「这两个符号长得不一样」。<b>符号是给大人看的，孩子只要耳朵过关。</b>
+      本页例词大多用本机录音，断网也能听；标了「系统语音」的几张走浏览器朗读，没有英文语音包时不会出声，但卡片照常能看。
+    </div>
+  </section>
+
+  <!-- ========== 练一练 ========== -->
+  <section id="panel-play" style="display:none">
+    <div class="ipa-board">
+      <div class="ipa-q" id="q">听一个单词，选出它里面有哪个音</div>
+      <div class="ipa-stage" id="stage"></div>
+      <div class="ipa-opts" id="opts"></div>
+      <div class="ipa-bar">
+        <span id="progress">第 1 题 / 共 10 题</span>
+        <span class="ipa-stars" id="stars"></span>
+      </div>
+      <button class="ipa-again" id="again">再玩一轮</button>
+    </div>
+    <div class="ipa-tip">
+      <b>玩法</b>：系统读一个单词，从四个音标里选出它含有的那个音。选错会把正确答案亮出来，不扣分，可以一直试。
+    </div>
+  </section>
+
+</main>
+
+<script src="../assets/illu.js"></script>
+<script>
+/* ============================================================
+   48 个国际音标（按中国英语课本的分法：20 元音 + 28 辅音）
+   f: 本机录音文件名；没有 f 的用浏览器朗读（标「系统语音」）
+   ============================================================ */
+var VOW_M = [
+  {t:'iː', name:'长衣音', w:'tree',  cn:'树',   f:'w-tree.wav',  tip:'嘴角往两边拉开，像微笑，声音拉长。别跟 /ɪ/ 混，那个短。'},
+  {t:'ɪ',  name:'短衣音', w:'six',   cn:'六',   f:'w-six.wav',   tip:'比 /iː/ 短、松，嘴角不用力。听起来介于「衣」和「诶」之间。'},
+  {t:'e',  name:'小开口', w:'pen',   cn:'钢笔', f:'w-pen.wav',   tip:'嘴巴半开，舌尖抵下齿，声音短。'},
+  {t:'æ',  name:'大开口', w:'cat',   cn:'猫',   f:'w-cat.wav',   tip:'嘴张大，能塞进一根手指，下巴放下来。'},
+  {t:'ɑː', name:'长啊音', w:'car',   cn:'汽车', f:'w-car.wav',   tip:'嘴巴张大，舌根往后缩，声音拉长。'},
+  {t:'ɒ',  name:'短哦音', w:'fox',   cn:'狐狸', f:'w-fox.wav',   tip:'嘴唇略圆，短促，不拖长。'},
+  {t:'ɔː', name:'长哦音', w:'door',  cn:'门',   f:'w-door.wav',  tip:'嘴唇收圆并往前突，声音拉长。'},
+  {t:'ʊ',  name:'短乌音', w:'wolf',  cn:'狼',   f:'w-wolf.wav',  tip:'嘴唇微圆，短而不紧张。'},
+  {t:'uː', name:'长乌音', w:'moon',  cn:'月亮', f:'w-moon.wav',  tip:'嘴唇收得很圆，像要吹口哨，声音拉长。'},
+  {t:'ʌ',  name:'短啊音', w:'up',    cn:'向上', f:'w-up.wav',    tip:'嘴巴半开，声音短而重，像被吓一跳的「啊」。'},
+  {t:'ɜː', name:'卷舌长音', w:'girl', cn:'女孩', f:'w-girl.wav', tip:'舌身平放稍后缩，声音拉长，别卷舌过头。'},
+  {t:'ə',  name:'轻声',   w:'banana', cn:'香蕉', f:'w-banana.wav', tip:'所有元音里最轻最短的一个，永远不重读。'}
+];
+var VOW_D = [
+  {t:'eɪ', name:'e 滑向 ɪ', w:'cake', cn:'蛋糕', f:'w-cake.wav', tip:'从「诶」滑向「衣」，前重后轻。'},
+  {t:'aɪ', name:'a 滑向 ɪ', w:'kite', cn:'风筝', f:'w-kite.wav', tip:'从「啊」滑向「衣」，嘴巴由大到小。'},
+  {t:'ɔɪ', name:'ɔ 滑向 ɪ', w:'boy',  cn:'男孩', f:null, tip:'从「哦」滑向「衣」，嘴唇由圆到扁。'},
+  {t:'əʊ', name:'ə 滑向 ʊ', w:'nose', cn:'鼻子', f:'w-nose.wav', tip:'从「呃」滑向「乌」，嘴唇慢慢收圆。'},
+  {t:'aʊ', name:'a 滑向 ʊ', w:'owl',  cn:'猫头鹰', f:'w-owl.wav', tip:'从「啊」滑向「乌」，像被掐了一下的「嗷」。'},
+  {t:'ɪə', name:'ɪ 滑向 ə', w:'ear',  cn:'耳朵', f:null, tip:'从「衣」滑向轻轻的「呃」，别读成两个音。'},
+  {t:'eə', name:'e 滑向 ə', w:'bear', cn:'熊',   f:'w-bear.wav', tip:'从「诶」滑向轻轻的「呃」。'},
+  {t:'ʊə', name:'ʊ 滑向 ə', w:'tour', cn:'旅行', f:null, tip:'从「乌」滑向轻轻的「呃」，现在英音里常读成 /ɔː/。'}
+];
+var CONS = [
+  {t:'p', v:0, w:'pen',   cn:'钢笔', f:'w-pen.wav',   tip:'双唇闭紧再突然放开，不振动声带，送气，像吹灭蜡烛。'},
+  {t:'b', v:1, w:'ball',  cn:'球',   f:'w-ball.wav',  tip:'和 /p/ 一样，但声带振动，不送气。手放喉咙上能感到麻。'},
+  {t:'t', v:0, w:'tiger', cn:'老虎', f:'w-tiger.wav', tip:'舌尖抵上齿龈再弹开，送气。'},
+  {t:'d', v:1, w:'dog',   cn:'小狗', f:'w-dog.wav',   tip:'和 /t/ 一样，但声带振动。'},
+  {t:'k', v:0, w:'cat',   cn:'猫',   f:'w-cat.wav',   tip:'舌根抵软腭再弹开，送气。'},
+  {t:'g', v:1, w:'girl',  cn:'女孩', f:'w-girl.wav',  tip:'和 /k/ 一样，但声带振动。'},
+  {t:'f', v:0, w:'fish',  cn:'鱼',   f:'w-fish.wav',  tip:'上齿轻咬下唇，往外吹气，像吹蜡烛。'},
+  {t:'v', v:1, w:'van',   cn:'货车', f:'w-van.wav',   tip:'和 /f/ 一样，但声带振动，有嗡嗡声。'},
+  {t:'θ', v:0, w:'three', cn:'三',   f:null, tip:'舌尖轻放在上下齿之间，吹气。不是 /s/，舌尖要伸出来一点。'},
+  {t:'ð', v:1, w:'this',  cn:'这个', f:null, tip:'和 /θ/ 一样，但声带振动。the、this、that 开头都是它。'},
+  {t:'s', v:0, w:'sun',   cn:'太阳', f:'w-sun.wav',   tip:'舌尖靠近齿龈，像蛇叫「嘶」。'},
+  {t:'z', v:1, w:'zoo',   cn:'动物园', f:'w-zoo.wav', tip:'和 /s/ 一样，但声带振动，像蜜蜂嗡嗡。'},
+  {t:'ʃ', v:0, w:'shoe',  cn:'鞋',   f:null, tip:'嘴唇稍往前突，像让人安静「嘘」。'},
+  {t:'ʒ', v:1, w:'measure', cn:'测量', f:null, tip:'和 /ʃ/ 一样，但声带振动。usually、vision 里就有它。'},
+  {t:'tʃ', v:0, w:'chair', cn:'椅子', f:null, tip:'/t/ 加 /ʃ/ 连读，像中文「吃」。'},
+  {t:'dʒ', v:1, w:'juice', cn:'果汁', f:'w-juice.wav', tip:'/d/ 加 /ʒ/ 连读，像中文「知」的轻声。'},
+  {t:'tr', v:0, w:'tree', cn:'树',   f:'w-tree.wav',  tip:'/t/ 加 /r/ 连读，像「戳」的起头。'},
+  {t:'dr', v:1, w:'dream', cn:'梦',  f:null, tip:'/d/ 加 /r/ 连读，像「桌」的起头。'},
+  {t:'ts', v:0, w:'cats', cn:'猫（复数）', f:null, tip:'/t/ 加 /s/，专出现在复数词尾，像「次」。'},
+  {t:'dz', v:1, w:'beds', cn:'床（复数）', f:null, tip:'/d/ 加 /z/，也是词尾音，像「兹」。'},
+  {t:'m', v:1, w:'moon', cn:'月亮', f:'w-moon.wav', tip:'双唇闭合，声音从鼻子出来，「呣」。'},
+  {t:'n', v:1, w:'nose', cn:'鼻子', f:'w-nose.wav', tip:'舌尖抵齿龈，鼻音「嗯」。'},
+  {t:'ŋ', v:1, w:'king', cn:'国王', f:'w-king.wav', tip:'舌根抵软腭，鼻音，像「英」的尾音。sing、long 结尾。'},
+  {t:'l', v:1, w:'lion', cn:'狮子', f:'w-lion.wav', tip:'舌尖抵齿龈，气流从舌头两边出来。'},
+  {t:'r', v:1, w:'rabbit', cn:'兔子', f:'w-rabbit.wav', tip:'舌尖卷起但别碰上腭，嘴唇略圆。'},
+  {t:'j', v:1, w:'yellow', cn:'黄色', f:'w-yellow.wav', tip:'半元音，像「衣」，快速滑向后面的元音。'},
+  {t:'w', v:1, w:'water', cn:'水',   f:'w-water.wav', tip:'双唇收圆，像「乌」，快速滑向后面的元音。'},
+  {t:'h', v:0, w:'hat',  cn:'帽子', f:'w-hat.wav',   tip:'张大嘴呼气，像对着玻璃哈气。'}
+];
+
+/* 易混对比：一对音 + 一对词 */
+var PAIRS = [
+  {a:{t:'iː', w:'tree', cn:'树'},  b:{t:'ɪ', w:'six', cn:'六'},   hint:'拉长 vs 短松'},
+  {a:{t:'æ', w:'cat', cn:'猫'},    b:{t:'e', w:'pen', cn:'钢笔'}, hint:'张大 vs 半开'},
+  {a:{t:'ɑː', w:'car', cn:'车'},   b:{t:'ʌ', w:'up', cn:'向上'},  hint:'长后 vs 短促'},
+  {a:{t:'ʊ', w:'wolf', cn:'狼'},   b:{t:'uː', w:'moon', cn:'月亮'}, hint:'短 vs 拉长'},
+  {a:{t:'s', w:'sun', cn:'太阳'},  b:{t:'θ', w:'three', cn:'三'}, hint:'舌平 vs 舌尖伸出'},
+  {a:{t:'ʃ', w:'shoe', cn:'鞋'},   b:{t:'tʃ', w:'chair', cn:'椅子'}, hint:'长嘘 vs 像「吃」'}
+];
+
+var $ = function(s){ return document.querySelector(s); };
+var G = {m:VOW_M, d:VOW_D, c:CONS};
+var TITLES = {m:['单元音','12 个 · 口型不变，声音平稳'], d:['双元音','8 个 · 从一个音滑向另一个音'], c:['辅音','28 个 · 清音不振动，浊音振动']};
+
+/* ---- 发音：优先本机录音，没有就用浏览器朗读 ---- */
+var player = new Audio();
+var speaking = false;
+function say(word, file, btn){
+  if (file){
+    try{
+      player.pause(); player.currentTime = 0;
+      player.src = 'audio/' + file;
+      var p = player.play();
+      if (p && p.catch) p.catch(function(){ tts(word, btn); });
+      flash(btn);
+      return;
+    }catch(e){}
+  }
+  tts(word, btn);
+}
+function tts(word, btn){
+  if (!('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(word);
+    u.lang = 'en-US'; u.rate = .82; u.pitch = 1;
+    var vs = speechSynthesis.getVoices() || [];
+    var en = vs.filter(function(v){ return /^en/i.test(v.lang); })[0];
+    if (en) u.voice = en;
+    speechSynthesis.speak(u);
+    flash(btn);
+  }catch(e){}
+}
+function flash(btn){
+  if (!btn) return;
+  btn.classList.add('playing');
+  setTimeout(function(){ btn.classList.remove('playing'); }, 1200);
+}
+
+/* ============ 认音标 ============ */
+var group = 'm', curIdx = -1;
+function renderGrid(){
+  var list = G[group];
+  $('#gTitle').textContent = TITLES[group][0];
+  $('#gSub').textContent = TITLES[group][1];
+  $('#grid').innerHTML = list.map(function(it, i){
+    var vc = (group === 'c') ? '<span class="vc' + (it.v ? ' vd' : '') + '">' + (it.v ? '浊' : '清') + '</span>' : '';
+    return '<div class="ipa-card" data-i="' + i + '">' + vc +
+             '<div class="big">/' + it.t + '/</div>' +
+             '<div class="ex">' + it.w + '</div>' +
+             '<div class="cn">' + it.cn + '</div>' +
+           '</div>';
+  }).join('');
+}
+function pick(i, card){
+  var it = G[group][i];
+  curIdx = i;
+  [].forEach.call(document.querySelectorAll('.ipa-card'), function(c){ c.classList.remove('on'); });
+  if (card) card.classList.add('on');
+  $('#detail').style.display = 'flex';
+  $('#dSym').textContent = '/' + it.t + '/';
+  $('#dName').textContent = it.name + ' · ' + it.w + ' ' + it.cn;
+  $('#dTip').textContent = it.tip + (it.f ? '' : '（这张走系统语音，需要设备里有英文语音包）');
+  say(it.w, it.f, card || $('#dSay'));
+}
+$('#grid').addEventListener('click', function(e){
+  var c = e.target.closest('.ipa-card');
+  if (c) pick(+c.dataset.i, c);
+});
+$('#dSay').addEventListener('click', function(){
+  if (curIdx < 0) return;
+  var it = G[group][curIdx];
+  say(it.w, it.f, this);
+});
+$('#groupSeg').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  [].forEach.call(this.children, function(x){ x.classList.remove('on'); });
+  b.classList.add('on');
+  group = b.dataset.g; curIdx = -1;
+  $('#detail').style.display = 'none';
+  renderGrid();
+});
+
+/* 易混对比 */
+$('#pairs').innerHTML = PAIRS.map(function(p, i){
+  return '<div class="ipa-pair" data-i="' + i + '">' +
+           '<span class="pp">/' + p.a.t + '/</span><span class="pw">' + p.a.w + '</span>' +
+           '<span class="sep"></span>' +
+           '<span class="pp">/' + p.b.t + '/</span><span class="pw">' + p.b.w + '</span>' +
+         '</div>';
+}).join('');
+$('#pairs').addEventListener('click', function(e){
+  var el = e.target.closest('.ipa-pair'); if (!el) return;
+  var p = PAIRS[+el.dataset.i];
+  var a = findByT(p.a.t), b = findByT(p.b.t);
+  var w1 = (p.a.f || (a && a.f)), w2 = (p.b.f || (b && b.f));
+  say(p.a.w, w1, el);
+  setTimeout(function(){ say(p.b.w, w2, el); }, 900);
+});
+function findByT(t){
+  var all = VOW_M.concat(VOW_D, CONS);
+  for (var i = 0; i < all.length; i++) if (all[i].t === t) return all[i];
+  return null;
+}
+
+/* ============ 练一练：听词选音标 ============ */
+var ALL = VOW_M.concat(VOW_D, CONS);
+var qNo = 0, right = 0, stars = 0, locked = false, ans = null;
+
+function starSVG(){
+  return '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 15.1 9l7 1-5 4.9 1.2 6.9L12 18.5 5.7 21.8 6.9 14.9l-5-4.9 7-1Z" fill="#ffc800"/></svg>';
+}
+function renderStars(){
+  var n = Math.min(stars, 10);
+  $('#stars').innerHTML = starSVG().repeat(n) + (stars > 10 ? '<span class="more">+' + (stars - 10) + '</span>' : '');
+}
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+function nextQ(){
+  if (qNo >= 10){ finish(); return; }
+  qNo++; locked = false;
+  ans = ALL[Math.floor(Math.random() * ALL.length)];
+  var same = ALL.filter(function(x){ return x !== ans; });
+  var opts = shuffle([ans].concat(shuffle(same).slice(0, 3)));
+  $('#progress').textContent = '第 ' + qNo + ' 题 / 共 10 题';
+  $('#q').innerHTML = '听一听，这个单词里有哪个音？';
+  $('#stage').innerHTML =
+    '<button class="ipa-bigspk" id="qSay" aria-label="再听一遍">' +
+      '<svg viewBox="0 0 24 24" fill="none"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+    '</button>' +
+    '<div class="ipa-reveal" id="reveal">点喇叭再听一遍，选出你听到的音</div>';
+  $('#qSay').addEventListener('click', function(){ say(ans.w, ans.f, this); });
+  $('#opts').innerHTML = opts.map(function(o){
+    return '<button class="ipa-opt" data-t="' + o.t + '">/' + o.t + '/</button>';
+  }).join('');
+  say(ans.w, ans.f, null);
+}
+$('#opts').addEventListener('click', function(e){
+  var b = e.target.closest('.ipa-opt'); if (!b || locked) return;
+  if (b.dataset.t === ans.t){
+    locked = true; right++; stars++;
+    b.classList.add('ok'); renderStars();
+    var rv = $('#reveal');
+    if (rv) rv.innerHTML = '<b>' + ans.w + '</b> ' + ans.cn + ' · /' + ans.t + '/';
+    setTimeout(nextQ, 1100);
+  } else {
+    b.classList.add('no');
+    setTimeout(function(){ b.classList.remove('no'); }, 500);
+  }
+});
+function finish(){
+  $('#q').innerHTML = '这轮结束：答对 <b>' + right + ' / 10</b>';
+  $('#stage').innerHTML = '<div class="word">🎉</div>';
+  $('#opts').innerHTML = '';
+  $('#progress').textContent = '共 10 题';
+  $('#again').style.display = 'inline-block';
+  qNo = 0; right = 0;
+}
+$('#again').addEventListener('click', function(){
+  this.style.display = 'none'; stars = 0; renderStars(); nextQ();
+});
+
+/* 模式切换 */
+$('#seg').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  [].forEach.call(this.children, function(x){ x.classList.remove('on'); });
+  b.classList.add('on');
+  var m = b.dataset.m;
+  $('#panel-learn').style.display = (m === 'learn') ? 'block' : 'none';
+  $('#panel-play').style.display = (m === 'play') ? 'block' : 'none';
+  if (m === 'play' && qNo === 0){ stars = 0; renderStars(); nextQ(); }
+});
+
+renderGrid();
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日运动 · 15分钟亲子体能</title>
+<link rel="stylesheet" href="../assets/duo-inner.css">
+<link rel="stylesheet" href="../assets/duo-art.css">
+<style>
+  /* ---------- 运动页专属 ---------- */
+  body{ background:#fff; }
+
+  .sum-card{
+    margin-top:16px;
+    border:2px solid var(--line); border-radius:var(--r-lg);
+    background:#fff; box-shadow:0 3px 0 var(--line);
+    padding:18px 20px;
+    display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+  }
+  .ring{
+    --p:0turn;
+    width:84px; height:84px; border-radius:50%; flex:0 0 auto;
+    display:grid; place-items:center; position:relative;
+    background:conic-gradient(var(--accent) 0turn, var(--accent) var(--p), #eef0ef var(--p), #eef0ef 1turn);
+    transition:background .5s;
+  }
+  .ring::after{ content:""; position:absolute; inset:9px; background:#fff; border-radius:50%; }
+  .ring span{
+    position:relative; z-index:2;
+    font-family:"Nunito",sans-serif; font-weight:900; font-size:17px;
+    color:var(--accent-d); font-variant-numeric:tabular-nums;
+  }
+  .sumText{ flex:1 1 220px; font-size:13.5px; line-height:1.95; color:var(--ink2); }
+  .sumText b{
+    font-family:"Nunito",var(--font-cn); font-weight:900; font-size:16px;
+    color:var(--accent-d);
+  }
+
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(246px,1fr));
+    gap:14px; margin-top:14px;
+  }
+  .task{
+    position:relative; background:#fff;
+    border:2px solid var(--line); border-radius:var(--r-md);
+    box-shadow:0 3px 0 var(--line);
+    padding:16px 16px 14px;
+    display:flex; flex-direction:column; gap:7px;
+    transition:transform .1s, box-shadow .1s, border-color .18s, background .18s;
+  }
+  .task:hover{ transform:translateY(-2px); box-shadow:0 5px 0 var(--line); }
+  .task.done{ border-color:var(--accent); background:var(--accent-t); box-shadow:0 3px 0 #ffc9c9; }
+  .task .top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .task .nm{
+    font-family:var(--font-cn); font-size:16px; letter-spacing:.4px; line-height:1.45;
+    color:var(--ink);
+  }
+  .task.done .nm{ color:var(--accent-d); }
+  .task .dur{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:4px;
+    height:24px; padding:0 9px; border-radius:var(--r-pill);
+    background:var(--bg2); color:var(--ink2);
+    font-family:"Nunito",var(--font-cn); font-weight:900; font-size:12px;
+    white-space:nowrap;
+  }
+  .task.done .dur{ background:#fff; color:var(--accent-d); }
+  .task .desc{ font-size:12.5px; color:var(--ink2); line-height:1.85; flex:1; }
+  .task.done .desc{ color:var(--ink2); }
+  .task .go{
+    margin-top:5px; padding:11px; border-radius:var(--r-sm);
+    font-family:var(--font-cn); font-size:14.5px; letter-spacing:.6px; color:#fff;
+    background:var(--accent); box-shadow:0 3px 0 var(--accent-d);
+    transition:transform .07s, box-shadow .07s, filter .13s;
+  }
+  .task .go:hover{ filter:brightness(1.06); }
+  .task .go:active{ transform:translateY(3px); box-shadow:0 0 0 var(--accent-d); }
+  .task.done .go{
+    background:#fff; color:var(--accent-d);
+    border:2px solid var(--accent); box-shadow:0 3px 0 #ffc9c9; padding:9px;
+  }
+  .task.done .go:active{ transform:translateY(3px); box-shadow:0 0 0 #ffc9c9; }
+
+  /* ---------- 计时浮层 ---------- */
+  .overlay{
+    position:fixed; inset:0; z-index:300;
+    display:none; align-items:center; justify-content:center; padding:22px;
+    background:rgba(24,32,30,.62);
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  }
+  .overlay.on{ display:flex; }
+  .ov-card{
+    position:relative; overflow:hidden;
+    width:100%; max-width:420px;
+    background:#fff; border-radius:26px;
+    padding:26px 24px 22px; text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.28);
+    animation:ovIn .3s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes ovIn{ from{ transform:scale(.9) translateY(14px); opacity:0 } to{ transform:none; opacity:1 } }
+  .ov-card::before{
+    content:""; position:absolute; inset:0 0 auto; height:96px;
+    background:var(--accent-t);
+  }
+  .ov-badge{
+    position:relative; width:52px; height:52px; margin:0 auto 12px;
+    border-radius:16px; background:#fff; display:grid; place-items:center;
+    color:var(--accent-d); box-shadow:0 3px 0 rgba(0,0,0,.06);
+  }
+  .ov-badge svg{ width:26px; height:26px; }
+  .ov-title{
+    position:relative;
+    font-family:var(--font-cn); font-size:20px; letter-spacing:.6px; color:var(--ink);
+    line-height:1.4;
+  }
+  .ov-desc{
+    position:relative;
+    margin-top:8px; font-size:12.5px; color:var(--ink2); line-height:1.85;
+  }
+  .clock{
+    font-family:"Nunito",sans-serif; font-weight:900;
+    font-size:72px; line-height:1.1; letter-spacing:1px;
+    font-variant-numeric:tabular-nums; color:var(--ink);
+    margin:14px 0 2px;
+  }
+  .bigok{
+    display:none; margin:4px 0 6px;
+    font-family:var(--font-cn); font-size:17px; letter-spacing:.6px;
+    color:var(--accent-d);
+  }
+  .ov-btns{ display:flex; gap:10px; margin-top:16px; }
+  .ov-btns button{
+    flex:1; border-radius:var(--r-md); padding:13px 10px;
+    font-family:var(--font-cn); font-size:16px; letter-spacing:.6px;
+    transition:transform .07s, box-shadow .07s, filter .13s;
+  }
+  .pause{
+    background:#fff; color:var(--ink2);
+    border:2px solid var(--line); box-shadow:0 3px 0 var(--line);
+  }
+  .pause:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line); }
+  .done{
+    background:var(--accent); color:#fff; box-shadow:0 4px 0 var(--accent-d);
+  }
+  .done:hover{ filter:brightness(1.06); }
+  .done:active{ transform:translateY(4px); box-shadow:0 0 0 var(--accent-d); }
+  .quit{
+    display:block; width:100%; margin-top:12px;
+    font-size:13px; color:var(--ink3); text-decoration:underline;
+  }
+
+  @media (max-width:560px){
+    .sum-card{ gap:14px; padding:16px; }
+    .ring{ width:70px; height:70px; }
+    .ring span{ font-size:15px; }
+    .clock{ font-size:58px; }
+  }
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="年年学习角">
+<script src="../assets/pwa.js" defer></script>
+</head>
+<body class="t-sport">
+
+<div class="di-bar">
+  <div class="di-bar-in">
+    <a class="di-back" href="../index.html"><span data-illu="back"></span>返回</a>
+    <div class="di-brand">
+      <span class="di-brand-mark" data-illu="ball"></span>
+      <div class="di-title">每日运动<small>15 分钟亲子体能 · 每天打卡</small></div>
+    </div>
+    <span class="di-pill gold"><span data-illu="clock"></span>15 分</span>
+  </div>
+</div>
+
+<main class="di-page">
+
+  <section class="di-hero">
+    <div class="di-hero-txt">
+      <div class="di-hero-kicker">Daily Move</div>
+      <h1>动一动，长高高</h1>
+      <p>热身 → 爬一爬 → 单脚站 → 跳一跳 → 走直线 → 玩球 → 拉伸，一套刚好 15 分钟。做不动就减半，出汗、微喘、开心最重要。</p>
+    </div>
+    <span class="di-hero-art" data-illu="hero-sport"></span>
+  </section>
+
+  <section class="sum-card">
+    <div class="ring" id="ring" style="--p:0turn"><span id="ringText">0/8</span></div>
+    <div class="sumText" id="sumText"></div>
+  </section>
+
+  <div class="art-strip" style="margin-top:16px">
+    <span class="art-strip-art" data-illu="obj-shoe"></span>
+    <div class="art-strip-txt">
+      <b>先热身，再开始计时</b>
+      <p>点下面任意一项就进入倒计时。做不动就减半，出汗、微喘、笑得出来就算达标。</p>
+    </div>
+  </div>
+
+  <div class="di-sec"><h2>今天练这些</h2><span>做完 5 项就算达标</span></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="art-badge-row">
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-shoe"></div><b>热身</b>
+    </div>
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-target"></div><b>平衡</b>
+    </div>
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-ball"></div><b>协调</b>
+    </div>
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-medal"></div><b>打卡</b>
+    </div>
+  </div>
+
+  <p class="di-foot">
+    孩子 5 岁（幼儿园中班），动作发展的重点是「平衡、协调、落地缓冲」，不是耐力和力量，所以这里没有长跑、没有俯卧撑、也没有跳绳比赛。
+    八项合计约 15 分钟，做完五项就算达标，做不动就减半。
+    这个年纪能做到的标准是：单脚站 5–10 秒、双脚并拢向前跳、双手接住滚过来的大球。拍球和跳绳通常要到 6 岁，现在练「小兔跳」和「滚接球」就是给这两样打底。
+    每天固定时间（比如晚饭前）做，比周末一次做很久有用得多。
+  </p>
+
+</main>
+
+<div class="overlay" id="ov">
+  <div class="ov-card">
+    <div class="ov-badge"><span data-illu="clock"></span></div>
+    <div class="ov-title" id="ovTitle"></div>
+    <div class="ov-desc" id="ovDesc"></div>
+    <div class="clock" id="clock">00:00</div>
+    <div class="bigok" id="bigok">完成啦，你真棒！</div>
+    <div class="ov-btns">
+      <button class="pause" id="pause">暂停</button>
+      <button class="done" id="finish">我做完啦</button>
+    </div>
+    <button class="quit" id="quit">退出计时</button>
+  </div>
+</div>
+
+<script>
+const TASKS = [
+  { id:"warm", name:"热身 · 原地踏步 + 伸懒腰", sec:150,
+    desc:"跟着节拍原地踏步 30 秒，手臂前后摆；再双手举高够天花板 5 次。身体热起来再动，不容易扭到。" },
+  { id:"crawl", name:"动物爬 · 小熊爬 + 螃蟹走", sec:120,
+    desc:"手脚着地爬三米（小熊爬），回来时学螃蟹横着走。比跑步更费力，练的是手脚协调和肚子上的力气。" },
+  { id:"balance", name:"金鸡独立 · 左右各 10 秒", sec:90,
+    desc:"单脚站立，另一只脚脚尖点在小腿边，数到 10 换脚。摇摇晃晃很正常，可以扶一下大人的手或墙。" },
+  { id:"jump", name:"开合跳 10 个", sec:90,
+    desc:"双脚跳开、双手拍头顶，再收回来。10 个一组，数着数做；做不动就地歇 20 秒再继续。" },
+  { id:"rabbit", name:"小兔跳 10 个", sec:90,
+    desc:"双脚并拢向前跳，落地要轻，像小兔子。练弹跳和落地缓冲，以后学跳绳靠的就是这个。" },
+  { id:"line", name:"走直线 · 踮脚走", sec:90,
+    desc:"地上贴一条线（胶带、跳绳摆直都行），脚跟接脚尖往前走一遍；再踮着脚尖走回来。练平衡，走不稳就张开手。" },
+  { id:"ball", name:"滚球接球 · 大球抛接", sec:180,
+    desc:"面对面把大球滚过来，让他在球停之前双手抱住；顺了再改成低手轻轻抛。5 岁接不住是正常的，接住一次就夸一次。" },
+  { id:"stretch", name:"拉伸放松", sec:120,
+    desc:"坐姿摸脚趾 15 秒 ×2、蝴蝶坐 20 秒、胳膊举高拉一拉，最后深呼吸 5 次。心跳慢下来再结束。" }
+];
+
+const KEY = 'nianstudy_sport_v1';
+/* 5 岁的达标线：八项里做完五项（约 10 分钟）。原来的 4 项是给 6-7 岁定的。 */
+const GOAL = 5;
+function todayKey(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function save(o){ localStorage.setItem(KEY, JSON.stringify(o)); }
+
+let store = load();
+let doneToday = new Set(store[todayKey()] || []);
+
+function streak(){
+  let n = 0, d = new Date();
+  // 今天没完成也算，从昨天开始往前数连续完成的天
+  for (let i = 0; i < 400; i++) {
+    const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const list = store[k] || [];
+    if (list.length >= GOAL) n++;
+    else if (i > 0) break;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+
+function render(){
+  const total = TASKS.length, got = doneToday.size;
+  const p = (got / total);
+  const ring = document.getElementById('ring');
+  ring.style.setProperty('--p', p + 'turn');
+  document.getElementById('ringText').textContent = `${got}/${total}`;
+  const s = streak();
+  document.getElementById('sumText').innerHTML =
+    `今天完成 <b>${got}</b> 项，累计运动约 <b>${Math.round(TASKS.filter(t => doneToday.has(t.id)).reduce((a,t)=>a+t.sec,0)/60)}</b> 分钟<br>` +
+    `已连续打卡 <b>${s}</b> 天 ${s >= 3 ? '🎉' : ''}` +
+    (got >= GOAL ? ' · <b>今天达标</b>' : ` · 做完 ${GOAL} 项就算达标`);
+
+  document.getElementById('grid').innerHTML = TASKS.map(t => `
+    <div class="task ${doneToday.has(t.id) ? 'done' : ''}" data-id="${t.id}">
+      <div class="top"><div class="nm">${t.name}</div><div class="dur">${t.sec < 60 ? t.sec + '秒' : (t.sec/60).toFixed(t.sec%60===0?0:1) + '分钟'}</div></div>
+      <div class="desc">${t.desc}</div>
+      <button class="go">${doneToday.has(t.id) ? '再做一次' : '开始计时'}</button>
+    </div>`).join('');
+
+  document.getElementById('grid').querySelectorAll('.task').forEach(el => {
+    el.querySelector('.go').onclick = () => startTask(TASKS.find(t => t.id === el.dataset.id));
+  });
+}
+
+/* 计时器 */
+let timer = null, left = 0, total = 0, paused = false, curTask = null;
+
+function fmt(s){ return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+
+function startTask(t){
+  curTask = t; total = t.sec; left = t.sec; paused = false;
+  document.getElementById('ovTitle').textContent = t.name;
+  document.getElementById('ovDesc').textContent = t.desc;
+  document.getElementById('clock').textContent = fmt(left);
+  document.getElementById('bigok').style.display = 'none';
+  document.getElementById('pause').textContent = '暂停';
+  document.getElementById('finish').textContent = '我做完啦';
+  document.getElementById('ov').classList.add('on');
+  clearInterval(timer);
+  timer = setInterval(tick, 1000);
+}
+
+function tick(){
+  if (paused) return;
+  left--;
+  document.getElementById('clock').textContent = fmt(Math.max(left,0));
+  if (left <= 0) { clearInterval(timer); finish(true); }
+}
+
+function beep(){
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.18, 0.36].forEach(d => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.25, c.currentTime + d);
+      g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + d + 0.15);
+      o.connect(g); g.connect(c.destination);
+      o.start(c.currentTime + d); o.stop(c.currentTime + d + 0.16);
+    });
+  } catch(e){}
+}
+function say(t){
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang='zh-CN'; u.rate=1; u.pitch=1.3;
+  speechSynthesis.speak(u);
+}
+
+function finish(auto){
+  clearInterval(timer);
+  beep();
+  say(auto ? '时间到，真棒' : '完成啦');
+  document.getElementById('bigok').style.display = 'block';
+  if (curTask) {
+    doneToday.add(curTask.id);
+    store[todayKey()] = [...doneToday];
+    save(store);
+    render();
+  }
+  setTimeout(() => {
+    document.getElementById('ov').classList.remove('on');
+  }, auto ? 2200 : 1400);
+}
+
+document.getElementById('pause').onclick = () => {
+  paused = !paused;
+  document.getElementById('pause').textContent = paused ? '继续' : '暂停';
+};
+document.getElementById('finish').onclick = () => finish(false);
+document.getElementById('quit').onclick = () => {
+  clearInterval(timer);
+  document.getElementById('ov').classList.remove('on');
+};
+
+render();
+</script>
+<script src="../assets/illu.js"></script>
+</body>
+</html>

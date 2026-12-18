@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>字母启蒙 · 26个字母和第一批单词</title>
+<link rel="stylesheet" href="../assets/duo-inner.css">
+<link rel="stylesheet" href="../assets/duo-art.css">
+<style>
+  .card{
+    margin-top:14px; background:#fff;
+    border:2px solid var(--line); border-radius:var(--r-lg);
+    box-shadow:0 2px 0 var(--line);
+    padding:24px 20px 20px; min-height:380px;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .letters{ display:flex; align-items:baseline; gap:14px; }
+  .big{
+    font-family:"Nunito",Georgia,serif; font-weight:900; letter-spacing:-2px;
+    font-size:clamp(78px,15vw,124px); line-height:1; color:var(--accent);
+  }
+  .small{
+    font-family:"Nunito",Georgia,serif; font-weight:900;
+    font-size:clamp(44px,8vw,68px); line-height:1; color:var(--accent); opacity:.45;
+  }
+  .saybtns{ display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; justify-content:center; }
+  .saybtns button{
+    border:2px solid var(--line); background:#fff; color:var(--ink2);
+    padding:10px 18px; border-radius:var(--r-pill);
+    font-family:var(--font-cn); font-size:14.5px; letter-spacing:.4px;
+    box-shadow:0 3px 0 var(--line); cursor:pointer;
+    transition:transform .07s, box-shadow .07s, border-color .15s, color .15s;
+  }
+  .saybtns button:hover{ color:var(--accent-d); border-color:var(--accent-t); }
+  .saybtns button:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line); }
+
+  .drills{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:14px 0 4px; }
+  .drills button{
+    border:2px dashed var(--accent-t); background:var(--accent-bg, #f2fbec); color:var(--accent-d);
+    padding:10px 20px; border-radius:var(--r-pill); cursor:pointer;
+    font-family:var(--font-cn); font-size:14px; letter-spacing:.4px; font-weight:700;
+    transition:transform .07s, border-color .15s, background .15s, box-shadow .15s;
+  }
+  .drills button:hover{ background:#eaf7df; }
+  .drills button:active{ transform:scale(.97); }
+  .drills button.playing{
+    border-style:solid; background:var(--accent); color:#fff; border-color:var(--accent-d);
+    box-shadow:0 3px 0 var(--accent-d);
+  }
+
+  .en-subs{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 2px; }
+  .en-subs a{
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px;
+    background:#fff; border:2px solid var(--line); border-radius:var(--r-md, 18px);
+    padding:14px 10px 12px; text-decoration:none;
+    box-shadow:0 4px 0 var(--line);
+    transition:transform .1s, box-shadow .1s, border-color .15s;
+  }
+  .en-subs a:hover{ transform:translateY(-2px); box-shadow:0 6px 0 var(--line); border-color:var(--accent-t); }
+  .en-subs a:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--line); }
+  .en-subs .art-obj{ width:40px; height:40px; }
+  .en-subs b{ font-family:var(--font-cn); font-size:15px; letter-spacing:.4px; color:var(--ink); }
+  .en-subs a > span:last-child{ font-size:11.5px; color:var(--ink3); line-height:1.4; }
+  @media (max-width:720px){ .en-subs{ grid-template-columns:1fr; } }
+
+  .words{ display:flex; gap:12px; margin-top:24px; flex-wrap:wrap; justify-content:center; width:100%; }
+  .word{
+    flex:1 1 180px; max-width:240px; min-width:0;
+    background:#fff; border:2px solid var(--line); border-radius:var(--r-md);
+    padding:14px 10px; text-align:center; cursor:pointer;
+    box-shadow:0 4px 0 var(--line);
+    transition:transform .1s, box-shadow .1s, border-color .15s, background .15s;
+  }
+  .word:hover{ transform:translateY(-2px); box-shadow:0 6px 0 var(--line); border-color:var(--line2); }
+  .word:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--line); }
+  .word.speaking{ border-color:var(--gold); background:#fffbe9; box-shadow:0 4px 0 #f0dfa8; }
+  .emoji{ font-size:44px; line-height:1.1; }
+  .en{ font-family:"Nunito",sans-serif; font-size:21px; font-weight:900; letter-spacing:.3px; color:var(--ink); margin-top:4px; overflow-wrap:anywhere; }
+  .cn{ font-size:12.5px; color:var(--ink3); margin-top:3px; }
+
+  .row{ display:flex; justify-content:space-between; align-items:center; width:100%; margin-top:22px; gap:10px; }
+  .nav{
+    border:0; cursor:pointer; width:52px; height:52px; border-radius:50%; flex:0 0 auto;
+    background:var(--accent); color:#fff; font-size:24px; line-height:1;
+    box-shadow:0 4px 0 var(--accent-d);
+    transition:transform .07s, box-shadow .07s, filter .15s;
+  }
+  .nav:hover{ filter:brightness(1.06); }
+  .nav:active{ transform:translateY(4px); box-shadow:0 0 0 var(--accent-d); }
+  .dots{ display:flex; gap:5px; flex-wrap:wrap; justify-content:center; max-width:100%; }
+  .dot{ width:8px; height:8px; border-radius:50%; background:#e5e5e5; cursor:pointer; transition:.15s; }
+  .dot:hover{ background:var(--line2); }
+  .dot.on{ background:var(--accent); transform:scale(1.3); }
+
+  .quiz{
+    margin-top:14px; background:#fff;
+    border:2px solid var(--line); border-radius:var(--r-lg);
+    box-shadow:0 2px 0 var(--line);
+    padding:24px 20px 20px; display:none;
+    flex-direction:column; align-items:center;
+  }
+  .quiz .q{ font-family:var(--font-cn); font-size:17px; color:var(--ink2); text-align:center; }
+  .quiz .q b{ font-family:"Nunito",sans-serif; font-size:24px; color:var(--accent-d); }
+  .opts{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; width:100%; max-width:480px; margin-top:18px; }
+  .opt{
+    background:#fff; border:2px solid var(--line); border-radius:var(--r-md);
+    padding:16px 8px; text-align:center; cursor:pointer;
+    box-shadow:0 4px 0 var(--line);
+    transition:transform .07s, box-shadow .07s, border-color .15s, background .15s;
+  }
+  .opt:hover{ border-color:var(--line2); }
+  .opt:active{ transform:translateY(4px); box-shadow:0 0 0 var(--line); }
+  .opt .emoji{ font-size:34px; }
+  .opt .en{ font-size:16px; }
+  .opt.ok{ border-color:var(--green); background:var(--green-t); box-shadow:0 4px 0 #cbeab8; }
+  .opt.no{ border-color:#ff9c9c; background:#fff2f2; box-shadow:0 4px 0 #ffd6d6; animation:diShake .36s; }
+  @keyframes diShake{
+    0%,100%{ transform:translateX(0) } 20%{ transform:translateX(-8px) }
+    40%{ transform:translateX(7px) } 60%{ transform:translateX(-5px) } 80%{ transform:translateX(3px) }
+  }
+  .score{
+    margin-top:16px; font-family:"Nunito",var(--font-cn); font-size:13.5px;
+    color:var(--ink3); font-weight:700;
+  }
+  @media (max-width:620px){
+    .word{ flex:1 1 30%; max-width:none; }
+    .en{ font-size:15px; }
+    .emoji{ font-size:34px; }
+  }
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="年年学习角">
+<script src="../assets/pwa.js" defer></script>
+</head>
+<body class="t-en">
+
+<header class="di-bar">
+  <div class="di-bar-in">
+    <a class="di-back" href="../index.html"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>学习中心</a>
+    <div class="di-brand">
+      <span class="di-brand-mark"><b data-illu="book"></b></span>
+      <div style="min-width:0">
+        <div class="di-title">字母启蒙</div>
+        <small style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-top:1px">A a – Z z ｜ 26 个字母</small>
+      </div>
+    </div>
+    <a class="di-pill" href="音标启蒙.html">音标</a>
+    <a class="di-pill" href="日常短句.html">日常短句</a>
+  </div>
+</header>
+
+<main class="di-page">
+  <section class="di-hero">
+    <div class="di-hero-txt">
+      <div class="di-hero-kicker">5 岁 · 英语</div>
+      <h1>认字母，听单词<br>先敢开口</h1>
+      <p>每个字母 3 个常见单词，发音是英文真人原声，断网也能听。</p>
+    </div>
+    <div class="di-hero-art" data-illu="hero-en"></div>
+  </section>
+
+  <div class="art-say">
+    <span class="art-say-art art-float" data-illu="mascot"></span>
+    <div class="art-say-balloon">
+      <b>看一遍字母，听两遍单词。</b>跟着说出口就算过关，不用记拼写。
+    </div>
+  </div>
+
+  <div class="en-subs">
+    <a href="音标启蒙.html"><span class="art-obj" data-illu="obj-bulb"></span><b>音标启蒙</b><span>48 个音标 · 易混对比 · 听词选音标</span></a>
+    <a href="日常短句.html"><span class="art-obj" data-illu="obj-bubble"></span><b>日常短句 20 句</b><span>打招呼 · 生活里用 · 礼貌用语</span></a>
+    <a href="自然拼读/index.html"><span class="art-obj" data-illu="obj-books"></span><b>自然拼读</b><span>发音规则库 · 家长带着看</span></a>
+  </div>
+
+  <div class="modes di-seg">
+    <button id="mCard" class="on">看字母</button>
+    <button id="mQuiz">听音选词</button>
+  </div>
+
+  <div class="drills">
+    <button class="drill" id="drillAZ">🎧 A–Z 慢速连听</button>
+    <button class="drill" id="drillWD">🎧 字母 + 单词 跟读</button>
+  </div>
+
+  <section class="card" id="card">
+    <div class="letters"><span class="big" id="big">A</span><span class="small" id="sm">a</span></div>
+    <div class="saybtns">
+      <button id="sayLetter">🔊 读字母</button>
+      <button id="saySound">🔊 读第一个单词</button>
+    </div>
+    <div class="words" id="words"></div>
+    <div class="row">
+      <button class="nav" id="prev">‹</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav" id="next">›</button>
+    </div>
+  </section>
+
+  <section class="quiz" id="quiz">
+    <div class="q" id="qText"></div>
+    <div class="opts" id="opts"></div>
+    <div class="score" id="score">答对 0 题 · 连对 0</div>
+  </section>
+
+  <div class="art-badge-row">
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-bubble"></div><b>26 个字母</b>
+    </div>
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-books"></div><b>78 个单词</b>
+    </div>
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-cloud"></div><b>断网能听</b>
+    </div>
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-medal"></div><b>敢开口</b>
+    </div>
+  </div>
+
+  <p class="di-foot">
+    <b>家长用法</b>：一次 5–8 分钟。先点「读字母」让他跟着说，再点单词听发音，指着图说中文。
+    这个阶段不用记拼写，只要「字母认得、单词听过」。发音用的是本机英文录音，断网也能听；
+    若没有声音，请检查浏览器音量或音箱。
+  </p>
+</main>
+
+<script src="../assets/illu.js"></script>
+<script>
+const DATA = [
+  {L:"A", words:[{w:"apple", cn:"苹果", e:"🍎"},{w:"ant", cn:"蚂蚁", e:"🐜"},{w:"airplane", cn:"飞机", e:"✈️"}]},
+  {L:"B", words:[{w:"ball", cn:"球", e:"⚽"},{w:"bear", cn:"小熊", e:"🐻"},{w:"banana", cn:"香蕉", e:"🍌"}]},
+  {L:"C", words:[{w:"cat", cn:"小猫", e:"🐱"},{w:"car", cn:"小汽车", e:"🚗"},{w:"cake", cn:"蛋糕", e:"🍰"}]},
+  {L:"D", words:[{w:"dog", cn:"小狗", e:"🐶"},{w:"duck", cn:"鸭子", e:"🦆"},{w:"door", cn:"门", e:"🚪"}]},
+  {L:"E", words:[{w:"egg", cn:"鸡蛋", e:"🥚"},{w:"elephant", cn:"大象", e:"🐘"},{w:"eye", cn:"眼睛", e:"👁️"}]},
+  {L:"F", words:[{w:"fish", cn:"鱼", e:"🐟"},{w:"frog", cn:"青蛙", e:"🐸"},{w:"flower", cn:"花", e:"🌸"}]},
+  {L:"G", words:[{w:"girl", cn:"女孩", e:"👧"},{w:"grape", cn:"葡萄", e:"🍇"},{w:"goat", cn:"山羊", e:"🐐"}]},
+  {L:"H", words:[{w:"hat", cn:"帽子", e:"👒"},{w:"hand", cn:"手", e:"✋"},{w:"horse", cn:"马", e:"🐴"}]},
+  {L:"I", words:[{w:"ice cream", cn:"冰淇淋", e:"🍦"},{w:"ice", cn:"冰块", e:"🧊"},{w:"insect", cn:"小虫子", e:"🐞"}]},
+  {L:"J", words:[{w:"juice", cn:"果汁", e:"🧃"},{w:"jacket", cn:"外套", e:"🧥"},{w:"jam", cn:"果酱", e:"🍓"}]},
+  {L:"K", words:[{w:"key", cn:"钥匙", e:"🔑"},{w:"kite", cn:"风筝", e:"🪁"},{w:"king", cn:"国王", e:"👑"}]},
+  {L:"L", words:[{w:"lion", cn:"狮子", e:"🦁"},{w:"leaf", cn:"叶子", e:"🍃"},{w:"lemon", cn:"柠檬", e:"🍋"}]},
+  {L:"M", words:[{w:"moon", cn:"月亮", e:"🌙"},{w:"milk", cn:"牛奶", e:"🥛"},{w:"monkey", cn:"猴子", e:"🐵"}]},
+  {L:"N", words:[{w:"nose", cn:"鼻子", e:"👃"},{w:"net", cn:"网", e:"🥅"},{w:"nest", cn:"鸟窝", e:"🪺"}]},
+  {L:"O", words:[{w:"orange", cn:"橘子", e:"🍊"},{w:"owl", cn:"猫头鹰", e:"🦉"},{w:"octopus", cn:"章鱼", e:"🐙"}]},
+  {L:"P", words:[{w:"pig", cn:"小猪", e:"🐷"},{w:"pen", cn:"笔", e:"🖊️"},{w:"panda", cn:"熊猫", e:"🐼"}]},
+  {L:"Q", words:[{w:"queen", cn:"女王", e:"👸"},{w:"question", cn:"问题", e:"❓"},{w:"quiet", cn:"安静", e:"🤫"}]},
+  {L:"R", words:[{w:"rabbit", cn:"兔子", e:"🐰"},{w:"rain", cn:"下雨", e:"🌧️"},{w:"robot", cn:"机器人", e:"🤖"}]},
+  {L:"S", words:[{w:"sun", cn:"太阳", e:"☀️"},{w:"star", cn:"星星", e:"⭐"},{w:"snake", cn:"蛇", e:"🐍"}]},
+  {L:"T", words:[{w:"tiger", cn:"老虎", e:"🐯"},{w:"tree", cn:"树", e:"🌳"},{w:"train", cn:"火车", e:"🚂"}]},
+  {L:"U", words:[{w:"umbrella", cn:"雨伞", e:"☂️"},{w:"up", cn:"向上", e:"⬆️"},{w:"under", cn:"下面", e:"⬇️"}]},
+  {L:"V", words:[{w:"van", cn:"小货车", e:"🚐"},{w:"violin", cn:"小提琴", e:"🎻"},{w:"vest", cn:"背心", e:"🦺"}]},
+  {L:"W", words:[{w:"water", cn:"水", e:"💧"},{w:"window", cn:"窗户", e:"🪟"},{w:"wolf", cn:"狼", e:"🐺"}]},
+  {L:"X", words:[{w:"box", cn:"盒子", e:"📦"},{w:"fox", cn:"狐狸", e:"🦊"},{w:"six", cn:"六", e:"6️⃣"}]},
+  {L:"Y", words:[{w:"yellow", cn:"黄色", e:"💛"},{w:"yo-yo", cn:"溜溜球", e:"🪀"},{w:"yogurt", cn:"酸奶", e:"🥛"}]},
+  {L:"Z", words:[{w:"zebra", cn:"斑马", e:"🦓"},{w:"zoo", cn:"动物园", e:"🦁"},{w:"zero", cn:"零", e:"0️⃣"}]}
+];
+
+const $ = s => document.querySelector(s);
+let idx = 0;
+
+let player = new Audio();
+function play(file, fallbackText){
+  try {
+    stopDrill();
+    player.pause();
+    player.src = 'audio/' + file;
+    player.currentTime = 0;
+    const p = player.play();
+    if (p && p.catch) p.catch(() => { if (fallbackText) speakZhHint(); });
+  } catch(e) { }
+}
+function speakZhHint(){
+  if(!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance('没有找到音频文件，请检查 audio 文件夹');
+  u.lang = 'zh-CN'; speechSynthesis.speak(u);
+}
+
+// 防 HTTP 缓存：服务打开时给音频加版本参数（file:// 打开加参数会读不到文件，故按协议区分）
+const ABUST = (location.protocol === 'http:' || location.protocol === 'https:') ? '?v=2' : '';
+function letterFile(L){ return 'duo/' + L.toLowerCase() + '.mp3' + ABUST; }
+// Duolingo 官方真人录音覆盖的单词（audio/duo/ 下有对应 mp3），其余用本机 Zira 预生成 wav
+const DL_MP3 = {apple:1,boy:1,cat:1,dog:1,elephant:1,family:1,girl:1,hat:1,'ice-cream':1,jacket:1,kitchen:1,lunch:1,monkey:1,nose:1,owl:1,pencil:1,queen:1,rabbit:1,snake:1,tiger:1,umbrella:1,van:1,window:1,exit:1,yellow:1,zebra:1};
+function wordFile(w){ var k = w.replace(/ /g, '-'); return DL_MP3[k] ? 'duo/' + k + '.mp3' + ABUST : 'w-' + k + '.wav'; }
+
+// A–Z 慢速连听（Duolingo 官方跟读音频）
+let drillAudio = null, drillKey = null, drillBtn = null;
+function stopDrill(){
+  if (drillAudio){ drillAudio.pause(); drillAudio = null; }
+  if (drillBtn){ drillBtn.classList.remove('playing'); drillBtn = null; }
+  drillKey = null;
+}
+function toggleDrill(key, btn){
+  if (drillKey === key){ stopDrill(); return; }
+  stopDrill();
+  player.pause();
+  drillAudio = new Audio('audio/' + (key === 'az' ? 'duo/alphabet-500ms.mp3' : 'duo/alphabet-word-drill.mp3') + ABUST);
+  drillKey = key; drillBtn = btn;
+  btn.classList.add('playing');
+  drillAudio.onended = stopDrill;
+  const p = drillAudio.play();
+  if (p && p.catch) p.catch(() => { stopDrill(); speakZhHint(); });
+}
+
+function renderDots(){
+  $('#dots').innerHTML = DATA.map((_, i) =>
+    `<span class="dot ${i===idx?'on':''}" data-i="${i}"></span>`).join('');
+  $('#dots').querySelectorAll('.dot').forEach(d => d.onclick = () => { idx = +d.dataset.i; render(true); });
+}
+
+function render(autoPlay){
+  const d = DATA[idx];
+  $('#big').textContent = d.L;
+  $('#sm').textContent = d.L.toLowerCase();
+  $('#words').innerHTML = d.words.map((o, i) =>
+    `<div class="word" data-i="${i}"><div class="emoji">${o.e}</div><div class="en">${o.w}</div><div class="cn">${o.cn}</div></div>`
+  ).join('');
+  $('#words').querySelectorAll('.word').forEach(el => {
+    el.onclick = () => {
+      const w = DATA[idx].words[+el.dataset.i].w;
+      play(wordFile(w));
+      el.classList.add('speaking');
+      setTimeout(() => el.classList.remove('speaking'), 900);
+    };
+  });
+  renderDots();
+  if (autoPlay) play(letterFile(d.L));
+}
+
+$('#prev').onclick = () => { idx = (idx + DATA.length - 1) % DATA.length; render(true); };
+$('#next').onclick = () => { idx = (idx + 1) % DATA.length; render(true); };
+$('#sayLetter').onclick = () => play(letterFile(DATA[idx].L));
+$('#saySound').onclick = () => play(wordFile(DATA[idx].words[0].w));
+$('#drillAZ').onclick = e => toggleDrill('az', e.currentTarget);
+$('#drillWD').onclick = e => toggleDrill('wd', e.currentTarget);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') $('#prev').click();
+  if (e.key === 'ArrowRight') $('#next').click();
+});
+
+let score = 0, streak = 0, locked = false;
+const PRAISE = ['praise-Greatjob.wav','praise-Welldone.wav','praise-Super.wav'];
+
+function newQuiz(){
+  locked = false;
+  const pool = DATA.filter(d => d.words.length >= 3);
+  const answer = pool[Math.floor(Math.random() * pool.length)];
+  const word = answer.words[Math.floor(Math.random()*3)];
+  const others = pool.filter(d => d.L !== answer.L).sort(() => Math.random() - .5).slice(0, 2);
+  const opts = [{...word, L: answer.L}, ...others.map(o => ({...o.words[0], L: o.L}))].sort(() => Math.random() - .5);
+
+  $('#qText').innerHTML = `听一听，哪个是 <b>${word.w}</b>？`;
+  $('#opts').innerHTML = opts.map((o, i) =>
+    `<div class="opt" data-i="${i}" data-l="${o.L}"><div class="emoji">${o.e}</div><div class="en">${o.w}</div></div>`).join('');
+  setTimeout(() => play(wordFile(word.w)), 250);
+
+  $('#opts').querySelectorAll('.opt').forEach(el => {
+    el.onclick = () => {
+      if (locked) return;
+      const ok = el.dataset.l === answer.L;
+      if (ok) {
+        locked = true; el.classList.add('ok'); score++; streak++;
+        setTimeout(() => play(PRAISE[Math.floor(Math.random()*PRAISE.length)]), 150);
+        $('#score').textContent = `答对 ${score} 题 · 连对 ${streak}`;
+        setTimeout(newQuiz, 1600);
+      } else {
+        locked = true; el.classList.add('no'); streak = 0;
+        $('#opts').querySelectorAll('.opt').forEach(o => { if (o.dataset.l === answer.L) o.classList.add('ok'); });
+        $('#score').textContent = `答对 ${score} 题 · 连对 ${streak}`;
+        setTimeout(newQuiz, 1800);
+      }
+    };
+  });
+  $('#score').textContent = `答对 ${score} 题 · 连对 ${streak}`;
+}
+
+$('#mCard').onclick = () => {
+  $('#mCard').classList.add('on'); $('#mQuiz').classList.remove('on');
+  $('#card').style.display = 'flex'; $('#quiz').style.display = 'none';
+};
+$('#mQuiz').onclick = () => {
+  $('#mQuiz').classList.add('on'); $('#mCard').classList.remove('on');
+  $('#card').style.display = 'none'; $('#quiz').style.display = 'flex';
+  if (!$('#opts').children.length) newQuiz();
+};
+
+render(false);
+</script>
+</body>
+</html>

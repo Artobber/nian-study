@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>家长设置 · 年年的学习角</title>
+<link rel="stylesheet" href="assets/duo.css">
+<link rel="stylesheet" href="assets/duo-art.css">
+<style>
+  :root{ --st-fs:16px; }
+  .st-shell{ max-width:560px; margin:0 auto; padding:20px 16px 60px; }
+  .st-top{ display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .st-back{
+    width:40px; height:40px; border-radius:12px; display:grid; place-items:center;
+    color:var(--ink2); background:var(--bg2); flex:0 0 auto;
+  }
+  .st-back svg{ width:20px; height:20px; transform:rotate(180deg); }
+  .st-top h1{ font-family:var(--font-cn); font-size:20px; letter-spacing:.8px; }
+  .st-lead{ font-size:13px; color:var(--ink2); line-height:1.75; margin:-8px 2px 18px; }
+
+  .card{
+    border:2px solid var(--line); border-radius:var(--r-md); background:#fff;
+    padding:16px; margin-bottom:12px; box-shadow:var(--sh-card);
+  }
+  .card h2{
+    font-family:var(--font-cn); font-size:15.5px; letter-spacing:.5px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card .hint{ font-size:12.5px; color:var(--ink3); line-height:1.7; margin:5px 0 12px; }
+
+  .seg{ display:flex; gap:8px; }
+  .seg button{
+    flex:1; padding:10px 0; border-radius:12px; font-family:var(--font-cn); font-size:14px;
+    letter-spacing:.5px; color:var(--ink2); border:2px solid var(--line); background:#fff;
+    box-shadow:0 3px 0 var(--line); transition:.1s;
+  }
+  .seg button.on{ background:var(--green-tint); border-color:var(--green); color:var(--green-d); box-shadow:0 3px 0 #bde5a6; }
+  .seg button:active{ transform:translateY(3px); box-shadow:none; }
+
+  .txt{
+    width:100%; padding:12px 14px; border-radius:12px; border:2px solid var(--line);
+    font-family:var(--font-cn); font-size:16px; color:var(--ink);
+    background:var(--bg2); outline:none; transition:border-color .15s, background .15s;
+  }
+  .txt:focus{ border-color:var(--green); background:#fff; }
+
+  .row{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .row .lbl{ font-family:var(--font-cn); font-size:14.5px; color:var(--ink); }
+  .row .val{ font-family:"Nunito",var(--font-cn); font-size:15px; font-weight:900; color:var(--green-d); }
+
+  .sw{
+    width:56px; height:32px; border-radius:999px; background:#e5e5e5; position:relative;
+    transition:background .18s; flex:0 0 auto; border:none; cursor:pointer; padding:0;
+  }
+  .sw::after{
+    content:""; position:absolute; left:3px; top:3px; width:26px; height:26px; border-radius:50%;
+    background:#fff; box-shadow:0 2px 4px rgba(0,0,0,.18); transition:transform .18s;
+  }
+  .sw.on{ background:var(--green); }
+  .sw.on::after{ transform:translateX(24px); }
+
+  input[type=range]{
+    -webkit-appearance:none; appearance:none; width:100%; height:32px; background:transparent;
+    margin:0; cursor:pointer; display:block;
+  }
+  input[type=range]::-webkit-slider-runnable-track{ height:12px; border-radius:999px; background:#e5e5e5; }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:#fff;
+    border:3px solid var(--green); margin-top:-7px; box-shadow:0 2px 0 rgba(0,0,0,.12);
+  }
+
+  .stars{ display:flex; gap:10px; justify-content:center; }
+  .stars button{ width:44px; height:44px; color:#e0e0e0; transition:transform .12s, color .12s; }
+  .stars button svg{ width:100%; height:100%; }
+  .stars button.on{ color:var(--gold); transform:scale(1.06); }
+  .stars button:active{ transform:scale(.92); }
+
+  .py-demo{ text-align:center; font-family:var(--font-cn); font-size:30px; letter-spacing:6px; margin:14px 0 2px; }
+  .py-demo span{ display:inline-block; vertical-align:top; }
+  .py-demo small{ display:block; font-family:"Nunito",sans-serif; font-size:12px; letter-spacing:0; color:var(--ink3); margin-top:2px; }
+  .py-demo.off small{ visibility:hidden; }
+
+  .save-fixed{
+    position:sticky; bottom:0; padding:14px 0 calc(10px + env(safe-area-inset-bottom));
+    background:#fff;
+    box-shadow:0 -10px 20px -12px rgba(0,0,0,.10);
+    margin-top:4px;
+  }
+  .foot-note{ font-size:11.5px; color:var(--ink3); text-align:center; line-height:1.8; margin-top:10px; }
+
+  .toast{
+    position:fixed; left:50%; bottom:110px; transform:translate(-50%, 16px);
+    background:var(--ink); color:#fff; font-size:13px; padding:10px 18px; border-radius:999px;
+    opacity:0; pointer-events:none; transition:.22s; z-index:400; white-space:nowrap;
+  }
+  .toast.on{ opacity:1; transform:translate(-50%, 0); }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="年年学习角">
+<script src="assets/pwa.js" defer></script>
+</head>
+<body>
+
+<div class="st-shell">
+  <div class="st-top">
+    <a class="st-back" href="index.html" aria-label="返回"><svg><use href="#i-arrow"/></svg></a>
+    <h1 id="stTitle">家长设置</h1>
+  </div>
+  <p class="st-lead">这一页是给爸妈用的。改完点最底下那个绿色按钮，设置就记在这台电脑上。</p>
+
+  <div class="art-say" style="margin:0 0 18px">
+    <span class="art-say-art art-float" data-illu="mascot"></span>
+    <div class="art-say-balloon">
+      <b>年年先去玩了。</b>名字、字号、拼音、语气这些，交给爸爸妈妈慢慢调就好。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>孩子叫什么</h2>
+    <p class="hint">会出现在首页的问候语和备份文件名里。默认「年年」。</p>
+    <input class="txt" id="setName" placeholder="写名字" maxlength="10">
+  </div>
+
+  <div class="card">
+    <h2>字号</h2>
+    <p class="hint">只影响这一页的字号，挑一个顺眼的。学习页的字号在各自页面里。</p>
+    <div class="seg" id="setFont">
+      <button data-v="18">大</button>
+      <button data-v="16">中</button>
+      <button data-v="14">小</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>显示拼音</h2>
+    <div class="row">
+      <span class="lbl">认字时带一行拼音</span>
+      <button class="sw" id="setPinyin" aria-label="显示拼音"></button>
+    </div>
+    <div class="py-demo" id="pyDemo">
+      <span>人<small>rén</small></span><span>手<small>shǒu</small></span><span>口<small>kǒu</small></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>语音朗读</h2>
+    <div class="row">
+      <span class="lbl">页面主动出声</span>
+      <button class="sw" id="setVoice" aria-label="语音朗读"></button>
+    </div>
+    <p class="hint" style="margin:10px 0 0">关掉以后网页不主动出声，孩子自己点「听一遍」还是会读。</p>
+  </div>
+
+  <div class="card">
+    <h2>说话速度</h2>
+    <div class="row">
+      <span class="lbl">慢一点，五岁听得更清楚</span>
+      <span class="val" id="rateVal">偏慢</span>
+    </div>
+    <input type="range" id="setRate" min="0" max="100" step="25" value="40">
+    <button class="pbtn" id="btnSpeak" style="margin-top:8px">试听一句</button>
+  </div>
+
+  <div class="card">
+    <h2>每天学多久</h2>
+    <div class="row">
+      <span class="lbl">合计时长，可以拆开做</span>
+      <span class="val" id="minVal">40 分钟</span>
+    </div>
+    <input type="range" id="setMin" min="10" max="60" step="5" value="40">
+    <p class="hint" style="margin:8px 0 0">一次 8–12 分钟就该停，坐不住就收，别硬撑凑时长。</p>
+  </div>
+
+  <div class="card">
+    <h2>今天感觉怎么样</h2>
+    <p class="hint">让孩子自己点星星，别替他评。</p>
+    <div class="stars" id="setMood"></div>
+  </div>
+
+    <div class="card" id="offlineCard">
+    <h2>离线可用状态</h2>
+    <p class="hint">联网打开这个应用时，会把全部学习内容（约 26MB，含古诗和英语音频）存进这台 iPad。存满以后断网也能照常打开，不再需要电脑。</p>
+    <div class="row">
+      <span class="lbl">当前打开方式</span>
+      <span class="val" id="offMode">检测中…</span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="lbl">离线内容</span>
+      <span class="val" id="offCount">检测中…</span>
+    </div>
+    <p class="hint" id="offTip" style="margin:10px 0 0"></p>
+    <button class="pbtn" id="btnOffline" style="margin-top:10px;display:none">重新下载离线内容</button>
+  </div>
+<div class="save-fixed">
+    <button class="btn block" id="btnSave">保存设置</button>
+    <p class="foot-note">设置只存在这台电脑的浏览器里，不上传、不联网。</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24">
+    <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<script src="assets/illu.js"></script>
+<script>
+(function(){
+  var KEY = 'nian_settings_v1';
+  var S = { name:'年年', font:'16', pinyin:true, voice:true, rate:40, min:40, mood:0, saved:false };
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (raw) { for (var k in raw) if (k in S) S[k] = raw[k]; }
+  } catch(e){}
+
+  var $ = function(s){ return document.querySelector(s); };
+  var toastEl = $('#toast'), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 1900);
+  }
+
+  var elName = $('#setName');
+  elName.value = S.name || '';
+
+  function applyFont(){
+    document.documentElement.style.setProperty('--st-fs', S.font + 'px');
+  }
+  document.querySelectorAll('#setFont button').forEach(function(b){
+    b.classList.toggle('on', b.dataset.v === String(S.font));
+    b.addEventListener('click', function(){
+      S.font = b.dataset.v;
+      document.querySelectorAll('#setFont button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      applyFont();
+    });
+  });
+
+  function applyPinyin(){
+    $('#pyDemo').classList.toggle('off', !S.pinyin);
+  }
+
+  function bindSwitch(el, key, after){
+    el.classList.toggle('on', !!S[key]);
+    el.addEventListener('click', function(){
+      S[key] = !S[key];
+      el.classList.toggle('on', S[key]);
+      if (after) after();
+    });
+  }
+  bindSwitch($('#setPinyin'), 'pinyin', applyPinyin);
+  bindSwitch($('#setVoice'), 'voice', function(){
+    if (!S.voice && 'speechSynthesis' in window) speechSynthesis.cancel();
+  });
+
+  var rateTexts = ['很慢','偏慢','刚好','偏快','很快'];
+  var elRate = $('#setRate');
+  elRate.value = S.rate;
+  function refreshRate(){
+    var i = Math.min(4, Math.max(0, Math.round(S.rate / 25)));
+    $('#rateVal').textContent = rateTexts[i];
+  }
+  elRate.addEventListener('input', function(){ S.rate = +elRate.value; refreshRate(); });
+
+  var elMin = $('#setMin');
+  elMin.value = S.min;
+  function refreshMin(){ $('#minVal').textContent = S.min + ' 分钟'; }
+  elMin.addEventListener('input', function(){ S.min = +elMin.value; refreshMin(); });
+
+  var moodBox = $('#setMood');
+  for (var i = 1; i <= 5; i++) {
+    (function(n){
+      var b = document.createElement('button');
+      b.innerHTML = '<svg><use href="#i-star"/></svg>';
+      if (n <= S.mood) b.classList.add('on');
+      b.addEventListener('click', function(){
+        S.mood = (S.mood === n) ? 0 : n;
+        moodBox.querySelectorAll('button').forEach(function(x, idx){
+          x.classList.toggle('on', idx < S.mood);
+        });
+      });
+      moodBox.appendChild(b);
+    })(i);
+  }
+
+  $('#btnSpeak').addEventListener('click', function(){
+    if (!S.voice) { toast('朗读关着呢'); return; }
+    if (!('speechSynthesis' in window)) { toast('这台设备不支持朗读'); return; }
+    var u = new SpeechSynthesisUtterance((S.name || '年年') + '，我们一起读一读。');
+    u.lang = 'zh-CN';
+    u.rate = 0.6 + (S.rate / 100) * 0.8;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  });
+
+  $('#btnSave').addEventListener('click', function(){
+    S.name = (elName.value || '').trim() || '年年';
+    S.saved = true;
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+    document.title = S.name + '的学习角 · 家长设置';
+    $('#stTitle').textContent = S.name + '的家长设置';
+    toast('记下啦，' + S.name + '！');
+  });
+
+  /* ---- 离线安装状态 ---- */
+  (function(){
+    var modeEl = $('#offMode'), cntEl = $('#offCount'), tipEl = $('#offTip'), btn = $('#btnOffline');
+    var pollTimer = null;
+    var standalone = (window.navigator.standalone === true) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    modeEl.textContent = standalone ? '主屏幕应用' : '浏览器标签页';
+    if (!('serviceWorker' in navigator)) {
+      cntEl.textContent = '不支持';
+      tipEl.textContent = '这个浏览器不支持离线缓存，请用 Safari 打开。';
+      return;
+    }
+    var sw = null;
+    function showStatus(n, total, ver){
+      if (!total) { cntEl.textContent = '检测中…'; return; }
+      cntEl.textContent = n + ' / ' + total + ' 份';
+      if (n >= total) {
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+        tipEl.textContent = '已全部存好，断网也能用。' + (ver ? '（版本 ' + ver + '）' : '');
+        btn.style.display = '';
+      } else {
+        tipEl.textContent = '正在下载离线内容，请保持联网，等显示「已全部存好」再退出。';
+        btn.style.display = '';
+      }
+    }
+    function askStatus(){ if (sw) sw.postMessage({ type: 'STATUS' }); }
+    navigator.serviceWorker.addEventListener('message', function(ev){
+      var d = ev.data || {};
+      if (d.type === 'STATUS') showStatus(d.cached, d.total, d.version);
+      if (d.type === 'WARMED') {
+        btn.disabled = false;
+        showStatus(d.cached, d.total, d.version);
+        toast(d.cached >= d.total ? '离线内容已全部存好' : '还有 ' + (d.total - d.cached) + ' 份没存上，稍后再试');
+      }
+    });
+    btn.addEventListener('click', function(){
+      if (!sw) return;
+      btn.disabled = true;
+      cntEl.textContent = '下载中…';
+      tipEl.textContent = '正在重新下载离线内容，请保持联网，不要关闭页面。';
+      sw.postMessage({ type: 'WARM' });
+    });
+    function hook(reg){
+      sw = reg.active || reg.waiting || reg.installing;
+      if (!sw) return;
+      var tries = 0;
+      pollTimer = setInterval(function(){
+        if (++tries > 30) { clearInterval(pollTimer); pollTimer = null; return; }
+        askStatus();
+      }, 1500);
+      askStatus();
+    }
+    function ready(reg){
+      if (!reg) { cntEl.textContent = '未启用'; tipEl.textContent = '离线缓存还没启动，请确认是联网用 https 打开的，然后刷新一次。'; return; }
+      if (reg.active) { hook(reg); return; }
+      navigator.serviceWorker.ready.then(hook).catch(function(){});
+      setTimeout(function(){ if (!sw) { cntEl.textContent = '准备中…'; tipEl.textContent = '正在准备离线缓存，请稍等几秒后刷新本页查看。'; } }, 8000);
+    }
+    navigator.serviceWorker.getRegistration().then(ready).catch(function(){
+      cntEl.textContent = '未启用';
+      tipEl.textContent = '离线缓存还没启动，请确认是联网用 https 打开的，然后刷新一次。';
+    });
+  })();
+  applyFont(); applyPinyin(); refreshRate(); refreshMin();
+  if (S.name) {
+    document.title = S.name + '的学习角 · 家长设置';
+    $('#stTitle').textContent = S.name + '的家长设置';
+  }
+})();
+</script>
+</body>
+</html>

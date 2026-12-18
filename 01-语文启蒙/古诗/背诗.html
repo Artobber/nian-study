@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>古诗背诵 · 每天一首</title>
+<link rel="stylesheet" href="../../assets/duo-inner.css">
+<link rel="stylesheet" href="../../assets/duo-art.css">
+<style>
+  /* ---------- 古诗背诵页专属（ps- 前缀） ---------- */
+  body{ background:#fff; }
+
+  /* 顶部三个数字 */
+  .ps-stats{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px;
+  }
+  .ps-stat{
+    background:#fff; border:2px solid var(--line); border-radius:var(--r-md);
+    box-shadow:0 3px 0 var(--line); padding:11px 14px;
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .ps-stat b{
+    font-family:"Nunito",sans-serif; font-weight:900; font-size:26px; line-height:1;
+    color:var(--accent-d); letter-spacing:.5px;
+  }
+  .ps-stat span{ font-size:12.5px; color:var(--ink3); font-weight:700; }
+
+  /* 诗卡 */
+  .ps-card{
+    margin-top:14px; background:#fff;
+    border:2px solid var(--line); border-radius:var(--r-lg);
+    box-shadow:0 2px 0 var(--line);
+    padding:22px 20px 18px;
+  }
+  .ps-head{ text-align:center; }
+  .ps-head .no{
+    display:inline-block; font-family:"Nunito",sans-serif; font-weight:900;
+    font-size:12px; color:var(--accent-d); background:var(--accent-t);
+    border-radius:999px; padding:2px 10px; letter-spacing:.5px;
+  }
+  .ps-head h2{
+    font-family:var(--font-cn); font-size:27px; letter-spacing:3px;
+    color:var(--ink); margin-top:7px; line-height:1.35;
+  }
+  .ps-head .meta{
+    margin-top:3px; font-size:13px; color:var(--ink3); letter-spacing:.8px;
+  }
+  .ps-head .done{
+    display:inline-block; margin-top:7px; font-size:12px; font-weight:700;
+    color:var(--green-d); background:var(--green-t); border-radius:999px;
+    padding:2px 10px;
+  }
+
+  /* 诗句：一个字一列（上拼音、下汉字），列宽取两者较宽者，自动对齐 */
+  .ps-lines{
+    margin-top:18px; display:flex; flex-direction:column;
+    align-items:center; gap:12px;
+  }
+  .ps-line{ display:flex; justify-content:center; align-items:flex-end; }
+  .ps-cc{
+    display:flex; flex-direction:column; align-items:center;
+    min-width:1.46em; padding:0 1px;
+  }
+  .ps-cc i{
+    font-style:normal; font-family:"Nunito",sans-serif; font-weight:700;
+    font-size:12px; line-height:1.5; color:var(--ink3); white-space:nowrap;
+  }
+  .ps-cc b{
+    display:block; font-family:var(--font-cn); font-weight:400;
+    font-size:32px; line-height:1.36; color:var(--ink);
+    border-radius:7px; transition:background .15s, color .15s, box-shadow .15s;
+  }
+  /* 遮住（背诵提示）：保留字宽，只把字藏起来 */
+  .ps-cc b.m{
+    background:var(--bg2); color:transparent;
+    box-shadow:inset 0 0 0 2px #ececec;
+  }
+  .ps-cc b.m.open{ background:transparent; color:var(--accent-d); box-shadow:none; }
+  .ps-card.nopy .ps-cc i{ visibility:hidden; }
+
+  .ps-trans{
+    margin:18px auto 0; max-width:640px; text-align:center;
+    font-size:13.5px; line-height:1.85; color:var(--ink2);
+    background:var(--bg2); border-radius:14px; padding:10px 16px;
+  }
+
+  /* 提示档位 */
+  .ps-lvl{
+    display:flex; justify-content:center; gap:7px; flex-wrap:wrap; margin-top:18px;
+  }
+  .ps-lvl button{
+    border:2px solid var(--line); background:#fff; color:var(--ink2);
+    padding:7px 14px; border-radius:999px; cursor:pointer;
+    font-family:var(--font-cn); font-size:13px; letter-spacing:.4px;
+    box-shadow:0 2px 0 var(--line);
+    transition:transform .07s, box-shadow .07s, background .15s, color .15s, border-color .15s;
+  }
+  .ps-lvl button:active{ transform:translateY(2px); box-shadow:0 0 0 var(--line); }
+  .ps-lvl button.on{
+    background:var(--accent); border-color:var(--accent-d); color:#fff;
+    box-shadow:0 2px 0 var(--accent-d);
+  }
+
+  /* 底部按钮 */
+  .ps-acts{
+    display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:16px;
+  }
+  .ps-btn{
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+    border:2px solid var(--line); background:#fff; color:var(--ink2);
+    padding:12px 20px; border-radius:var(--r-md);
+    font-family:var(--font-cn); font-size:15px; letter-spacing:.6px;
+    box-shadow:0 3px 0 var(--line);
+    transition:transform .07s, box-shadow .07s, filter .15s;
+  }
+  .ps-btn svg{ width:17px; height:17px; }
+  .ps-btn:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line); }
+  .ps-btn.main{
+    background:var(--accent); border-color:var(--accent-d); color:#fff;
+    box-shadow:0 3px 0 var(--accent-d);
+  }
+  .ps-btn.main:hover{ filter:brightness(1.06); }
+  .ps-btn.main:active{ transform:translateY(3px); box-shadow:0 0 0 var(--accent-d); }
+  .ps-btn.on{ background:var(--accent-t); border-color:#c2ee9a; color:var(--accent-d); box-shadow:0 3px 0 #c2ee9a; }
+  .ps-btn[disabled]{ opacity:.45; filter:grayscale(.4); }
+
+  /* 今天这首的提示条 */
+  .ps-todaybar{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    margin-top:14px; padding:10px 14px; border-radius:14px;
+    background:#FFF8EC; color:#8A6A3A; font-size:13px; line-height:1.7;
+  }
+  .ps-todaybar b{ color:#7a5522; }
+  .ps-todaybar .sp{ flex:1 1 auto; }
+  .ps-mini{
+    border:2px solid #f0dfa8; background:#fff; color:#8A6A3A; cursor:pointer;
+    border-radius:999px; padding:5px 13px; font-family:var(--font-cn);
+    font-size:12.5px; letter-spacing:.4px; box-shadow:0 2px 0 #f0dfa8;
+  }
+  .ps-mini:active{ transform:translateY(2px); box-shadow:0 0 0 #f0dfa8; }
+
+  /* 作者网格 */
+  .ps-authors{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:10px; margin-top:14px;
+  }
+  .ps-author{
+    background:#fff; border:2px solid var(--line); border-radius:var(--r-md);
+    box-shadow:0 3px 0 var(--line); padding:11px 13px; cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    transition:transform .1s, box-shadow .1s, border-color .15s, background .15s;
+  }
+  .ps-author:hover{ transform:translateY(-2px); box-shadow:0 5px 0 var(--line); }
+  .ps-author.on{ border-color:var(--accent); background:var(--accent-t); box-shadow:0 3px 0 #c2ee9a; }
+  .ps-author b{ font-family:var(--font-cn); font-size:15px; letter-spacing:1px; color:var(--ink); font-weight:400; }
+  .ps-author span{
+    font-family:"Nunito",sans-serif; font-weight:900; font-size:12px;
+    color:var(--ink3); background:var(--bg2); border-radius:999px; padding:1px 8px;
+  }
+  .ps-author.on b{ color:var(--accent-d); }
+  .ps-author.on span{ background:#fff; color:var(--accent-d); }
+
+  /* 诗单 */
+  .ps-list{ display:grid; grid-template-columns:repeat(auto-fill,minmax(212px,1fr)); gap:9px; margin-top:12px; }
+  .ps-item{
+    display:flex; align-items:center; gap:9px; cursor:pointer;
+    background:#fff; border:2px solid var(--line); border-radius:13px;
+    box-shadow:0 2px 0 var(--line); padding:9px 12px;
+    transition:transform .1s, box-shadow .1s, border-color .15s;
+  }
+  .ps-item:hover{ transform:translateY(-2px); box-shadow:0 4px 0 var(--line); border-color:var(--line2); }
+  .ps-item.cur{ border-color:var(--accent); box-shadow:0 2px 0 #c2ee9a; background:var(--accent-t); }
+  .ps-item .idx{
+    font-family:"Nunito",sans-serif; font-weight:900; font-size:11px; color:var(--ink3);
+    background:var(--bg2); border-radius:7px; min-width:22px; height:22px;
+    display:grid; place-items:center; flex:0 0 auto;
+  }
+  .ps-item.cur .idx{ background:#fff; color:var(--accent-d); }
+  .ps-item .nm{ flex:1 1 auto; min-width:0; }
+  .ps-item .nm b{
+    display:block; font-family:var(--font-cn); font-weight:400; font-size:14.5px;
+    color:var(--ink); letter-spacing:.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .ps-item .nm small{ display:block; font-size:11px; color:var(--ink3); margin-top:1px; }
+  .ps-item .ck{ width:16px; height:16px; color:var(--green); flex:0 0 auto; }
+
+  .ps-tip{
+    margin-top:16px; padding:12px 16px; border-radius:14px;
+    background:#FFF8EC; color:#8A6A3A; font-size:12.5px; line-height:1.8;
+  }
+  .ps-tip b{ color:#7a5522; }
+
+  /* 完成后的小庆祝 */
+  .ps-done{
+    margin-top:14px; padding:13px 16px; border-radius:14px;
+    background:var(--green-t); color:var(--green-d); font-size:13.5px; line-height:1.7;
+    display:none;
+  }
+  .ps-done b{ font-size:15px; }
+
+  @media (max-width:720px){
+    .ps-stats{ grid-template-columns:1fr 1fr; }
+    .ps-head h2{ font-size:23px; letter-spacing:2px; }
+    .ps-ch{ font-size:26px; }
+    .ps-list{ grid-template-columns:1fr 1fr; }
+    .ps-authors{ grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); }
+  }
+  @media (max-width:420px){
+    .ps-ch{ font-size:22px; }
+    .ps-list{ grid-template-columns:1fr; }
+  }
+</style>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="年年学习角">
+<script src="../../assets/pwa.js" defer></script>
+</head>
+<body class="t-cn">
+
+<div class="di-bar">
+  <div class="di-bar-in">
+    <a class="di-back" href="../index.html"><span data-illu="back"></span>汉字启蒙</a>
+    <div class="di-brand">
+      <span class="di-brand-mark" data-illu="book"></span>
+      <div class="di-title">古诗背诵<small>40 首 · 按作者 · 每天一首</small></div>
+    </div>
+    <a class="di-pill" href="index.html">全诗朗读</a>
+  </div>
+</div>
+
+<main class="di-page">
+
+  <section class="di-hero">
+    <div class="di-hero-txt">
+      <div class="di-hero-kicker">5 岁 · 语文</div>
+      <h1>每天一首，先背下来<br>意思慢慢就懂了</h1>
+      <p>你以前带他背过的那 30 首都在这里，另外补了 10 首更短的。先听两遍，再一句句遮着背，最后点「我会背了」。</p>
+    </div>
+    <span class="di-hero-art" data-illu="hero-poem"></span>
+  </section>
+
+  <div class="ps-stats">
+    <div class="ps-stat"><b id="sDone">0</b><span>已背 / 40 首</span></div>
+    <div class="ps-stat"><b id="sStreak">0</b><span>连续天数</span></div>
+    <div class="ps-stat"><b id="sToday">0</b><span>今天背了</span></div>
+  </div>
+
+  <div class="di-seg" id="seg">
+    <button class="on" data-m="one">背诗</button>
+    <button data-m="author">按作者</button>
+    <button data-m="all">全部 40 首</button>
+  </div>
+
+  <!-- ============ 背诗 ============ -->
+  <section id="panel-one">
+    <div class="ps-todaybar" id="todayBar">
+      <span id="todayTxt">今天这首</span>
+      <span class="sp"></span>
+      <button class="ps-mini" id="btnNextUndone">换下一首没背的</button>
+    </div>
+
+    <div class="ps-card" id="card">
+      <div class="ps-head">
+        <span class="no" id="pNo">第 1 首</span>
+        <h2 id="pTitle">静夜思</h2>
+        <div class="meta" id="pMeta">唐 · 李白</div>
+        <div class="done" id="pDone" style="display:none">✓ 已经背过</div>
+      </div>
+
+      <div class="ps-lines" id="pLines"></div>
+
+      <div class="ps-trans" id="pTrans"></div>
+
+      <div class="ps-lvl" id="lvl">
+        <button class="on" data-l="0">看得见</button>
+        <button data-l="1">遮一半</button>
+        <button data-l="2">只留头字</button>
+        <button data-l="3">全遮住</button>
+      </div>
+
+      <div class="ps-acts">
+        <button class="ps-btn" id="btnSay">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          听一遍
+        </button>
+        <button class="ps-btn" id="btnPy">拼音</button>
+        <button class="ps-btn main" id="btnDone">我会背了</button>
+      </div>
+
+      <div class="ps-done" id="doneMsg"></div>
+    </div>
+
+    <div class="ps-tip">
+      <b>怎么用</b>：先点「听一遍」让他听两遍，再一句一句跟着念。念顺了，用「遮一半」到「全遮住」一级级试，
+      想不起来就点一下空格子，会露出那个字。整首能自己背下来，再点「我会背了」。
+      <b>一天一首就够</b>，第二天开头先把昨天那首背一遍，比学新的更有用。
+    </div>
+  </section>
+
+  <!-- ============ 按作者 ============ -->
+  <section id="panel-author" style="display:none">
+    <div class="di-sec" style="margin-top:18px">
+      <h2>按作者看</h2>
+      <span>点作者，看他写了哪几首</span>
+    </div>
+    <div class="ps-authors" id="authors"></div>
+
+    <div class="di-sec" style="margin-top:20px">
+      <h2 id="listTitle">全部作者</h2>
+      <span id="listSub">点一首就开始背</span>
+    </div>
+    <div class="ps-list" id="authorList"></div>
+  </section>
+
+  <!-- ============ 全部 ============ -->
+  <section id="panel-all" style="display:none">
+    <div class="di-sec" style="margin-top:18px">
+      <h2>全部 40 首</h2>
+      <span>按建议顺序排，短的在前</span>
+    </div>
+    <div class="ps-list" id="allList"></div>
+    <div class="ps-tip">
+      <b>顺序说明</b>：前 12 首都是四句的五言绝句，句子短、画面清楚，最适合刚开口的孩子。
+      孩子背顺了再往后走，不用按顺序硬来——他今天想背哪首就背哪首。
+    </div>
+  </section>
+
+  <p class="di-foot">
+    <b>给家长</b>：这一页只做一件事——把「背下来」这件事变成每天五分钟的习惯。
+    这里不考意思、不考默写，先让他背得出来、背得开心；意思会在以后的语文课上一次次重逢。
+    背诵记录存在本机浏览器，换设备或清缓存会清空。
+  </p>
+</main>
+
+<script src="../../assets/illu.js"></script>
+<script src="data.js"></script>
+<script>
+/* ============================================================
+   古诗背诵
+   · LIST 是「学习顺序」，同时决定「今天这首」的推进顺序
+   · 23 首直接复用 data.js 的原文、拼音、mp3；7 首自建（数据里没有）
+   · 打卡写 localStorage: nian_poem_v1 = { done: { 标题: 'YYYY-MM-DD' } }
+   ============================================================ */
+
+/* 自建：data.js 里没有的 7 首（用户点名要学的） */
+var EXTRA = [
+  { t:'苔', a:'袁枚', d:'清',
+    lines:['白日不到处','青春恰自来','苔花如米小','也学牡丹开'],
+    pinyins:['bái rì bú dào chù','qīng chūn qià zì lái','tái huā rú mǐ xiǎo','yě xué mǔ dān kāi'],
+    short:'太阳照不到的墙角，苔藓也照样开花——小得像米粒，也敢开。' },
+  { t:'山村咏怀', a:'邵雍', d:'宋',
+    lines:['一去二三里','烟村四五家','亭台六七座','八九十枝花'],
+    pinyins:['yī qù èr sān lǐ','yān cūn sì wǔ jiā','tíng tái liù qī zuò','bā jiǔ shí zhī huā'],
+    short:'一路走过去，二里、三里，四五户人家，六七座亭子，八九十枝花。数字从一数到十。' },
+  { t:'相思', a:'王维', d:'唐',
+    lines:['红豆生南国','春来发几枝','愿君多采撷','此物最相思'],
+    pinyins:['hóng dòu shēng nán guó','chūn lái fā jǐ zhī','yuàn jūn duō cǎi xié','cǐ wù zuì xiāng sī'],
+    short:'南方的红豆树，春天又长出新枝。多摘一点吧，它最能代表想念。' },
+  { t:'登乐游原', a:'李商隐', d:'唐',
+    lines:['向晚意不适','驱车登古原','夕阳无限好','只是近黄昏'],
+    pinyins:['xiàng wǎn yì bú shì','qū chē dēng gǔ yuán','xī yáng wú xiàn hǎo','zhǐ shì jìn huáng hūn'],
+    short:'傍晚心里闷，就坐车上古原看夕阳。夕阳真好看，可惜天快黑了。' },
+  { t:'七步诗', a:'曹植', d:'三国',
+    lines:['煮豆燃豆萁','豆在釜中泣','本是同根生','相煎何太急'],
+    pinyins:['zhǔ dòu rán dòu qí','dòu zài fǔ zhōng qì','běn shì tóng gēn shēng','xiāng jiān hé tài jí'],
+    short:'煮豆子用豆茎当柴，豆子在锅里哭：我们本来长在一根上，为什么要互相煎？' },
+  { t:'金缕衣', a:'杜秋娘', d:'唐',
+    lines:['劝君莫惜金缕衣','劝君惜取少年时','花开堪折直须折','莫待无花空折枝'],
+    pinyins:['quàn jūn mò xī jīn lǚ yī','quàn jūn xī qǔ shào nián shí','huā kāi kān zhé zhí xū zhé','mò dài wú huā kōng zhé zhī'],
+    short:'别舍不得金线衣服，要舍不得的是少年时光。花能折的时候就去折，别等花谢了空折枝。' },
+  { t:'登幽州台歌', a:'陈子昂', d:'唐',
+    lines:['前不见古人','后不见来者','念天地之悠悠','独怆然而涕下'],
+    pinyins:['qián bú jiàn gǔ rén','hòu bú jiàn lái zhě','niàn tiān dì zhī yōu yōu','dú chuàng rán ér tì xià'],
+    short:'往前看不见古人，往后看不见来者。天地这么大，我一个人，眼泪就下来了。' }
+];
+
+/* 学习顺序：短的、画面清楚的在前面 */
+var LIST = [
+  { t:'咏鹅', short:'大白鹅弯着脖子朝天唱歌，白毛漂在绿水上，红脚掌划出清波。' },
+  { t:'静夜思', short:'夜里看见床前的月光，像地上结了霜。抬头看月亮，低头就想家了。' },
+  { t:'春晓', short:'春天睡得香，醒来听见处处鸟叫，才想起夜里下过雨、落了多少花。' },
+  { t:'画', short:'画上的山、水、花、鸟都不会动，所以春天过去了花还在，人走近鸟也不飞。' },
+  { t:'池上', short:'小娃撑着小船偷偷去采白莲，回来时浮萍被分开，露出了一道痕迹。' },
+  { t:'小池', short:'泉眼悄悄地流，树阴照在水面上。小荷叶刚冒尖，一只蜻蜓先落在了上头。' },
+  { t:'山村咏怀', short:'一路走过去，二三里、四五家、六七座亭子、八九十枝花。' },
+  { t:'悯农', src:'悯农二首·其二', short:'农民在太阳底下锄地，一粒粒粮食都是汗水换来的。' },
+  { t:'江雪', short:'大雪覆盖千山万径，鸟飞绝、人踪灭，只有一个老翁披着蓑衣在江上钓鱼。' },
+  { t:'寻隐者不遇', short:'去山里找隐士，只遇到小童：师父采药去了，就在这座山里，云太深不知在哪。' },
+  { t:'登鹳雀楼', short:'太阳靠着山落下，黄河向海流去。想看得更远，就再上一层楼。' },
+  { t:'相思' },
+  { t:'苔' },
+  { t:'所见', short:'牧童骑着牛唱歌，忽然想捉蝉，就停下不唱了。' },
+  { t:'风', short:'风能让叶子落、花儿开、浪掀起来、竹子斜——看不见，却很有力气。' },
+  { t:'梅花', short:'墙角几枝梅花，雪里开着。远远看就知道不是雪，因为有香味飘过来。' },
+  { t:'鹿柴', short:'空山里看不见人，只听见有人说话的声音。' },
+  { t:'鸟鸣涧', short:'夜里山很静，月亮出来惊动了鸟，鸟叫声在山涧里响。' },
+  { t:'独坐敬亭山', short:'鸟都飞走了，云也走了，只剩我和山，互相看着。' },
+  { t:'咏柳', short:'柳条像绿色的丝带，细细的叶子是谁剪的？是二月的春风。' },
+  { t:'回乡偶书', short:'老了回到老家，小孩子都不认识他，笑着问：客人你从哪里来？' },
+  { t:'古朗月行', src:'古朗月行(节选)', short:'小时候不认识月亮，把它叫作白玉盘，又怀疑是镜子飞到了天上。' },
+  { t:'夜宿山寺', short:'山上的楼真高，伸手好像能摘到星星，说话都不敢大声，怕惊动天上的人。' },
+  { t:'望庐山瀑布', short:'太阳照着香炉峰升起紫烟，瀑布从高处落下来，像银河从天上掉下来。' },
+  { t:'绝句', short:'春天太阳暖，江山很美，燕子飞来飞去，鸳鸯在沙上睡觉。' },
+  { t:'早发白帝城', short:'早上从白帝城出发，两岸猿声还没停，船已经过了万重山。' },
+  { t:'赠汪伦', short:'坐上船要走，忽然听见岸上有人踏着拍子唱歌来送我。' },
+  { t:'草', src:'赋得古原草送别', part:4, short:'野草每年秋天枯、春天长，火烧也烧不完，春风一吹又绿了。' },
+  { t:'九月九日忆山东兄弟', short:'重阳节一个人在外地，想起家里兄弟登高，插茱萸时少了我一个。' },
+  { t:'清明', short:'清明下着雨，路上的人心里发闷，问哪里有酒家，牧童指了指杏花村。' },
+  { t:'山行', short:'秋天上山，石径斜斜的，白云里有人家。枫叶红得比二月的花还好看。' },
+  { t:'枫桥夜泊', short:'半夜船停在枫桥边，月亮落了，乌鸦叫，寒山寺的钟声传到船上来。' },
+  { t:'游子吟', short:'妈妈给要出远门的孩子缝衣服，针脚缝得密密的，怕他回来得晚。' },
+  { t:'登乐游原', short:'傍晚心里不痛快，就上乐游原看夕阳。夕阳真好看，只是天快黑了。' },
+  { t:'七步诗', short:'兄弟俩像同一根上长的豆和豆茎，别互相伤害。' },
+  { t:'金缕衣', short:'别舍不得金衣服，要珍惜少年时光。花能折就折，别等花谢了空折枝。' },
+  { t:'登幽州台歌', short:'往前看不见古人，往后看不见来者。天地这么大，我一个人，很孤单。' },
+  { t:'村居', short:'二月草长莺飞，柳树拂着堤岸。小孩放学早，赶着东风放风筝。' },
+  { t:'画鸡', short:'公鸡红冠子、白羽毛，平时不说话，一叫，千家万户都开门。' },
+  { t:'蜂', short:'蜜蜂采遍百花酿成蜜，辛辛苦苦，自己却吃不到多少。' }
+];
+
+var KEY = 'nian_poem_v1';
+var TOTAL = LIST.length;
+
+/* ---------- 合并数据 ---------- */
+var IDX = {};
+(function(){
+  var gs = (window.poemData || []);
+  for (var i = 0; i < gs.length; i++) for (var j = 0; j < gs[i].length; j++) IDX[gs[i][j].title] = gs[i][j];
+})();
+var EX = {};
+EXTRA.forEach(function(e){ EX[e.t] = e; });
+
+var POEMS = LIST.map(function(it, i){
+  var ext = EX[it.t];
+  var src = it.src || it.t;
+  var d = IDX[src];
+  var o = {
+    i: i, t: it.t, src: src,
+    a: ext ? ext.a : (d ? d.author : '佚名'),
+    dy: ext ? ext.d : (d ? d.dynasty : ''),
+    lines: ext ? ext.lines : (d ? d.lines.slice(0, it.part || 99) : []),
+    pinyins: ext ? ext.pinyins : (d ? d.pinyins.slice(0, it.part || 99) : []),
+    short: it.short || (ext ? ext.short : ''),
+    audio: (!ext && d) ? ('audio/' + src + '.mp3') : null
+  };
+  return o;
+});
+POEMS.forEach(function(p){});
+
+/* ---------- 存储 ---------- */
+var store = { done: {} };
+try{
+  var raw = localStorage.getItem(KEY);
+  if (raw){ var o = JSON.parse(raw); if (o && o.done) store = o; }
+}catch(e){}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
+}
+function today(){
+  var d = new Date();
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+function pad(n){ return n < 10 ? '0' + n : '' + n; }
+function dayNo(){ return Math.floor(new Date(today() + 'T00:00:00').getTime() / 86400000); }
+
+function doneCount(){ return POEMS.filter(function(p){ return store.done[p.t]; }).length; }
+function streak(){
+  var days = {};
+  Object.keys(store.done).forEach(function(k){ days[store.done[k]] = 1; });
+  var n = 0, cursor = new Date(today() + 'T00:00:00');
+  for (;;){
+    var key = cursor.getFullYear() + '-' + pad(cursor.getMonth() + 1) + '-' + pad(cursor.getDate());
+    if (days[key]){ n++; cursor.setDate(cursor.getDate() - 1); }
+    else break;
+  }
+  return n;
+}
+function doneToday(){ return Object.keys(store.done).some(function(k){ return store.done[k] === today(); }); }
+
+/* ---------- 当前诗 ---------- */
+function firstUndone(){
+  for (var i = 0; i < POEMS.length; i++) if (!store.done[POEMS[i].t]) return i;
+  return dayNo() % POEMS.length;
+}
+var cur = firstUndone();
+
+var $ = function(s){ return document.querySelector(s); };
+var lvl = 0, showPy = true, jsq = null;
+
+/* 一句拆成「字 + 拼音」配对：标点不占拼音 */
+function pairs(line, py){
+  var sy = (py || '').split(/\s+/).filter(Boolean);
+  var chars = line.split('');
+  var out = [], k = 0;
+  for (var i = 0; i < chars.length; i++){
+    var c = chars[i];
+    var isHan = /[\u4e00-\u9fa5]/.test(c);
+    out.push({ c: c, p: isHan ? (sy[k++] || '') : '' });
+  }
+  return out;
+}
+
+function renderPoem(){
+  var P = POEMS[cur];
+  $('#pNo').textContent = '第 ' + (cur + 1) + ' 首';
+  $('#pTitle').textContent = P.t;
+  $('#pMeta').textContent = (P.dy ? P.dy + ' · ' : '') + P.a;
+  $('#pDone').style.display = store.done[P.t] ? 'inline-block' : 'none';
+  $('#pTrans').textContent = P.short || '';
+  $('#pTrans').style.display = P.short ? 'block' : 'none';
+
+  var html = P.lines.map(function(ln, i){
+    var ps = pairs(ln, P.pinyins[i]);
+    var cells = ps.map(function(x, j){
+      var mask = shouldMask(ps, j);
+      return '<span class="ps-cc"><i>' + (x.p || '&nbsp;') + '</i>' +
+             '<b data-i="' + i + '" data-j="' + j + '"' + (mask ? ' class="m"' : '') + '>' + x.c + '</b></span>';
+    }).join('');
+    return '<div class="ps-line">' + cells + '</div>';
+  }).join('');
+  $('#pLines').innerHTML = html;
+  $('#card').classList.toggle('nopy', !showPy);
+  $('#btnPy').classList.toggle('on', showPy);
+  $('#btnDone').textContent = store.done[P.t] ? '再背一遍记上' : '我会背了';
+
+  var t = '';
+  if (store.done[P.t]) t = '这首 <b>' + store.done[P.t] + '</b> 背过了，可以复习一遍，或者换下一首。';
+  else if (cur === firstUndone()) t = '<b>今天这首</b>：今天背完它，连续天数就 +1。';
+  else t = '你在复习第 <b>' + (cur + 1) + '</b> 首。';
+  $('#todayTxt').innerHTML = t;
+  $('#doneMsg').style.display = 'none';
+  highlightLists();
+}
+
+/* 哪些字要遮起来（按档位；标点不遮，位置固定便于孩子记） */
+function shouldMask(ps, j){
+  var c = ps[j].c;
+  if (!/[\u4e00-\u9fa5]/.test(c)) return false;
+  var han = 0;
+  for (var k = 0; k < j; k++) if (/[\u4e00-\u9fa5]/.test(ps[k].c)) han++;
+  if (lvl === 0) return false;
+  if (lvl === 3) return true;
+  if (lvl === 2) return han > 0;
+  return han % 2 === 1;   // lvl 1：隔一个字遮一个
+}
+
+function setLvl(n){
+  lvl = n;
+  [].forEach.call($('#lvl').children, function(b){ b.classList.toggle('on', +b.dataset.l === n); });
+  if (n >= 2 && showPy){ showPy = false; }
+  if (n === 0 && !showPy){ showPy = true; }
+  renderPoem();
+}
+
+/* 点遮住的格子揭开 */
+$('#pLines').addEventListener('click', function(e){
+  var s = e.target.closest('b.m');
+  if (s) s.classList.add('open');
+});
+
+/* ---------- 朗读 ---------- */
+$('#btnSay').addEventListener('click', function(){
+  var P = POEMS[cur];
+  if (jsq){ try{ speechSynthesis.cancel(); }catch(e){} }
+  if (P.audio){
+    try{
+      if (window.__pa){ window.__pa.pause(); }
+      var a = new Audio(P.audio);
+      window.__pa = a;
+      a.play().catch(function(){ ttsPoem(P); });
+      return;
+    }catch(e){}
+  }
+  ttsPoem(P);
+});
+function ttsPoem(P){
+  if (!('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    var i = 0;
+    (function next(){
+      if (i >= P.lines.length) return;
+      var u = new SpeechSynthesisUtterance(P.lines[i].replace(/[，。？！、；：]/g, ''));
+      u.lang = 'zh-CN'; u.rate = .78; u.pitch = 1;
+      var vs = speechSynthesis.getVoices() || [];
+      var zh = vs.filter(function(v){ return /^zh/i.test(v.lang); })[0];
+      if (zh) u.voice = zh;
+      u.onend = function(){ i++; setTimeout(next, 420); };
+      speechSynthesis.speak(u);
+    })();
+  }catch(e){}
+}
+
+/* ---------- 按钮 ---------- */
+$('#btnPy').addEventListener('click', function(){
+  showPy = !showPy; renderPoem();
+});
+$('#btnDone').addEventListener('click', function(){
+  var P = POEMS[cur];
+  var isNew = !store.done[P.t];
+  store.done[P.t] = today();
+  save();
+  paintStats();
+  var msg = $('#doneMsg');
+  msg.style.display = 'block';
+  if (isNew){
+    msg.innerHTML = '<b>记上了！</b>这是第 ' + doneCount() + ' 首，连续 ' + streak() + ' 天。' +
+                    '明天开头先把这首背一遍，再来学新的。';
+  } else {
+    msg.innerHTML = '<b>又背了一遍，很好。</b>已经背了 ' + doneCount() + ' / ' + TOTAL + ' 首。';
+  }
+  $('#pDone').style.display = 'inline-block';
+  renderTodoBtn();
+  highlightLists();
+  this.textContent = '再背一遍记上';
+});
+$('#btnNextUndone').addEventListener('click', function(){
+  cur = firstUndone(); renderPoem(); window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+function renderTodoBtn(){
+  var left = TOTAL - doneCount();
+  $('#btnNextUndone').textContent = left > 0 ? ('还有 ' + left + ' 首没背 · 换下一首') : '全部背完了 · 从头再来';
+}
+
+/* ---------- 状态数字 ---------- */
+function paintStats(){
+  $('#sDone').textContent = doneCount();
+  $('#sStreak').textContent = streak();
+  $('#sToday').textContent = doneToday() ? 1 : 0;
+}
+
+/* ---------- 作者 ---------- */
+function authorMap(){
+  var m = {};
+  POEMS.forEach(function(p){ (m[p.a] = m[p.a] || []).push(p); });
+  return m;
+}
+function renderAuthors(){
+  var m = authorMap();
+  var names = Object.keys(m).sort(function(x, y){
+    if (m[y].length !== m[x].length) return m[y].length - m[x].length;
+    return x.localeCompare(y, 'zh');
+  });
+  $('#authors').innerHTML = names.map(function(n){
+    return '<div class="ps-author' + (selAuthor === n ? ' on' : '') + '" data-a="' + n + '">' +
+             '<b>' + n + '</b><span>' + m[n].length + ' 首</span></div>';
+  }).join('');
+  renderAuthorList();
+}
+var selAuthor = '';
+function renderAuthorList(){
+  var m = authorMap();
+  var list = selAuthor ? m[selAuthor] : POEMS;
+  $('#listTitle').textContent = selAuthor ? (selAuthor + ' · ' + list.length + ' 首') : '全部作者';
+  $('#listSub').textContent = selAuthor ? '再点一次该作者可取消' : '点一首就开始背';
+  $('#authorList').innerHTML = list.map(function(p){ return itemHTML(p); }).join('');
+}
+function itemHTML(p){
+  var done = !!store.done[p.t];
+  return '<div class="ps-item' + (p.i === cur ? ' cur' : '') + '" data-i="' + p.i + '">' +
+           '<span class="idx">' + (p.i + 1) + '</span>' +
+           '<span class="nm"><b>' + p.t + '</b><small>' + p.a + (p.dy ? ' · ' + p.dy : '') + '</small></span>' +
+           (done ? '<svg class="ck" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
+         '</div>';
+}
+function renderAll(){
+  $('#allList').innerHTML = POEMS.map(function(p){ return itemHTML(p); }).join('');
+}
+function highlightLists(){
+  [].forEach.call(document.querySelectorAll('.ps-item'), function(el){
+    el.classList.toggle('cur', +el.dataset.i === cur);
+  });
+}
+$('#authors').addEventListener('click', function(e){
+  var el = e.target.closest('.ps-author'); if (!el) return;
+  selAuthor = (selAuthor === el.dataset.a) ? '' : el.dataset.a;
+  renderAuthors();
+});
+function listClick(e){
+  var el = e.target.closest('.ps-item'); if (!el) return;
+  cur = +el.dataset.i;
+  showPanel('one');
+  renderPoem();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('#authorList').addEventListener('click', listClick);
+$('#allList').addEventListener('click', listClick);
+
+/* ---------- 面板切换 ---------- */
+function showPanel(m){
+  ['one', 'author', 'all'].forEach(function(k){
+    $('#panel-' + k).style.display = (k === m) ? 'block' : 'none';
+  });
+  [].forEach.call($('#seg').children, function(b){ b.classList.toggle('on', b.dataset.m === m); });
+  if (m === 'author') renderAuthors();
+  if (m === 'all') renderAll();
+}
+$('#seg').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  showPanel(b.dataset.m);
+});
+$('#lvl').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  setLvl(+b.dataset.l);
+});
+
+/* ---------- 启动 ---------- */
+paintStats();
+renderTodoBtn();
+renderPoem();
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+</script>
+</body>
+</html>

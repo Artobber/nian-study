@@ -1,0 +1,196 @@
+/* ============================================================
+   年年学习角 · 卡通装饰层 duo-art.css
+   首页与所有内页共用。只放「插图容器 + 装饰组件」，
+   配色全部走 CSS 变量，所以同一张插画能跟着学科变色。
+   依赖 illu.js 提供图形：<span class="art-obj" data-illu="obj-chest"></span>
+   ============================================================ */
+
+/* 注意：这里不定义任何颜色变量。
+   首页在 duo.css 里把 --accent 指向 --green；内页与三个覆盖层各自定义 --accent，
+   这样这一层加进来不会改变任何一页的主色。 */
+
+/* ---------- 通用浮动 ---------- */
+.art-float{ animation:artFloat 4.2s ease-in-out infinite; }
+.art-float.d1{ animation-delay:.6s; }
+.art-float.d2{ animation-delay:1.2s; }
+.art-float.d3{ animation-delay:1.8s; }
+@keyframes artFloat{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-5px) } }
+@media (prefers-reduced-motion: reduce){ .art-float{ animation:none; } }
+
+/* ---------- 卡通物件（SVG 容器） ---------- */
+.art-obj{
+  display:inline-block; width:44px; height:44px; line-height:0;
+  vertical-align:middle; flex:0 0 auto;
+}
+.art-obj > svg{ width:100%; height:100%; display:block; overflow:visible; }
+.art-obj.xs{ width:26px; height:26px; }
+.art-obj.sm{ width:34px; height:34px; }
+.art-obj.md{ width:56px; height:56px; }
+.art-obj.lg{ width:78px; height:78px; }
+.art-obj.xl{ width:104px; height:104px; }
+
+/* ---------- 场景大图（240×160） ---------- */
+.art-scene{
+  position:relative; overflow:hidden;
+  background:var(--accent-t);
+  border-radius:20px;
+  padding:16px 18px 18px;
+  text-align:center;
+}
+.art-scene-art{
+  width:100%; max-width:360px; margin:0 auto;
+  aspect-ratio:240/160;
+}
+.art-scene-art > svg{ width:100%; height:100%; display:block; }
+.art-scene-txt{ margin-top:4px; }
+.art-scene-txt b{
+  display:block;
+  font-family:var(--font-cn,"MaoKenTangYuan","PingFang SC",sans-serif);
+  font-size:15.5px; letter-spacing:.6px; color:var(--ink,#3c3c3c);
+}
+.art-scene-txt span{
+  display:block; margin-top:4px;
+  font-size:12.5px; line-height:1.65; color:var(--ink2,#6f6f6f);
+}
+.art-scene.right{ text-align:left; }
+.art-scene.right .art-scene-art{ margin:0; }
+
+/* ---------- 横向图文卡：左画右字 ---------- */
+.art-illus{
+  display:flex; align-items:center; gap:14px;
+  background:#fff; border:2px solid var(--line,#e5e5e5);
+  border-radius:16px; padding:13px 15px;
+  box-shadow:0 2px 0 var(--line,#e5e5e5);
+}
+.art-illus + .art-illus{ margin-top:12px; }
+.art-illus-art{ flex:0 0 auto; width:76px; height:76px; }
+.art-illus-art > svg{ width:100%; height:100%; display:block; overflow:visible; }
+.art-illus-txt{ min-width:0; }
+.art-illus-txt b{
+  display:block; font-family:var(--font-cn,"MaoKenTangYuan","PingFang SC",sans-serif);
+  font-size:14.5px; letter-spacing:.4px; color:var(--ink,#3c3c3c);
+}
+.art-illus-txt p{ margin:4px 0 0; font-size:12.5px; line-height:1.65; color:var(--ink2,#6f6f6f); }
+@media (max-width:440px){
+  .art-illus-art{ width:62px; height:62px; }
+  .art-illus{ gap:11px; padding:11px 12px; }
+}
+
+/* ---------- 徽章墙 ---------- */
+.art-badge-row{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px;
+}
+@media (max-width:560px){ .art-badge-row{ grid-template-columns:repeat(2,1fr); } }
+.art-badge{
+  background:#fff; border:2px solid var(--line,#e5e5e5);
+  border-radius:16px; box-shadow:0 2px 0 var(--line,#e5e5e5);
+  padding:12px 6px 11px; text-align:center;
+  transition:transform .1s, box-shadow .1s;
+}
+.art-badge:hover{ transform:translateY(-2px); box-shadow:0 4px 0 var(--line,#e5e5e5); }
+.art-badge-art{ width:52px; height:52px; margin:0 auto 7px; }
+.art-badge-art > svg{ width:100%; height:100%; display:block; overflow:visible; }
+.art-badge b{
+  display:block; font-family:var(--font-cn,"MaoKenTangYuan","PingFang SC",sans-serif);
+  font-size:12px; letter-spacing:.3px; color:var(--ink2,#6f6f6f);
+  font-weight:400;
+}
+.art-badge.locked{ opacity:.55; filter:grayscale(.85); }
+.art-badge.on{ border-color:var(--accent); background:var(--accent-t); }
+.art-badge.on b{ color:var(--accent-d,#479e20); }
+
+/* ---------- 提示条（带小图） ---------- */
+.art-strip{
+  display:flex; align-items:center; gap:12px;
+  background:var(--accent-t); border-radius:16px; padding:12px 14px;
+}
+.art-strip + .art-strip{ margin-top:10px; }
+.art-strip-art{ flex:0 0 auto; width:46px; height:46px; }
+.art-strip-art > svg{ width:100%; height:100%; display:block; overflow:visible; }
+.art-strip-txt{ min-width:0; }
+.art-strip-txt b{
+  display:block; font-family:var(--font-cn,"MaoKenTangYuan","PingFang SC",sans-serif);
+  font-size:13.5px; letter-spacing:.3px; color:var(--accent-d,#479e20);
+}
+.art-strip-txt p{ margin:2px 0 0; font-size:12.5px; line-height:1.65; color:var(--ink2,#6f6f6f); }
+
+/* ---------- 圆形画框（奖项 / 头像位） ---------- */
+.art-portrait{
+  width:96px; height:96px; border-radius:50%;
+  background:#fff; border:2px solid var(--line,#e5e5e5);
+  box-shadow:0 3px 0 var(--line,#e5e5e5);
+  display:grid; place-items:center; padding:14px;
+}
+.art-portrait > svg{ width:100%; height:100%; display:block; overflow:visible; }
+
+/* ---------- 物件横排（一排小图标） ---------- */
+.art-row{
+  display:flex; align-items:center; justify-content:center;
+  gap:14px; flex-wrap:wrap;
+}
+.art-row > .art-obj{ opacity:1; }
+
+/* ---------- HERO 角落装饰 ---------- */
+.art-deco{
+  position:absolute; z-index:0; pointer-events:none;
+  line-height:0;
+}
+.art-deco > svg{ display:block; width:100%; height:100%; overflow:visible; }
+.art-deco.tl{ left:14px; top:12px; }
+.art-deco.tr{ right:14px; top:10px; }
+.art-deco.bl{ left:16px; bottom:10px; }
+.art-deco.br{ right:12px; bottom:8px; }
+.art-deco.s1{ width:34px; height:34px; opacity:.5; }
+.art-deco.s2{ width:46px; height:46px; opacity:.4; }
+.art-deco.s3{ width:60px; height:60px; opacity:.3; }
+.art-deco.s4{ width:80px; height:80px; opacity:.22; }
+
+/* ---------- 色块条纹分隔（纯装饰） ---------- */
+.art-dots{
+  height:8px; border-radius:999px; margin:22px auto;
+  max-width:180px;
+  background-image:radial-gradient(circle, var(--accent) 2.4px, transparent 2.6px);
+  background-size:16px 8px; background-repeat:repeat-x;
+  background-position:center; opacity:.45;
+}
+
+/* ---------- 小绿芽气泡对话 ---------- */
+.art-say{
+  display:flex; align-items:flex-start; gap:10px; margin-top:14px;
+}
+.art-say-art{ flex:0 0 auto; width:58px; height:58px; }
+.art-say-art > svg{ width:100%; height:100%; display:block; }
+.art-say-balloon{
+  position:relative; flex:1 1 auto; min-width:0;
+  background:#fff; border:2px solid var(--line,#e5e5e5);
+  border-radius:16px; padding:11px 14px;
+  box-shadow:0 2px 0 var(--line,#e5e5e5);
+  font-size:13px; line-height:1.7; color:var(--ink2,#6f6f6f);
+}
+.art-say-balloon::before{
+  content:""; position:absolute; left:-8px; top:16px;
+  width:12px; height:12px; background:#fff;
+  border-left:2px solid var(--line,#e5e5e5);
+  border-bottom:2px solid var(--line,#e5e5e5);
+  transform:rotate(45deg); border-radius:0 0 0 3px;
+}
+.art-say-balloon b{ color:var(--ink,#3c3c3c); }
+
+/* ---------- 学科色映射：让 .n-cn 之类的容器内部插图自动换色 ---------- */
+.n-cn  { --accent:var(--c-cn,#58cc02);  --accent-d:var(--c-cn-d,#58a700);  --accent-t:var(--c-cn-t,#d7feb9); }
+.n-math{ --accent:var(--c-math,#9069cd);--accent-d:var(--c-math-d,#7550b3);--accent-t:var(--c-math-t,#ede4f9); }
+.n-en  { --accent:var(--c-en,#1cb0f6);  --accent-d:var(--c-en-d,#1899d6);  --accent-t:var(--c-en-t,#ddf4ff); }
+.n-music{--accent:var(--c-music,#ff9600);--accent-d:var(--c-music-d,#e08600);--accent-t:var(--c-music-t,#fff0d9); }
+.n-sport{--accent:var(--c-sport,#ff4b4b);--accent-d:var(--c-sport-d,#ea2b2b);--accent-t:var(--c-sport-t,#ffe4e4); }
+
+/* ---------- 关卡弹层里的场景图 ---------- */
+.sheet-scene{
+  width:100%; max-width:286px; margin:8px auto 14px;
+  aspect-ratio:240/160;
+}
+.sheet-scene > svg{ width:100%; height:100%; display:block; }
+@media (max-width:420px){ .sheet-scene{ max-width:230px; } }
+
+/* ---------- 卡片里的小图标与文字对齐 ---------- */
+.pcard-k{ display:flex; align-items:center; gap:5px; }
+.art-obj.xs{ vertical-align:-4px; }

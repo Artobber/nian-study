@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日常短句 · 英语启蒙</title>
+<link rel="stylesheet" href="../assets/duo-inner.css">
+<link rel="stylesheet" href="../assets/duo-art.css">
+<style>
+  .tipbar{
+    margin-top:14px; padding:12px 15px; border-radius:var(--r-sm);
+    background:#fff8ec; color:#8a6a3a; font-size:13px; line-height:1.7; display:none;
+  }
+  .panel{
+    margin-top:14px; background:#fff;
+    border:2px solid var(--line); border-radius:var(--r-lg);
+    box-shadow:0 2px 0 var(--line);
+    padding:20px 18px;
+  }
+
+  .grp{ margin-bottom:20px; }
+  .grp:last-child{ margin-bottom:0; }
+  .grp h3{
+    margin:0 0 10px; font-family:var(--font-cn); font-size:14.5px;
+    letter-spacing:.6px; color:var(--accent-d);
+  }
+  .sc-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:10px; }
+  .sc{
+    background:#fff; border:2px solid var(--line); border-radius:var(--r-md);
+    padding:13px 15px; text-align:left; cursor:pointer; font-family:inherit;
+    min-height:78px; display:flex; flex-direction:column; justify-content:center;
+    box-shadow:0 3px 0 var(--line);
+    transition:transform .07s, box-shadow .07s, border-color .15s, background .15s;
+  }
+  .sc:hover{ border-color:var(--line2); }
+  .sc:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line); }
+  .sc.on{ border-color:var(--gold); background:#fffbe9; box-shadow:0 3px 0 #f0dfa8; }
+  .sc .en{
+    font-family:"Nunito",sans-serif; font-size:18px; font-weight:900;
+    color:var(--ink); letter-spacing:.2px;
+  }
+  .sc .zh{ font-size:12.5px; color:var(--ink3); margin-top:5px; }
+
+  .read{ display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .rbig{
+    font-family:"Nunito",sans-serif; font-size:clamp(26px,6vw,40px); font-weight:900;
+    color:var(--ink); line-height:1.35; letter-spacing:.2px;
+  }
+  .rzh{ font-family:var(--font-cn); font-size:17px; color:var(--ink2); margin-top:14px; letter-spacing:.5px; }
+  .play{
+    margin-top:24px; border:0; cursor:pointer;
+    font-family:var(--font-cn); font-size:16px; letter-spacing:.8px;
+    color:#fff; background:var(--accent); padding:14px 34px; border-radius:var(--r-md);
+    box-shadow:0 4px 0 var(--accent-d);
+    transition:transform .07s, box-shadow .07s, filter .15s;
+  }
+  .play:hover{ filter:brightness(1.06); }
+  .play:active{ transform:translateY(4px); box-shadow:0 0 0 var(--accent-d); }
+
+  .row{ display:flex; align-items:center; justify-content:center; gap:24px; margin-top:26px; }
+  .nav{
+    width:54px; height:54px; border-radius:50%; border:0; cursor:pointer;
+    background:#fff; color:var(--accent-d); font-size:26px; line-height:1;
+    font-family:inherit; box-shadow:0 3px 0 var(--line), inset 0 0 0 2px var(--line);
+    transition:transform .07s, box-shadow .07s;
+  }
+  .nav:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line), inset 0 0 0 2px var(--line); }
+  .cnt{ font-family:"Nunito",sans-serif; font-size:14px; font-weight:800; color:var(--ink3); min-width:64px; }
+
+  @media (max-width:520px){
+    .sc-grid{ grid-template-columns:1fr 1fr; }
+    .sc .en{ font-size:15.5px; }
+    .sc{ min-height:72px; padding:11px 12px; }
+  }
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="年年学习角">
+<script src="../assets/pwa.js" defer></script>
+</head>
+<body class="t-en">
+
+<header class="di-bar">
+  <div class="di-bar-in">
+    <a class="di-back" href="../index.html"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>学习中心</a>
+    <div class="di-brand">
+      <span class="di-brand-mark"><b data-illu="sound"></b></span>
+      <div style="min-width:0">
+        <div class="di-title">日常短句</div>
+        <small style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-top:1px">20 句生活英语</small>
+      </div>
+    </div>
+    <a class="di-pill" href="字母启蒙.html">字母启蒙</a>
+  </div>
+</header>
+
+<main class="di-page">
+  <section class="di-hero">
+    <div class="di-hero-txt">
+      <div class="di-hero-kicker">5 岁 · 英语</div>
+      <h1>先听懂<br>再敢开口</h1>
+      <p>挑 3–5 句，点一下听一遍，跟着说一遍，当天就用起来。</p>
+    </div>
+    <div class="di-hero-art" data-illu="hero-talk"></div>
+  </section>
+
+  <div class="tipbar" id="tipbar"></div>
+
+  <div class="art-row" style="margin:16px 0 4px">
+    <span class="art-obj md art-float" data-illu="obj-bubble"></span>
+    <span class="art-obj md art-float d1" data-illu="obj-books"></span>
+    <span class="art-obj md art-float d2" data-illu="obj-leaf"></span>
+    <span class="art-obj md art-float d3" data-illu="obj-spark"></span>
+  </div>
+
+  <div class="modes di-seg" id="modesFallback" style="display:none">
+    <button class="on" data-m="list">看句子</button>
+    <button data-m="read">跟读</button>
+  </div>
+
+  <section class="panel" id="listPanel">
+    <div id="groups"></div>
+  </section>
+
+  <section class="panel read" id="readPanel" style="display:none">
+    <div class="rbig" id="rEn"></div>
+    <div class="rzh" id="rZh"></div>
+    <button class="play" id="rPlay">🔊 听一遍</button>
+    <div class="row">
+      <button class="nav" id="rPrev">‹</button>
+      <span class="cnt" id="rCnt"></span>
+      <button class="nav" id="rNext">›</button>
+    </div>
+  </section>
+
+  <p class="di-foot">
+    <b>家长用法</b>：一次 5 分钟，挑 3–5 句就够。点句子听一遍，跟着说一遍，然后在当天用起来——
+    吃饭前说 <b>Wash your hands</b>，出门说 <b>Let's go</b>。5 岁不要求背，只要听见了能反应、愿意跟着出声。
+  </p>
+</main>
+
+<script src="../assets/illu.js"></script>
+<script>
+const SENT = [
+  { g:'打招呼', items:[
+    { en:"Hello!",                 zh:"你好" },
+    { en:"Good morning!",          zh:"早上好" },
+    { en:"Good night!",            zh:"晚安" },
+    { en:"How are you?",           zh:"你好吗" },
+    { en:"I'm fine, thank you.",   zh:"我很好，谢谢" },
+    { en:"See you!",               zh:"再见" },
+    { en:"Good job!",              zh:"真棒" }
+  ]},
+  { g:'生活里用', items:[
+    { en:"I'm hungry.",            zh:"我饿了" },
+    { en:"I'm thirsty.",           zh:"我渴了" },
+    { en:"Let's go!",              zh:"我们走吧" },
+    { en:"Wash your hands.",       zh:"洗洗手" },
+    { en:"Sit down, please.",      zh:"请坐" },
+    { en:"Be careful!",            zh:"小心" },
+    { en:"I love you.",            zh:"我爱你" }
+  ]},
+  { g:'礼貌用语', items:[
+    { en:"Thank you.",             zh:"谢谢" },
+    { en:"You're welcome.",        zh:"不客气" },
+    { en:"Sorry.",                 zh:"对不起" },
+    { en:"Please.",                zh:"请" },
+    { en:"Yes.",                   zh:"好的" },
+    { en:"No.",                    zh:"不是" }
+  ]}
+];
+
+const FLAT = [];
+SENT.forEach(g => g.items.forEach(it => FLAT.push(it)));
+
+let enVoice = null;
+let voiceChecked = false;
+
+function pickVoice(){
+  if (!('speechSynthesis' in window)) return null;
+  const vs = speechSynthesis.getVoices() || [];
+  return vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+
+function refreshVoice(){
+  enVoice = pickVoice();
+  if (enVoice) {
+    voiceChecked = true;
+    document.getElementById('tipbar').style.display = 'none';
+  }
+}
+
+function checkVoiceLater(){
+  if (voiceChecked) return;
+  if (!('speechSynthesis' in window)) {
+    voiceChecked = true;
+    showNoVoice('这个浏览器不支持朗读，家长带读就好。');
+    return;
+  }
+  setTimeout(function(){
+    refreshVoice();
+    if (!voiceChecked) {
+      voiceChecked = true;
+      showNoVoice('这台设备好像没有装英文语音，点句子不会有声音。可以让家长带着读，或者换一台有英文语音包的设备。');
+    }
+  }, 1400);
+}
+
+function showNoVoice(msg){
+  const t = document.getElementById('tipbar');
+  t.textContent = msg;
+  t.style.display = 'block';
+}
+
+function speak(text){
+  if (!('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.82;
+    u.pitch = 1.02;
+    if (enVoice) u.voice = enVoice;
+    speechSynthesis.speak(u);
+  } catch (e) { }
+}
+
+/* ---------- 列表模式 ---------- */
+function renderList(){
+  const box = document.getElementById('groups');
+  let h = '';
+  let idx = 0;
+  SENT.forEach(function(grp){
+    h += '<div class="grp"><h3>' + grp.g + '</h3><div class="sc-grid">';
+    grp.items.forEach(function(it){
+      h += '<button class="sc" data-i="' + idx + '"><span class="en">' + it.en + '</span><span class="zh">' + it.zh + '</span></button>';
+      idx++;
+    });
+    h += '</div></div>';
+  });
+  box.innerHTML = h;
+
+  box.querySelectorAll('.sc').forEach(function(btn){
+    btn.onclick = function(){
+      box.querySelectorAll('.sc').forEach(function(x){ x.classList.remove('on'); });
+      btn.classList.add('on');
+      const it = FLAT[Number(btn.dataset.i)];
+      speak(it.en);
+      setTimeout(function(){ btn.classList.remove('on'); }, 1200);
+    };
+  });
+}
+
+/* ---------- 跟读模式 ---------- */
+let readIdx = 0;
+function renderRead(auto){
+  const it = FLAT[readIdx];
+  document.getElementById('rEn').textContent = it.en;
+  document.getElementById('rZh').textContent = it.zh;
+  document.getElementById('rCnt').textContent = (readIdx + 1) + ' / ' + FLAT.length;
+  if (auto) speak(it.en);
+}
+
+document.getElementById('rPlay').onclick = function(){ speak(FLAT[readIdx].en); };
+document.getElementById('rPrev').onclick = function(){
+  readIdx = (readIdx - 1 + FLAT.length) % FLAT.length;
+  renderRead(true);
+};
+document.getElementById('rNext').onclick = function(){
+  readIdx = (readIdx + 1) % FLAT.length;
+  renderRead(true);
+};
+
+/* ---------- 模式切换 ---------- */
+function switchMode(m){
+  document.querySelectorAll('.modes button').forEach(function(x){ x.classList.toggle('on', x.dataset.m === m); });
+  document.getElementById('listPanel').style.display = m === 'list' ? 'block' : 'none';
+  document.getElementById('readPanel').style.display = m === 'read' ? 'flex' : 'none';
+  if (m === 'read') renderRead(true);
+}
+
+document.querySelectorAll('.modes button').forEach(function(b){
+  b.onclick = function(){ switchMode(b.dataset.m); };
+});
+
+/* 漫画胶囊页签（Rubber Hose UI · tabs，MIT）；组件没加载就退回普通按钮 */
+(function(){
+  /* 用页面自己的分段按钮，不再依赖旧皮肤组件 */
+  var fb = document.getElementById('modesFallback');
+  if (fb) fb.style.display = 'flex';
+})();
+
+renderList();
+refreshVoice();
+if ('speechSynthesis' in window) {
+  speechSynthesis.onvoiceschanged = function(){ refreshVoice(); };
+}
+checkVoiceLater();
+</script>
+</body>
+</html>

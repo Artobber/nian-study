@@ -1,0 +1,268 @@
+/* ============================================================
+   口算页皮肤覆盖层 duo-abacus.css
+   放在 index.css 之后加载，只换外观，不动 Vue 逻辑。
+   主色：紫 #b96cff（--math）
+   布局改动：整页改成纵向 flex，题目区独立滚动，数字键盘固定贴底。
+   ============================================================ */
+
+@font-face{
+  font-family:"Nunito";
+  src:url("../../assets/fonts/nunito-800.woff2") format("woff2");
+  font-weight:800;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Nunito";
+  src:url("../../assets/fonts/nunito-900.woff2") format("woff2");
+  font-weight:900;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"MaoKenTangYuan";
+  src:url("../../assets/fonts/MaoKenTangYuan.ttf") format("truetype");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+
+:root{
+  --accent:#b96cff;
+  --accent-d:#9b52de;
+  --accent-t:#f3e6ff;
+  --ink:#3c3c3c;
+  --ink2:#6f6f6f;
+  --ink3:#a8a8a8;
+  --line:#e5e5e5;
+  --line2:#d5d5d5;
+  --green:#56c22b;
+  --green-d:#479e20;
+  --red:#ff4b4b;
+  --font:"Nunito","MaoKenTangYuan","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --cn:"MaoKenTangYuan","Nunito","PingFang SC","Microsoft YaHei",sans-serif;
+}
+
+/* ---------- 整页布局：纵向三段 ---------- */
+html,body{ height:100%; }
+body{
+  font-family:var(--font);
+  background:#fff;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+#app{
+  max-width:min(880px,100%);
+  margin:0 auto;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  padding:10px 12px 10px;
+  gap:8px;
+}
+
+/* ---------- 顶部控制条 ---------- */
+.controls{
+  flex:0 0 auto;
+  display:flex; align-items:center; gap:8px;
+  margin:0; flex-wrap:wrap; justify-content:flex-start;
+}
+
+.di-chip{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:38px; padding:0 14px; border-radius:999px;
+  background:#fff; border:2px solid var(--line); box-shadow:0 3px 0 var(--line);
+  color:var(--ink2); text-decoration:none; white-space:nowrap;
+  font-family:var(--cn); font-size:13.5px; letter-spacing:.4px;
+  transition:transform .07s, box-shadow .07s, color .15s;
+}
+.di-chip:hover{ color:var(--ink); }
+.di-chip:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line); }
+
+.controls select{
+  height:38px; padding:0 34px 0 14px;
+  border:2px solid var(--line); border-radius:999px;
+  box-shadow:0 3px 0 var(--line);
+  background-color:#fff;
+  font-family:var(--cn); font-size:14px; letter-spacing:.4px; color:var(--ink);
+  cursor:pointer;
+  background-image:url('data:image/svg+xml;utf8,<svg fill="%23a8a8a8" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+  background-repeat:no-repeat;
+  background-position:right 10px top 50%;
+  background-size:16px auto;
+  appearance:none;
+}
+.controls select:focus{ outline:none; border-color:var(--accent); }
+
+.controls label{
+  display:inline-flex; align-items:center; gap:7px;
+  height:38px; padding:0 14px; border-radius:999px;
+  background:#fff; border:2px solid var(--line); box-shadow:0 3px 0 var(--line);
+  font-family:var(--cn); font-size:14px; letter-spacing:.4px; color:var(--ink2);
+  line-height:1; cursor:pointer;
+}
+.controls label input[type="checkbox"]{
+  width:17px; height:17px; margin:0;
+  accent-color:var(--accent); cursor:pointer;
+}
+
+.controls button{
+  height:38px; padding:0 20px;
+  border:2px solid var(--accent-d); border-radius:999px;
+  background:var(--accent); color:#fff;
+  box-shadow:0 3px 0 var(--accent-d);
+  font-family:var(--cn); font-size:14.5px; letter-spacing:.6px;
+  cursor:pointer;
+  transition:transform .07s, box-shadow .07s, filter .13s, background .15s, color .15s;
+}
+.controls button:hover{ filter:brightness(1.06); }
+.controls button:active{ transform:translateY(3px); box-shadow:0 0 0 var(--accent-d); }
+.controls button.on{
+  background:var(--accent-d); box-shadow:0 3px 0 #7f3cc0;
+}
+
+/* ---------- 题目区 ---------- */
+.main-content{
+  flex:1 1 auto;
+  min-height:0;
+  height:auto !important;
+  overflow-y:auto;
+  padding:2px 2px 4px;
+}
+.problems-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+  min-height:0;
+  justify-content:stretch;
+}
+.problem{
+  width:auto;
+  margin:0;
+  min-height:62px;
+  padding:6px 10px;
+  background:#fff;
+  border:2px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 3px 0 var(--line);
+  font-family:"Nunito",var(--cn);
+  font-size:min(5.4vw,29px);
+  font-weight:900;
+  color:var(--ink);
+  display:flex; align-items:center; justify-content:center;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:transform .1s, box-shadow .1s, border-color .15s, background .15s;
+}
+.problem:hover{ transform:translateY(-2px); box-shadow:0 5px 0 var(--line); }
+.problem.active{
+  border-color:var(--accent);
+  background:#fdf9ff;
+  box-shadow:0 3px 0 var(--accent-t);
+}
+.answer-box{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:2.1em; height:1.5em;
+  margin-left:8px; padding:0 8px;
+  background:var(--accent-t);
+  border:2px solid transparent;
+  border-radius:10px;
+  color:var(--accent-d);
+  font-family:"Nunito",sans-serif; font-weight:900;
+  transition:background .2s, border-color .2s, color .2s;
+}
+.answer-box.off{ color:#b9a3cc; }
+.answer-box.correct,
+.correct{
+  background:#e8f8de !important;
+  border:2px solid var(--green) !important;
+  color:var(--green-d) !important;
+}
+.answer-box.wrong,
+.wrong{
+  background:#ffe4e4 !important;
+  border:2px solid #ff9c9c !important;
+  color:#e35b5b !important;
+}
+
+/* ---------- 数字键盘 ---------- */
+.number-pad{
+  flex:0 0 auto;
+  display:flex; flex-wrap:wrap;
+  max-width:100%;
+  margin:0;
+  padding:9px;
+  background:#fff;
+  border:2px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 3px 0 var(--line);
+  gap:6px;
+  justify-content:center;
+}
+.number-pad button{
+  width:calc((100% - 30px) / 6);
+  margin:0;
+  height:50px;
+  padding:0;
+  border:2px solid var(--line);
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 3px 0 var(--line);
+  color:var(--ink);
+  font-family:"Nunito",sans-serif; font-weight:900; font-size:24px;
+  text-shadow:none;
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .07s, box-shadow .07s, background .15s, border-color .15s;
+}
+.number-pad button:hover{ border-color:var(--line2); background:#fbfbfb; }
+.number-pad button:active{
+  transform:translateY(3px);
+  box-shadow:0 0 0 var(--line);
+  background:var(--accent-t);
+  border-color:var(--accent);
+}
+.number-pad button.btn-del{
+  background:#fff4f4; border-color:#ffd6d6;
+  box-shadow:0 3px 0 #ffd6d6;
+  color:#e35b5b; font-size:22px;
+}
+.number-pad button.btn-del:active{
+  transform:translateY(3px); box-shadow:0 0 0 #ffd6d6; background:#ffe9e9;
+}
+.number-pad button.btn-img{
+  background-color:var(--accent-t);
+  background-image:none;            /* 原来贴的卡通图跟现在的风格不搭，改成文字 */
+  border-color:var(--accent);
+  box-shadow:0 3px 0 var(--accent-d);
+  color:var(--accent-d);
+  font-family:"MaoKenTangYuan",sans-serif;
+  font-size:15px;
+  letter-spacing:.5px;
+}
+.number-pad button.btn-img:active{
+  transform:translateY(3px); box-shadow:0 0 0 var(--accent-d);
+}
+
+/* ---------- 平板 / 大屏 ---------- */
+@media (min-width:700px){
+  .problems-grid{ grid-template-columns:repeat(3,1fr); }
+  .number-pad button{ height:62px; font-size:28px; }
+  .number-pad button.btn-img{ background-size:32px auto; }
+  .problem{ min-height:70px; }
+}
+@media (min-width:900px){
+  .number-pad{ max-width:100%; }
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:460px){
+  #app{ padding:8px 9px 8px; gap:6px; }
+  .controls{ gap:6px; }
+  .di-chip, .controls select, .controls label, .controls button{
+    height:34px; font-size:12.5px; padding-left:11px; padding-right:11px;
+  }
+  .controls select{ padding-right:28px; }
+  .problem{ min-height:54px; font-size:min(5vw,22px); border-radius:14px; }
+  .answer-box{ min-width:1.8em; margin-left:5px; padding:0 5px; }
+  .number-pad{ padding:7px; gap:5px; border-radius:16px; }
+  .number-pad button{
+    width:calc((100% - 25px) / 6);
+    height:44px; font-size:20px; border-radius:12px;
+  }
+  .number-pad button.btn-img{ background-size:22px auto; }
+}

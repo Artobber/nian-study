@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>汉字启蒙 · 每天十个字</title>
+<link rel="stylesheet" href="../assets/duo-inner.css?v=1218">
+<link rel="stylesheet" href="../assets/duo-art.css?v=1218">
+<link rel="stylesheet" href="style.css?v=1218">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="年年学习角">
+<script src="../assets/pwa.js" defer></script>
+</head>
+<body class="t-cn">
+
+<div class="di-bar">
+  <div class="di-bar-in">
+    <a class="di-back" href="../index.html"><span data-illu="back"></span><span id="backBtn">学习中心</span></a>
+    <div class="di-brand">
+      <span class="di-brand-mark" data-illu="book"></span>
+      <div class="di-title">汉字启蒙<small>每天十个字 · 认识 320 个常用字</small></div>
+    </div>
+    <span class="di-pill gold"><span class="s-ico" data-illu="star"></span><span id="stars">0</span></span>
+  </div>
+</div>
+
+<div class="app">
+
+  <div id="fileTip" style="display:none;margin:0 0 16px;padding:11px 16px;border-radius:14px;background:#FFF8EC;color:#8A6A3A;font-size:13.5px;line-height:1.65"></div>
+
+  <!-- ========== 首页 ========== -->
+  <section id="sc-home" class="stage on">
+    <div class="hero-today">
+      <div class="left">
+        <div class="ht-label">今天 · <span id="today-date"></span></div>
+        <div class="ht-title" id="ht-title">来认识 10 个新字</div>
+        <div class="ht-desc" id="ht-desc"></div>
+        <div class="home-actions">
+          <button class="btn lg" id="btn-start">开始学习</button>
+          <button class="btn lg ghost" id="btn-random-review">随机复习</button>
+        </div>
+      </div>
+      <div class="right">
+        <div class="hero-fig">
+          <span class="art" data-illu="hero-cn"></span>
+        </div>
+        <div class="today-ring">
+          <svg viewBox="0 0 132 132" aria-hidden="true">
+            <circle cx="66" cy="66" r="56" fill="none" stroke="#dcf1cb" stroke-width="11"/>
+            <circle id="ring-arc" cx="66" cy="66" r="56" fill="none" stroke="#56c22b" stroke-width="11"
+                    stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9"
+                    style="transition:stroke-dashoffset .8s cubic-bezier(.3,.8,.3,1)"/>
+          </svg>
+          <div class="num"><b id="ring-num">0</b><span>已认识</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-row">
+      <div class="mini" data-go="review">
+        <span class="ico" data-illu="clock"></span>
+        <div class="txt">
+          <div class="k">该复习了</div>
+          <div class="v" id="mini-due">0<small>个</small></div>
+        </div>
+      </div>
+      <div class="mini" data-go="cards">
+        <span class="ico" data-illu="grid"></span>
+        <div class="txt">
+          <div class="k">字卡库</div>
+          <div class="v" id="mini-total">0<small>/320</small></div>
+        </div>
+      </div>
+      <div class="mini" data-go="parent">
+        <span class="ico" data-illu="flame"></span>
+        <div class="txt">
+          <div class="k">连续打卡</div>
+          <div class="v" id="mini-streak">0<small>天</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="art-say">
+      <span class="art-say-art art-float" data-illu="mascot"></span>
+      <div class="art-say-balloon">
+        <b>先认 10 个新字就好。</b>看图、听音、看笔顺、描一遍，最后能从四个字里把它找出来，就算会了。
+      </div>
+    </div>
+
+    <a class="di-card" href="拼音/index.html" style="display:flex;align-items:center;gap:14px;margin-top:14px;padding:13px 16px;text-decoration:none">
+      <span class="art-obj" style="width:46px;height:46px" data-illu="obj-bubble"></span>
+      <span style="flex:1 1 auto;min-width:0">
+        <b style="display:block;font-family:var(--font-cn);font-size:16px;letter-spacing:.5px;color:var(--ink)">拼音启蒙</b>
+        <span style="display:block;font-size:12.5px;color:var(--ink2);margin-top:2px">23 声母 · 24 韵母 · 四声 · 拼一拼</span>
+      </span>
+      <span class="di-chip">去学</span>
+    </a>
+
+    <a class="di-card" href="古诗/背诗.html" style="display:flex;align-items:center;gap:14px;margin-top:10px;padding:13px 16px;text-decoration:none">
+      <span class="art-obj" style="width:46px;height:46px" data-illu="obj-brush"></span>
+      <span style="flex:1 1 auto;min-width:0">
+        <b style="display:block;font-family:var(--font-cn);font-size:16px;letter-spacing:.5px;color:var(--ink)">古诗背诵</b>
+        <span style="display:block;font-size:12.5px;color:var(--ink2);margin-top:2px">40 首 · 按作者分类 · 每天背一首 · 遮字提示</span>
+      </span>
+      <span class="di-chip">去背</span>
+    </a>
+
+    <div class="sec-title"><h2>三十一个单元</h2><span>基础在前，生活扩展在后</span></div>
+    <div class="units" id="units"></div>
+  </section>
+
+  <!-- ========== 学习 / 复习 ========== -->
+  <section id="sc-learn" class="stage">
+    <div class="progress-line">
+      <span id="pl-label" style="font-size:13.5px;color:var(--muted);font-weight:600"></span>
+      <div class="track"><i id="pl-bar"></i></div>
+      <span class="p-txt" id="pl-txt"></span>
+    </div>
+    <div id="learn-body"></div>
+  </section>
+
+  <!-- ========== 字卡库 ========== -->
+  <section id="sc-cards" class="stage">
+    <div class="sec-title" style="margin-top:4px"><h2>字卡库</h2><span id="cards-sub"></span></div>
+    <div class="filter-row" id="card-filter"></div>
+    <div class="card-grid" id="card-grid"></div>
+  </section>
+
+  <!-- ========== 家长 ========== -->
+  <section id="sc-parent" class="stage">
+    <div class="sec-title" style="margin-top:4px"><h2>学得怎么样</h2><span>给家长看的</span></div>
+    <div class="stat-grid">
+      <div class="stat"><div class="k">已经认识</div><div class="v" id="p-learned">0<small> 字</small></div></div>
+      <div class="stat"><div class="k">今天新学</div><div class="v" id="p-today">0<small> 字</small></div></div>
+      <div class="stat"><div class="k">连续打卡</div><div class="v" id="p-streak">0<small> 天</small></div></div>
+      <div class="stat"><div class="k">还需多练</div><div class="v" id="p-weak">0<small> 字</small></div></div>
+    </div>
+    <div class="unit-rows" id="p-units"></div>
+    <div class="tip-box" id="p-tip"></div>
+
+    <div class="art-scene" style="margin-top:18px">
+      <div class="art-scene-art" data-illu="scene-cn"></div>
+      <div class="art-scene-txt">
+        <b>320 个字，一天 10 个，慢慢认全就好</b>
+        <span>不用催也不用比。今天没认出的字，明天还会再出现一次。</span>
+      </div>
+      <div class="art-row" style="margin-top:12px">
+        <span class="art-obj sm" data-illu="obj-books"></span>
+        <span class="art-obj sm" data-illu="obj-brush"></span>
+        <span class="art-obj sm" data-illu="obj-star3"></span>
+        <span class="art-obj sm" data-illu="obj-calendar"></span>
+      </div>
+    </div>
+    <div style="margin-top:22px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+      <button class="btn ghost sm" id="btn-export">备份学习记录</button>
+      <button class="btn ghost sm" id="btn-import">恢复学习记录</button>
+      <a class="danger" href="javascript:;" id="btn-reset">清空全部记录</a>
+    </div>
+  </section>
+
+</div>
+
+<!-- 字卡弹层 -->
+<div class="sheet-mask" id="mask">
+  <div class="sheet" style="position:relative">
+    <button class="close-x" id="sheet-close">✕</button>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<script src="vendor/hanzi-writer.min.js"></script>
+<script src="data/char-strokes.js?v=1218"></script>
+<script src="data/characters.js?v=1218"></script>
+<script src="data/char-words.js?v=1218"></script>
+<script src="app.js?v=1218"></script>
+<script src="../assets/illu.js?v=1218"></script>
+</body>
+</html>

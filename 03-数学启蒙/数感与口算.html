@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数感与口算 · 5 岁数学启蒙</title>
+<link rel="stylesheet" href="../assets/duo-inner.css">
+<link rel="stylesheet" href="../assets/duo-art.css">
+<style>
+  /* 数学页：JS 会重设 className 的元素，样式必须写在这里 */
+  .board{
+    margin-top:14px; background:#fff;
+    border:2px solid var(--line); border-radius:var(--r-lg);
+    box-shadow:0 2px 0 var(--line);
+    padding:22px 18px 20px; min-height:420px;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .q{
+    font-family:var(--font-cn); font-size:17px; color:var(--ink2);
+    text-align:center; line-height:1.7; letter-spacing:.3px;
+  }
+  .q b{ color:var(--accent-d); }
+
+  .stage{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px;
+    margin:20px 0 6px; min-height:120px; align-items:center;
+  }
+  .item{ width:44px; height:44px; animation:popIn .28s cubic-bezier(.22,1,.36,1) both; }
+  .item svg{ width:100%; height:100%; display:block; overflow:visible; }
+  @keyframes popIn{ from{ transform:scale(.45); opacity:0 } to{ transform:scale(1); opacity:1 } }
+
+  .two-groups{ display:flex; gap:12px; width:100%; margin:16px 0 6px; }
+  .group{
+    flex:1 1 0; background:var(--bg2);
+    border:2px solid var(--line); border-radius:var(--r-md);
+    padding:14px 10px; min-height:132px;
+    display:flex; flex-wrap:wrap; gap:8px; align-content:center; justify-content:center;
+    cursor:pointer; box-shadow:0 3px 0 var(--line);
+    transition:transform .07s, box-shadow .07s, border-color .15s, background .15s;
+  }
+  .group span{ display:block; width:30px; height:30px; }
+  .group span svg{ width:100%; height:100%; display:block; }
+  .group:hover{ border-color:var(--line2); }
+  .group:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line); }
+  .group.ok{ border-color:var(--green); background:var(--green-t); box-shadow:0 3px 0 #cbeab8; }
+  .group.no{ border-color:#ff9c9c; background:#fff2f2; box-shadow:0 3px 0 #ffd6d6; }
+
+  .equation{
+    font-family:"Nunito",Georgia,serif; font-size:38px; font-weight:900;
+    color:var(--ink); letter-spacing:2px; margin:14px 0 8px;
+  }
+  .equation .box{ display:inline-block; min-width:56px; color:var(--accent); }
+
+  .dots{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin:6px 0 10px; }
+  .dotrow{ background:var(--accent-t); border-radius:10px; padding:4px 6px; display:grid; place-items:center; }
+  .dt{ display:block; width:16px; height:16px; border-radius:50%; }
+  .dt.a{ background:#ffc800; box-shadow:inset 0 -2px 0 rgba(0,0,0,.12); }
+  .dt.b{ background:#1cb0f6; box-shadow:inset 0 -2px 0 rgba(0,0,0,.12); }
+  .dt.empty{ background:#fff; box-shadow:inset 0 0 0 2.5px #e5e5e5; }
+
+  .shape-stage{ display:flex; justify-content:center; align-items:center; margin:10px 0 4px; min-height:190px; }
+  .shape-stage svg{ max-width:min(56vw,200px); height:auto; filter:drop-shadow(0 8px 16px rgba(0,0,0,.1)); animation:popIn .3s ease-out both; }
+
+  .opts{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; width:100%; max-width:560px; margin-top:18px; }
+  .opts.three{ grid-template-columns:repeat(2,1fr); max-width:420px; }
+  .opt{
+    background:#fff; border:2px solid var(--line); border-radius:var(--r-md);
+    padding:16px 4px; text-align:center;
+    font-family:"Nunito",Georgia,serif; font-size:26px; font-weight:900; color:var(--ink);
+    box-shadow:0 4px 0 var(--line); cursor:pointer;
+    transition:transform .07s, box-shadow .07s, border-color .15s, background .15s;
+    user-select:none;
+  }
+  .opt:hover{ border-color:var(--line2); }
+  .opt:active{ transform:translateY(4px); box-shadow:0 0 0 var(--line); }
+  .opt.ok{ border-color:var(--green); background:var(--green-t); color:var(--green-d); box-shadow:0 4px 0 #cbeab8; }
+  .opt.no{ border-color:#ff9c9c; background:#fff2f2; color:#e35b5b; box-shadow:0 4px 0 #ffd6d6; animation:diShake .36s; }
+  @keyframes diShake{
+    0%,100%{ transform:translateX(0) } 20%{ transform:translateX(-8px) }
+    40%{ transform:translateX(7px) } 60%{ transform:translateX(-5px) } 80%{ transform:translateX(3px) }
+  }
+
+  .bar{
+    width:100%; max-width:560px; display:flex; justify-content:space-between; align-items:center;
+    margin-top:20px; font-size:13px; color:var(--ink3); font-weight:700;
+  }
+  .stars{ display:flex; align-items:center; gap:2px; }
+  .stars .st{ width:15px; height:15px; }
+  .stars .more{ margin-left:3px; font-size:12px; font-weight:900; color:#b58a00; }
+
+  .again{
+    display:none; margin-top:18px;
+    background:var(--accent); color:#fff; border:0; cursor:pointer;
+    font-family:var(--font-cn); font-size:16px; letter-spacing:.8px;
+    padding:13px 28px; border-radius:var(--r-md);
+    box-shadow:0 4px 0 var(--accent-d);
+    transition:transform .07s, box-shadow .07s, filter .15s;
+  }
+  .again:hover{ filter:brightness(1.06); }
+  .again:active{ transform:translateY(4px); box-shadow:0 0 0 var(--accent-d); }
+
+  @media (max-width:560px){
+    .opts{ grid-template-columns:repeat(4,1fr); }
+    .opt{ font-size:22px; }
+    .equation{ font-size:30px; }
+  }
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="年年学习角">
+<script src="../assets/pwa.js" defer></script>
+</head>
+<body class="t-math">
+
+<header class="di-bar">
+  <div class="di-bar-in">
+    <a class="di-back" href="../index.html"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>学习中心</a>
+    <div class="di-brand">
+      <span class="di-brand-mark"><b data-illu="grid"></b></span>
+      <div style="min-width:0">
+        <div class="di-title">数感与口算</div>
+        <small style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-top:1px">数一数 · 比多少 · 加减 · 认图形</small>
+      </div>
+    </div>
+    <span class="di-pill"><b data-illu="clock"></b>5 分钟</span>
+  </div>
+</header>
+
+<main class="di-page">
+  <section class="di-hero">
+    <div class="di-hero-txt">
+      <div class="di-hero-kicker">5 岁 · 数学</div>
+      <h1>数得清，比得出<br>加减不掰手指</h1>
+      <p>五种玩法由浅入深，每轮 10 道题。答错会把答案数给他听。</p>
+    </div>
+    <div class="di-hero-art" data-illu="hero-math"></div>
+  </section>
+
+  <div class="modes di-seg">
+    <button class="on" data-m="count">数一数</button>
+    <button data-m="compare">比多少</button>
+    <button data-m="calc10">10 以内</button>
+    <button data-m="calc20">20 以内</button>
+    <button data-m="calc30">30 以内</button>
+    <button data-m="shape">认图形</button>
+  </div>
+
+  <div class="art-strip" style="margin:16px 0 6px">
+    <span class="art-strip-art" data-illu="obj-abacus"></span>
+    <div class="art-strip-txt">
+      <b>先数一数，再比多少</b>
+      <p>每题都有图形提示。答错会把答案数给他听，不扣分也不批评。</p>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="q" id="q"></div>
+    <div class="stage" id="stage"></div>
+    <div class="shape-stage" id="shapeStage" style="display:none"></div>
+    <div class="two-groups" id="twoGroups" style="display:none"></div>
+    <div class="equation" id="eq" style="display:none"></div>
+    <div class="dots" id="dots"></div>
+    <div class="opts" id="opts"></div>
+    <div class="bar">
+      <span id="progress">第 1 题</span>
+      <span class="stars" id="stars"></span>
+    </div>
+    <button class="again" id="again">再来一轮</button>
+  </div>
+
+  <div class="art-badge-row">
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-abacus"></div><b>数一数</b>
+    </div>
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-ruler"></div><b>比多少</b>
+    </div>
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-target"></div><b>10 以内</b>
+    </div>
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-star3"></div><b>20 以内</b>
+    </div>
+    <div class="art-badge on">
+      <div class="art-badge-art" data-illu="obj-crown"></div><b>30 以内</b>
+    </div>
+  </div>
+
+  <p class="di-foot">
+    <b>家长用法</b>：5 岁这一年，数学的重点是「数得清、比得出、10 以内加减不掰手指」。每次 5 分钟、10 道题就够，
+    答错不批评，让他用手指或数图重新数一遍。20 以内建议等 10 以内完全不用数手指了再切过去；
+    30 以内是最后的挑战，圆点会比较多，主要是练心算，不用再一个个数。
+    认图形不涉及算数，可以穿插着当游戏玩。
+  </p>
+</main>
+
+<script src="../assets/illu.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const QQ = []; // 不用于业务，仅占位
+/* ---------- 计数图案：自绘扁平 SVG，与全站插画同一套语言 ----------
+   不要用系统 emoji：Windows 的 emoji 是塑料质感 + 黑描边，
+   和站点「扁平、无描边、大圆角」的风格打架，重复排十个尤其脏。
+   这套图形的规矩：48 网格居中、同色系深浅两层、顶部偏左一点白色高光。 */
+const HL = '<ellipse cx="18.5" cy="15.5" rx="6.2" ry="4.2" fill="#fff" opacity=".42" transform="rotate(-28 18.5 15.5)"/>';
+const FIG = {
+  apple:  '<path d="M24 13.2c-2.4-3.4-6.6-4.6-10-3.2C9.4 11.8 6.4 16.2 6.4 21.2c0 9.4 7.6 19.4 17.6 19.4s17.6-10 17.6-19.4c0-5-3-9.4-7.6-11.2-3.4-1.4-7.6-.2-10 3.2Z" fill="#ff4b4b"/>' +
+          '<path d="M24.4 12.6c.6-4 3.8-6.6 7.8-6.2.2 4.2-3.2 7-7.8 6.2Z" fill="#58cc02"/>' +
+          '<path d="M23.6 13.6c-.5-2.6-.5-4.4-.3-6.2" stroke="#58a700" stroke-width="2.6" stroke-linecap="round" fill="none"/>' + HL,
+  ball:   '<circle cx="24" cy="26" r="16" fill="#1cb0f6"/>' +
+          '<path d="M10.4 30.6a14.2 14.2 0 0 0 13.6 9.2c5.6 0 10.6-3.4 13-8.6" fill="none" ' +
+          'stroke="#0b8fd0" stroke-width="3" stroke-linecap="round" opacity=".35"/>' + HL,
+  star:   '<path d="M24 8 29.6 19.4 42 21.2 33 30 35.2 42.4 24 36.4 12.8 42.4 15 30 6 21.2 18.4 19.4Z" ' +
+          'fill="#ffc800" stroke="#ffc800" stroke-width="3.4" stroke-linejoin="round"/>' + HL,
+  heart:  '<path d="M24 42C14.5 34.4 6 27.4 6 19c0-6.4 5-11 11-11 3.6 0 6.2 2 7 4.4C24.8 10 27.4 8 31 8c6 0 11 4.6 11 11 0 8.4-8.5 15.4-18 23Z" ' +
+          'fill="#ff8fb1" stroke="#ff8fb1" stroke-width="3" stroke-linejoin="round"/>' + HL,
+  flower: '<g fill="#ff8fb1"><circle cx="24" cy="12.5" r="8.2"/><circle cx="35.4" cy="20.6" r="8.2"/>' +
+          '<circle cx="31" cy="34" r="8.2"/><circle cx="17" cy="34" r="8.2"/><circle cx="12.6" cy="20.6" r="8.2"/></g>' +
+          '<circle cx="24" cy="24" r="6.6" fill="#ffc800"/>',
+  leaf:   '<path d="M41 7C20 7 7 18 7 30.5 7 36.6 11.4 41 17.5 41 30 41 41 28 41 7Z" fill="#58cc02"/>' +
+          '<path d="M35 13C26 22 20 30 14 38" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>',
+  drop:   '<path d="M24 6c8.4 10 14 16.6 14 23.4A14 14 0 0 1 10 29.4C10 22.6 15.6 16 24 6Z" fill="#1cb0f6"/>' + HL,
+  cloud:  '<g fill="#84d8ff"><circle cx="16" cy="27" r="9.6"/><circle cx="26" cy="20.5" r="12.4"/>' +
+          '<circle cx="35.6" cy="27.4" r="8.6"/><rect x="10" y="25" width="28" height="13" rx="6.5"/></g>' +
+          '<ellipse cx="20" cy="16" rx="5.4" ry="3.6" fill="#fff" opacity=".4" transform="rotate(-24 20 16)"/>',
+  moon:   '<path d="M31.5 7.5a18 18 0 1 0 0 33 21 21 0 0 1 0-33Z" fill="#9069cd"/>' +
+          '<ellipse cx="16.5" cy="17" rx="4.4" ry="3.2" fill="#fff" opacity=".32" transform="rotate(-28 16.5 17)"/>',
+  cookie: '<circle cx="24" cy="25" r="16" fill="#f7bd5e"/>' +
+          '<g fill="#d9903a"><circle cx="18" cy="19" r="2.9"/><circle cx="30" cy="17.4" r="2.4"/>' +
+          '<circle cx="26" cy="29" r="3"/><circle cx="16.6" cy="30.4" r="2.2"/><circle cx="32.4" cy="27.6" r="2"/></g>' + HL
+};
+const EMOJI = Object.keys(FIG);
+function fig(k){
+  return '<svg viewBox="0 0 48 48" aria-hidden="true">' + (FIG[k] || FIG.star) + '</svg>';
+}
+let mode = "count", qNo = 0, stars = 0, locked = false, current = null;
+
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function rnd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+
+let zhVoice = null;
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  zhVoice = vs.find(v => /zh-CN/i.test(v.lang) && /huihui/i.test(v.name)) || vs.find(v => /zh/i.test(v.lang)) || null;
+}
+if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(t){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'zh-CN'; u.rate = 0.95; u.pitch = 1.25;
+  if (zhVoice) u.voice = zhVoice;
+  speechSynthesis.speak(u);
+}
+
+function renderStars(){
+  var one = '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 15.1 9l7 1-5 4.9 1.2 6.9L12 18.5 5.7 21.8 6.9 14.9l-5-4.9 7-1Z" fill="#ffc800"/></svg>';
+  $('#stars').innerHTML = one.repeat(Math.min(stars, 10)) +
+    (stars > 10 ? '<span class="more">+' + (stars - 10) + '</span>' : '');
+}
+function resetBar(){ $('#progress').textContent = `第 ${qNo+1} 题`; renderStars(); }
+
+function setOpts(values, handler){
+  const box = $('#opts');
+  box.className = 'opts' + (values.length === 3 ? ' three' : '');
+  box.innerHTML = values.map(v => `<div class="opt" data-v="${v}">${v}</div>`).join('');
+  box.querySelectorAll('.opt').forEach(el => el.onclick = () => handler(Number(el.dataset.v), el));
+}
+
+/* ---------- 数一数 ---------- */
+function newCount(){
+  $('#twoGroups').style.display = 'none'; $('#eq').style.display = 'none';
+  $('#shapeStage').style.display = 'none';
+  const n = rnd(2, 10), e = pick(EMOJI);
+  current = n;
+  $('#q').innerHTML = `数一数，一共有几个？`;
+  $('#stage').innerHTML = Array.from({length:n}, () => `<span class="item">${fig(e)}</span>`).join('');
+  $('#dots').innerHTML = '';
+  const opts = new Set([n]);
+  let guard = 0;
+  while (opts.size < 4 && guard++ < 80) {
+    const d = Math.max(1, Math.min(10, n + rnd(-2,2)));
+    if (d !== n) opts.add(d);
+  }
+  // 边界数（如 10）附近凑不满 4 个干扰项时，按 1–10 补齐，避免死循环卡住页面
+  for (let d = 1; d <= 10 && opts.size < 4; d++) if (!opts.has(d)) opts.add(d);
+  setOpts([...opts].sort(() => Math.random()-.5), check);
+}
+
+/* ---------- 比多少 ---------- */
+function newCompare(){
+  $('#twoGroups').style.display = 'flex'; $('#eq').style.display = 'none'; $('#stage').innerHTML=''; $('#dots').innerHTML='';
+  $('#shapeStage').style.display = 'none';
+  let a = rnd(2, 9), b = rnd(2, 9);
+  if (a === b) b = a === 9 ? 7 : a + 1;
+  current = a > b ? 'left' : 'right';
+  let e1 = pick(EMOJI), e2 = pick(EMOJI);
+  while (e2 === e1) e2 = pick(EMOJI);
+  $('#q').innerHTML = `哪边的数量多？点一下多的一边`;
+  $('#twoGroups').innerHTML = `<div class="group" data-s="left">${Array.from({length:a},()=>`<span>${fig(e1)}</span>`).join('')}</div>
+                               <div class="group" data-s="right">${Array.from({length:b},()=>`<span>${fig(e2)}</span>`).join('')}</div>`;
+  $('#opts').innerHTML = ''; $('#opts').className = 'opts';
+  $('#twoGroups').querySelectorAll('.group').forEach(g => g.onclick = () => {
+    if (locked) return;
+    locked = true;
+    if (g.dataset.s === current) { g.classList.add('ok'); win(); }
+    else {
+      g.classList.add('no');
+      $('#twoGroups').querySelectorAll('.group').forEach(x => { if (x.dataset.s === current) x.classList.add('ok'); });
+      lose(a > b ? a : b);
+    }
+  });
+}
+
+/* ---------- 加减法（10 / 20 / 30 以内） ---------- */
+function isCalc(){ return mode === 'calc10' || mode === 'calc20' || mode === 'calc30'; }
+
+function newCalc(max){
+  max = max || 10;
+  $('#twoGroups').style.display = 'none'; $('#eq').style.display = 'block';
+  $('#stage').innerHTML = ''; $('#dots').innerHTML = '';
+  $('#shapeStage').style.display = 'none';
+  const plus = Math.random() < 0.6;
+  let a, b, res, text;
+  // 30 以内：加法结果不超过 max，减法被减数不超过 max、结果非负且至少留 1
+  if (plus) { a = rnd(1, max - 2); b = rnd(1, max - a); res = a + b; text = `${a} + ${b} = `; }
+  else { a = rnd(3, max); b = rnd(1, a); res = a - b; text = `${a} − ${b} = `; }
+  current = res;
+  $('#q').innerHTML = plus ? '算一算，一共有多少？' : '算一算，还剩几个？';
+  $('#eq').innerHTML = `${text}<span class="box">?</span>`;
+  // 图形辅助：加法画两色两组（a 个黄 + b 个蓝），减法画 a 个、剩下的留白
+  const dots = [];
+  const dotTotal = plus ? res : a;
+  for (let i = 0; i < dotTotal; i++) dots.push(i);
+  $('#dots').innerHTML = dots.map((_, i) => {
+    if (plus) return `<span class="dotrow"><i class="dt ${i < a ? 'a' : 'b'}"></i></span>`;
+    return `<span class="dotrow"><i class="dt ${i < res ? 'a' : 'empty'}"></i></span>`;
+  }).join('');
+  const opts = new Set([res]);
+  let guard = 0;
+  while (opts.size < 4 && guard++ < 80) { const d = res + rnd(-2, 2); if (d >= 0 && d <= max && d !== res) opts.add(d); }
+  for (let d = 0; d <= max && opts.size < 4; d++) if (!opts.has(d)) opts.add(d);
+  setOpts([...opts].sort(() => Math.random()-.5), check);
+}
+
+/* ---------- 认图形 ---------- */
+const SHAPES = [
+  { n:'圆形',   make:()=>`<circle cx="80" cy="80" r="70" fill="#7cc6a0"/>` },
+  { n:'正方形', make:()=>`<rect x="12" y="12" width="136" height="136" rx="8" fill="#7cb8f0"/>` },
+  { n:'三角形', make:()=>`<polygon points="80,10 152,150 8,150" fill="#f0b46b"/>` },
+  { n:'长方形', make:()=>`<rect x="6" y="34" width="148" height="92" rx="8" fill="#b4a3ea"/>` },
+  { n:'星形',   make:()=>`<polygon points="${starPoints()}" fill="#f2c94c"/>` },
+  { n:'心形',   make:()=>`<path d="M80 148 C40 114 10 88 10 60 C10 34 30 16 52 16 C66 16 76 24 80 36 C84 24 94 16 108 16 C130 16 150 34 150 60 C150 88 120 114 80 148 Z" fill="#e8859b"/>` }
+];
+function starPoints(){
+  const cx = 80, cy = 84, R = 72, r = 30, pts = [];
+  for (let i = 0; i < 10; i++) {
+    const ang = (Math.PI / 5) * i - Math.PI / 2;
+    const rr = i % 2 ? r : R;
+    pts.push((cx + Math.cos(ang) * rr).toFixed(1) + ',' + (cy + Math.sin(ang) * rr).toFixed(1));
+  }
+  return pts.join(' ');
+}
+function shapeSvg(inner){
+  return `<svg viewBox="0 0 160 160" width="200" height="200" aria-hidden="true">${inner}</svg>`;
+}
+function setOptsText(values, handler){
+  const box = $('#opts');
+  box.className = 'opts three';
+  box.innerHTML = values.map(v => `<div class="opt" data-v="${v}">${v}</div>`).join('');
+  box.querySelectorAll('.opt').forEach(el => el.onclick = () => handler(el.dataset.v, el));
+}
+
+function newShape(){
+  $('#twoGroups').style.display = 'none'; $('#eq').style.display = 'none';
+  $('#stage').innerHTML = ''; $('#dots').innerHTML = '';
+  $('#shapeStage').style.display = 'flex';
+  const ans = pick(SHAPES);
+  current = ans.n;
+  $('#q').innerHTML = '这是什么形状？';
+  $('#shapeStage').innerHTML = shapeSvg(ans.make());
+  const pool = SHAPES.filter(s => s.n !== ans.n).sort(() => Math.random() - .5).slice(0, 3);
+  const opts = [ans, ...pool].sort(() => Math.random() - .5);
+  setOptsText(opts.map(o => o.n), checkShape);
+}
+
+function checkShape(v, el){
+  if (locked) return;
+  locked = true;
+  if (v === current) {
+    el.classList.add('ok');
+    stars++; renderStars();
+    say(pick([`对啦，这是${current}！`, `答对了，${current}！`, `你真棒，这是${current}！`]));
+    setTimeout(next, 1600);
+  } else {
+    el.classList.add('no');
+    $('#opts').querySelectorAll('.opt').forEach(o => { if (o.dataset.v === current) o.classList.add('ok'); });
+    say(`这是一个${current}，再看一看`);
+    setTimeout(next, 2100);
+  }
+}
+
+function check(v, el){
+  if (locked) return;
+  locked = true;
+  if (v === current) { el.classList.add('ok'); if (isCalc()) $('#eq').querySelector('.box').textContent = current; win(); }
+  else {
+    el.classList.add('no');
+    $('#opts').querySelectorAll('.opt').forEach(o => { if (Number(o.dataset.v) === current) o.classList.add('ok'); });
+    if (isCalc()) $('#eq').querySelector('.box').textContent = current;
+    lose(current);
+  }
+}
+
+/* 答对时的浮层小提示。自己建元素，不依赖任何外部组件 */
+var __ttEl = null, __ttTimer = null;
+function popTip(msg){
+  try{
+    if (!__ttEl) {
+      __ttEl = document.createElement('div');
+      __ttEl.className = 'di-toast';
+      document.body.appendChild(__ttEl);
+    }
+    __ttEl.textContent = msg;
+    __ttEl.classList.add('on');
+    clearTimeout(__ttTimer);
+    __ttTimer = setTimeout(function(){ __ttEl.classList.remove('on'); }, 1400);
+  }catch(e){}
+}
+
+function win(){
+  stars++; renderStars();
+  const praise = pick(["太棒了！","答对啦！","你真厉害！","好聪明！"]);
+  say(praise);
+  popTip(praise);
+  setTimeout(next, 1500);
+}
+function lose(answer){
+  say(`再数一遍，答案是 ${answer}`);
+  setTimeout(next, 1900);
+}
+
+function next(){
+  qNo++; locked = false; resetBar(); $('#again').style.display = 'none';
+  if (qNo >= 10) {
+    $('#q').textContent = qNo >= 10 ? `这一轮完成啦，得到 ${stars} 颗星` : '';
+    $('#stage').innerHTML = ''; $('#twoGroups').style.display='none'; $('#eq').style.display='none'; $('#dots').innerHTML=''; $('#opts').innerHTML='';
+    $('#shapeStage').style.display='none'; $('#shapeStage').innerHTML='';
+    $('#again').style.display = 'inline-block';
+    say("这一轮完成啦，休息一下眼睛吧");
+    return;
+  }
+  if (mode === 'count') newCount();
+  else if (mode === 'compare') newCompare();
+  else if (mode === 'calc10') newCalc(10);
+  else if (mode === 'calc20') newCalc(20);
+  else if (mode === 'calc30') newCalc(30);
+  else if (mode === 'shape') newShape();
+}
+
+$('#again').onclick = () => { qNo = -1; locked = false; stars = 0; next(); };
+document.querySelectorAll('.modes button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.modes button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  mode = b.dataset.m; qNo = -1; locked = false; stars = 0; $('#again').style.display='none';
+  next();
+});
+
+resetBar(); newCount();
+</script>
+</body>
+</html>

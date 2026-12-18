@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <title>哪吒学数学</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="duo-abacus.css">
+  <link rel="stylesheet" href="../../assets/duo-art.css">
+  <script src="../js/lib/vue.global.prod.min.js"></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="年年学习角">
+<script src="../../assets/pwa.js" defer></script>
+</head>
+<body>
+  <div id="app">
+    <!-- 控制选项区 -->
+    <div class="controls">
+      <a href="../../index.html" class="di-chip">← 学习中心</a>
+      <select v-model="range"><option value="10">10 以内</option><option value="100">100 以内</option></select>
+      <label>
+        <input type="checkbox" v-model="hasSub"> 减法
+      </label>
+      <button @click="generateProblems">生成</button>
+      <button class="on" @click="checkAnswers">检查</button>
+    </div>
+
+    <!-- 题目展示区 -->
+     <div class="main-content">
+       <div class="art-strip" style="margin:2px 0 12px;flex:0 0 auto">
+         <span class="art-strip-art" data-illu="obj-abacus"></span>
+         <div class="art-strip-txt">
+           <b>先点一个方框，再按下面的数字</b>
+           <p>填完按「检查」。填错会变粉色，不是批评，是提醒再看一眼。</p>
+         </div>
+       </div>
+       <div class="problems-grid">
+         <div 
+           v-for="(problem, index) in problems" 
+           :key="index"
+           class="problem"
+           @click="selectProblem(index)"
+           :class="{ active: activeIndex === index }"
+         >
+           {{ problem.num1 }} {{ problem.operator }} {{ problem.num2 }} = 
+           <div class="answer-box" :class="{ correct: checked && isCorrect(index), wrong: checked && !isCorrect(index), off: !currentAnswer(index) }">{{ currentAnswer(index) || '?' }}</div>
+         </div>
+       </div>
+     </div>
+
+    <!-- 数字键盘区 -->
+    <div class="number-pad">
+      <button v-for="n in 9" :key="n" @click="inputNumber(n)">{{ n }}</button>
+      <button @click="inputNumber(0)">0</button>
+      <button class="btn-del" @click="deleteNumber">⌫</button>
+      <button class="btn-img" @click="goHanzi">汉字</button>
+    </div>
+  </div>
+
+  <script src="../js/utils.js"></script>
+  <script src="index.js"></script>
+  <script src="../../assets/illu.js"></script>
+</body>
+</html>
