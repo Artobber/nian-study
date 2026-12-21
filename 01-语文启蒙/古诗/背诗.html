@@ -123,6 +123,19 @@
   .ps-btn.main:active{ transform:translateY(3px); box-shadow:0 0 0 var(--accent-d); }
   .ps-btn.on{ background:var(--accent-t); border-color:#c2ee9a; color:var(--accent-d); box-shadow:0 3px 0 #c2ee9a; }
   .ps-btn[disabled]{ opacity:.45; filter:grayscale(.4); }
+  /* 正在朗读：按钮变暖色 + 三点跳动，孩子一眼看出「已经点上了」，不用反复点 */
+  .ps-btn.playing{
+    background:var(--accent-t); border-color:#c2ee9a; color:var(--accent-d);
+    box-shadow:0 3px 0 #c2ee9a;
+  }
+  .ps-btn.playing .say-wave{ display:inline-flex; align-items:flex-end; gap:2.5px; height:15px; }
+  .ps-btn.playing .say-wave i{
+    width:3.5px; height:6px; border-radius:2px; background:currentColor;
+    animation:sayWave .85s ease-in-out infinite;
+  }
+  .ps-btn.playing .say-wave i:nth-child(2){ animation-delay:.14s }
+  .ps-btn.playing .say-wave i:nth-child(3){ animation-delay:.28s }
+  @keyframes sayWave{ 0%,100%{ height:5px } 50%{ height:15px } }
 
   /* 今天这首的提示条 */
   .ps-todaybar{
@@ -560,37 +573,71 @@ $('#pLines').addEventListener('click', function(e){
   if (s) s.classList.add('open');
 });
 
-/* ---------- 朗读 ---------- */
+/* ---------- 朗读（带按键反馈） ---------- */
+var sayBtn = document.getElementById('btnSay');
+var sayHTML = sayBtn.innerHTML;
+var sayAudio = null, sayTimer = null;
+
+function setSayUI(playing, label){
+  clearTimeout(sayTimer);
+  if (playing){
+    sayBtn.classList.add('playing');
+    sayBtn.setAttribute('aria-busy', 'true');
+    sayBtn.innerHTML = '<span class="say-wave"><i></i><i></i><i></i></span>' + (label || '正在读…');
+  } else {
+    sayBtn.classList.remove('playing');
+    sayBtn.removeAttribute('aria-busy');
+    sayBtn.innerHTML = sayHTML;
+  }
+}
+function stopSay(){
+  if (sayAudio){ try{ sayAudio.pause(); }catch(e){} sayAudio = null; }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  setSayUI(false);
+}
+function sayGuard(ms){ clearTimeout(sayTimer); sayTimer = setTimeout(function(){ setSayUI(false); }, ms); }
+
 $('#btnSay').addEventListener('click', function(){
+  // 正在读的时候再点一下 = 停下（不会重复叠着念）
+  if (sayBtn.classList.contains('playing')) { stopSay(); return; }
   var P = POEMS[cur];
   if (jsq){ try{ speechSynthesis.cancel(); }catch(e){} }
+  setSayUI(true, '正在读…');
   if (P.audio){
     try{
-      if (window.__pa){ window.__pa.pause(); }
+      if (sayAudio){ try{ sayAudio.pause(); }catch(e){} }
       var a = new Audio(P.audio);
+      sayAudio = a;
       window.__pa = a;
+      a.addEventListener('ended', function(){ if (sayAudio === a) { sayAudio = null; setSayUI(false); } });
+      a.addEventListener('error', function(){ if (sayAudio === a) { sayAudio = null; ttsPoem(P); } });
+      a.addEventListener('loadedmetadata', function(){
+        if (isFinite(a.duration) && a.duration > 0) sayGuard(a.duration * 1000 + 1500);
+      });
       a.play().catch(function(){ ttsPoem(P); });
+      sayGuard(90000);
       return;
     }catch(e){}
   }
   ttsPoem(P);
 });
 function ttsPoem(P){
-  if (!('speechSynthesis' in window)) return;
+  if (!('speechSynthesis' in window)) { setSayUI(false); return; }
   try{
     speechSynthesis.cancel();
     var i = 0;
     (function next(){
-      if (i >= P.lines.length) return;
+      if (i >= P.lines.length) { setSayUI(false); return; }
       var u = new SpeechSynthesisUtterance(P.lines[i].replace(/[，。？！、；：]/g, ''));
       u.lang = 'zh-CN'; u.rate = .78; u.pitch = 1;
       var vs = speechSynthesis.getVoices() || [];
       var zh = vs.filter(function(v){ return /^zh/i.test(v.lang); })[0];
       if (zh) u.voice = zh;
       u.onend = function(){ i++; setTimeout(next, 420); };
+      u.onerror = function(){ setSayUI(false); };
       speechSynthesis.speak(u);
     })();
-  }catch(e){}
+  }catch(e){ setSayUI(false); }
 }
 
 /* ---------- 按钮 ---------- */

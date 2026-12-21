@@ -412,9 +412,11 @@
     h += '</div>';
     $('learn-body').innerHTML = h;
 
-    setTimeout(function () { speak(it.c + '，' + it.w[0]); }, 260);
+    // 先读字，再把页面上的每个组词都读一遍（原来只读第一个词）
+    var meetSay = it.c + '，' + (it.w || []).join('，');
+    setTimeout(function () { speak(meetSay); }, 260);
 
-    $('b-listen').onclick = function () { sfxTap(); speak(it.c + '，' + it.w[0]); };
+    $('b-listen').onclick = function () { sfxTap(); speak(meetSay); };
     var ws = $('learn-body').querySelectorAll('.word');
     for (var i = 0; i < ws.length; i++) {
       ws[i].onclick = (function (w) {
@@ -925,7 +927,7 @@
       ws[i].onclick = (function (w) { return function () { sfxTap(); speak(w, 0.72); }; })(ws[i].getAttribute('data-w'));
     }
     $('mask').classList.add('on');
-    speak(it.c + '，' + it.w[0]);
+    speak(it.c + '，' + (it.w || []).join('，'));
 
     setTimeout(function () {
       var t = $('sheet-hw');

@@ -104,6 +104,51 @@
     .opt{ font-size:22px; }
     .equation{ font-size:30px; }
   }
+
+  /* ---------- 新题型：补数字 / 排顺序 / 拆加法 / 选算式 ---------- */
+  .opts.five{ grid-template-columns:repeat(5,1fr); }
+  .opts.two{ grid-template-columns:repeat(2,1fr); max-width:470px; }
+
+  .numtile{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:56px; height:56px; background:#fff; border:2px solid var(--line);
+    border-radius:14px; box-shadow:0 3px 0 var(--line);
+    font-family:"Nunito",Georgia,serif; font-size:26px; font-weight:900; color:var(--ink);
+    animation:popIn .26s cubic-bezier(.22,1,.36,1) both;
+  }
+  .numtile.blank{ color:#e8a000; border-style:dashed; border-color:#ffd479; background:#fffdf5; }
+  .numtile.blank.okfilled{
+    color:var(--green-d); border-style:solid; border-color:var(--green);
+    background:var(--green-t); box-shadow:0 3px 0 #cbeab8;
+  }
+  .numtile.big{ width:78px; height:78px; font-size:38px; }
+  .splittop{ display:flex; align-items:center; justify-content:center; gap:12px; }
+  .spliteq{
+    font-family:"Nunito",Georgia,serif; font-size:24px; font-weight:900; color:var(--ink3);
+    letter-spacing:2px;
+  }
+
+  .seqtray{ display:flex; gap:8px; justify-content:center; margin-bottom:8px; }
+  .seqslot{
+    width:52px; height:56px; border-radius:12px; border:2px dashed #dcdcdc;
+    display:grid; place-items:center; background:#fafafa;
+    font-family:"Nunito",Georgia,serif; font-size:24px; font-weight:900; color:var(--ink3);
+  }
+  .seqslot.filled{
+    background:var(--accent-t); border:2px solid var(--accent); color:var(--accent-d);
+    animation:popIn .24s ease-out both;
+  }
+  .opt.done{ opacity:.3; pointer-events:none; }
+
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px; min-height:34px; }
+  .chips .chip{
+    background:var(--green-t); border:2px solid #cbeab8; color:var(--green-d);
+    border-radius:999px; padding:5px 15px;
+    font-family:"Nunito",Georgia,serif; font-size:17px; font-weight:900;
+    animation:popIn .24s ease-out both;
+  }
+  .opt.picked{ border-color:var(--accent); background:var(--accent-t); color:var(--accent-d); }
+  .opt.expr{ font-size:21px; letter-spacing:.5px; }
 </style>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
@@ -133,7 +178,7 @@
     <div class="di-hero-txt">
       <div class="di-hero-kicker">5 岁 · 数学</div>
       <h1>数得清，比得出<br>加减不掰手指</h1>
-      <p>五种玩法由浅入深，每轮 10 道题。答错会把答案数给他听。</p>
+      <p>九种玩法由浅入深，每轮 10 道题。答错会把答案数给他听。</p>
     </div>
     <div class="di-hero-art" data-illu="hero-math"></div>
   </section>
@@ -144,6 +189,10 @@
     <button data-m="calc10">10 以内</button>
     <button data-m="calc20">20 以内</button>
     <button data-m="calc30">30 以内</button>
+    <button data-m="missing">补数字</button>
+    <button data-m="order">排顺序</button>
+    <button data-m="split">拆加法</button>
+    <button data-m="pickeq">选算式</button>
     <button data-m="shape">认图形</button>
   </div>
 
@@ -442,6 +491,239 @@ function lose(answer){
   setTimeout(next, 1900);
 }
 
+/* ================= 新题型（2026-12-21） =================
+   四个新玩法都只做 10 以内，专治「会数不会想」：
+   ① 补数字：给出 5 个连续数，藏起一个，让他从规律里推
+   ② 排顺序：5 个数，按从小到大或从大到小一个个点到格子里
+   ③ 拆加法：一个数拆成两数之和，把所有拆法都找出来
+   ④ 选算式：给一个数，从 4 个加减式里把结果等于它的挑出来（可多选） */
+
+let seqState = null, splitState = null, pickEqState = null;
+
+function clearBoard(){
+  $('#twoGroups').style.display = 'none';
+  $('#eq').style.display = 'none';
+  $('#shapeStage').style.display = 'none';
+  $('#shapeStage').innerHTML = '';
+  $('#stage').innerHTML = '';
+  $('#dots').innerHTML = '';
+  $('#opts').innerHTML = '';
+  $('#opts').className = 'opts';
+}
+
+/* ① 补数字 */
+function newMissing(){
+  clearBoard();
+  const start = rnd(1, 6);                 // 5 个连续数，最大到 10
+  const missIdx = rnd(0, 4);
+  const nums = [];
+  for (let i = 0; i < 5; i++) nums.push(start + i);
+  current = nums[missIdx];
+  $('#q').innerHTML = '这一排数字里少了一个，<b>猜猜是几</b>？';
+  $('#stage').innerHTML = nums.map((n, i) => i === missIdx
+    ? '<span class="numtile blank" id="blankTile">?</span>'
+    : '<span class="numtile">' + n + '</span>').join('');
+  const opts = new Set([current]);
+  let guard = 0;
+  while (opts.size < 4 && guard++ < 60) {
+    const d = Math.max(0, Math.min(10, current + rnd(-2, 2)));
+    if (d !== current) opts.add(d);
+  }
+  for (let d = 0; d <= 10 && opts.size < 4; d++) if (!opts.has(d)) opts.add(d);
+  setOpts([...opts].sort(() => Math.random() - .5), fillMissing);
+}
+
+function fillMissing(v, el){
+  if (locked) return;
+  const blank = $('#blankTile');
+  if (v === current) {
+    locked = true;
+    el.classList.add('ok');
+    if (blank) { blank.textContent = current; blank.classList.add('okfilled'); }
+    stars++; renderStars();
+    const seq = [].map.call($('#stage').querySelectorAll('.numtile'), t => t.textContent).join('、');
+    say('对啦，' + seq);
+    popTip('补对了！');
+    setTimeout(next, 1600);
+  } else {
+    el.classList.add('no');
+    if (blank) { blank.textContent = current; blank.classList.add('okfilled'); }
+    say('再数一遍，这里应该是 ' + current);
+    setTimeout(next, 2100);
+  }
+}
+
+/* ② 排顺序：按顺序一个个点，点错会晃一下并提示找哪个 */
+function newOrder(){
+  clearBoard();
+  const asc = Math.random() < .5;
+  const pool = [];
+  while (pool.length < 5) { const n = rnd(1, 10); if (pool.indexOf(n) < 0) pool.push(n); }
+  const target = pool.slice().sort((a, b) => asc ? a - b : b - a);
+  current = target.join(',');
+  seqState = { target: target, placed: [], asc: asc };
+  $('#q').innerHTML = asc ? '把这些数字<b>从小到大</b>排一排' : '把这些数字<b>从大到小</b>排一排';
+  $('#q').innerHTML += '<div style="font-size:13px;color:var(--ink3);margin-top:4px">按顺序点下面的数字，点一个进一个格子</div>';
+  $('#stage').innerHTML = '<div class="seqtray" id="seqtray">' +
+    target.map(() => '<span class="seqslot"></span>').join('') + '</div>';
+  $('#opts').className = 'opts five';
+  $('#opts').innerHTML = pool.slice().sort(() => Math.random() - .5)
+    .map(n => '<div class="opt" data-v="' + n + '">' + n + '</div>').join('');
+  $('#opts').querySelectorAll('.opt').forEach(o => o.onclick = () => tapOrder(Number(o.dataset.v), o));
+}
+
+function tapOrder(v, el){
+  if (locked || !seqState || el.classList.contains('done')) return;
+  const want = seqState.target[seqState.placed.length];
+  if (v === want) {
+    seqState.placed.push(v);
+    el.classList.add('done');
+    const slots = $('#seqtray').querySelectorAll('.seqslot');
+    const slot = slots[seqState.placed.length - 1];
+    if (slot) { slot.textContent = v; slot.classList.add('filled'); }
+    say(String(v));
+    if (seqState.placed.length === seqState.target.length) {
+      locked = true; stars++; renderStars();
+      popTip('排好顺序啦！');
+      say('排得真好，' + (seqState.asc ? '从小到大' : '从大到小') + '都对');
+      setTimeout(next, 1700);
+    }
+  } else {
+    el.classList.add('no');
+    say('先找' + (seqState.asc ? '最小' : '最大') + '的那一个');
+    setTimeout(() => el.classList.remove('no'), 640);
+  }
+}
+
+/* ③ 拆加法：点两个数，凑成上面那个数；把所有拆法都找出来 */
+function newSplit(){
+  clearBoard();
+  const n = rnd(4, 10);
+  current = n;
+  const pairs = [];
+  for (let a = 1; a <= Math.floor(n / 2); a++) pairs.push(a + '+' + (n - a));
+  splitState = { n: n, pairs: pairs, found: [], pick: null };
+  $('#q').innerHTML = '哪两个数合起来正好是 <b>' + n + '</b>？把 <b>' + pairs.length +
+    '</b> 种拆法都找出来<div style="font-size:13px;color:var(--ink3);margin-top:4px">点一个数，再点一个数</div>';
+  $('#stage').innerHTML = '<div class="splittop"><span class="numtile big">' + n +
+    '</span><span class="spliteq">= □ + □</span></div><div class="chips" id="chips"></div>';
+  const nums = [];
+  for (let i = 1; i < n; i++) nums.push(i);
+  $('#opts').className = 'opts' + (nums.length > 4 ? ' five' : '');
+  $('#opts').innerHTML = nums.map(v => '<div class="opt" data-v="' + v + '">' + v + '</div>').join('');
+  $('#opts').querySelectorAll('.opt').forEach(o => o.onclick = () => tapSplit(Number(o.dataset.v), o));
+}
+
+function tapSplit(v, el){
+  if (locked || !splitState) return;
+  if (splitState.pick === null) {
+    splitState.pick = v; el.classList.add('picked'); say(String(v)); return;
+  }
+  const n = splitState.n;
+  const a = splitState.pick, b = v;
+  const lo = Math.min(a, b), hi = Math.max(a, b);
+  const first = $('#opts').querySelector('.opt.picked');
+  splitState.pick = null;
+  if (first) first.classList.remove('picked');
+  if (lo + hi === n) {
+    const key = lo + '+' + hi;
+    if (splitState.found.indexOf(key) >= 0) {
+      say('这一组找过啦，再换一组');
+      return;
+    }
+    splitState.found.push(key);
+    $('#chips').innerHTML += '<span class="chip">' + lo + ' + ' + hi + ' = ' + n + '</span>';
+    [first, el].forEach(x => { if (x) x.classList.add('ok'); });
+    say(lo + ' 加 ' + hi + ' 等于 ' + n);
+    if (splitState.found.length === splitState.pairs.length) {
+      locked = true; stars++; renderStars();
+      popTip('全部找到啦！');
+      say('全部拆法都找到了，太厉害了');
+      setTimeout(next, 1800);
+    } else {
+      setTimeout(() => { [first, el].forEach(x => { if (x) x.classList.remove('ok'); }); }, 700);
+    }
+  } else {
+    el.classList.add('no');
+    say(lo + ' 加 ' + hi + ' 是 ' + (lo + hi) + '，不是 ' + n);
+    setTimeout(() => el.classList.remove('no'), 700);
+  }
+}
+
+/* ④ 选算式：4 个算式里有 1–2 个结果等于目标数，点出来（可多选） */
+function newPickEq(){
+  clearBoard();
+  const n = rnd(3, 10);
+  current = n;
+  const wantGood = Math.random() < .55 ? 1 : 2;
+  const list = [], seen = [];
+  function pushExpr(a, b, plus, ok) {
+    seen.push(a + (plus ? '+' : '-') + b);
+    list.push({ a: a, b: b, plus: plus, ok: ok });
+  }
+  // 正确答案：只用 10 以内的加减（减法要求 n ≤ 9，否则会超出 10）
+  function goodExpr() {
+    for (let t = 0; t < 40; t++) {
+      if (Math.random() < .6 || n > 9) {      // 加法：a + b = n
+        const a = rnd(1, n - 1), b = n - a;
+        if (seen.indexOf(a + '+' + b) >= 0) continue;
+        pushExpr(a, b, true, true); return true;
+      }
+      const b = rnd(1, 10 - n), a = n + b;    // 减法：a - b = n
+      if (seen.indexOf(a + '-' + b) >= 0) continue;
+      pushExpr(a, b, false, true); return true;
+    }
+    return false;
+  }
+  let guard = 0;
+  while (list.filter(x => x.ok).length < wantGood && guard++ < 60) {
+    if (!goodExpr()) break;
+  }
+  if (!list.some(x => x.ok) && n >= 3) pushExpr(1, n - 1, true, true);  // 兜底：至少有一个对
+  guard = 0;
+  while (list.length < 4 && guard++ < 200) {
+    if (Math.random() < .55) {
+      const a = rnd(1, 8), b = rnd(1, 10 - a);
+      if (a + b === n || seen.indexOf(a + '+' + b) >= 0) continue;
+      pushExpr(a, b, true, false);
+    } else {
+      const a = rnd(2, 10), b = rnd(1, a - 1);
+      if (a - b === n || seen.indexOf(a + '-' + b) >= 0) continue;
+      pushExpr(a, b, false, false);
+    }
+  }
+  const shuffled = list.sort(() => Math.random() - .5);
+  pickEqState = { n: n, list: shuffled, hit: 0, total: list.filter(x => x.ok).length };
+  $('#q').innerHTML = '哪个算式的答案正好是 <b>' + n + '</b>？点出来（可能不止一个）';
+  $('#stage').innerHTML = '<div class="splittop"><span class="numtile big">' + n + '</span></div>';
+  $('#opts').className = 'opts two';
+  $('#opts').innerHTML = shuffled.map((e, i) =>
+    '<div class="opt expr" data-i="' + i + '">' + e.a + (e.plus ? ' + ' : ' − ') + e.b + '</div>').join('');
+  $('#opts').querySelectorAll('.opt').forEach(o => o.onclick = () => tapPickEq(Number(o.dataset.i), o));
+}
+
+function tapPickEq(i, el){
+  if (locked || !pickEqState) return;
+  if (el.classList.contains('ok') || el.classList.contains('no')) return;
+  const e = pickEqState.list[i];
+  const word = e.a + (e.plus ? ' 加 ' : ' 减 ') + e.b;
+  if (e.ok) {
+    el.classList.add('ok');
+    pickEqState.hit++;
+    say(word + ' 等于 ' + pickEqState.n + '，对');
+    if (pickEqState.hit === pickEqState.total) {
+      locked = true; stars++; renderStars();
+      popTip('挑对啦！');
+      say('都挑对了，真棒');
+      setTimeout(next, 1700);
+    }
+  } else {
+    el.classList.add('no');
+    const res = e.plus ? e.a + e.b : e.a - e.b;
+    say(word + ' 等于 ' + res + '，不是 ' + pickEqState.n);
+  }
+}
+
 function next(){
   qNo++; locked = false; resetBar(); $('#again').style.display = 'none';
   if (qNo >= 10) {
@@ -457,6 +739,10 @@ function next(){
   else if (mode === 'calc10') newCalc(10);
   else if (mode === 'calc20') newCalc(20);
   else if (mode === 'calc30') newCalc(30);
+  else if (mode === 'missing') newMissing();
+  else if (mode === 'order') newOrder();
+  else if (mode === 'split') newSplit();
+  else if (mode === 'pickeq') newPickEq();
   else if (mode === 'shape') newShape();
 }
 

@@ -194,3 +194,31 @@
 /* ---------- 卡片里的小图标与文字对齐 ---------- */
 .pcard-k{ display:flex; align-items:center; gap:5px; }
 .art-obj.xs{ vertical-align:-4px; }
+
+/* ================= 全站按键反馈（2026-12-21） =================
+   孩子点了按钮却看不出「点上没」，就会反复点。这里统一给所有可点的
+   元素加上「按下去就缩一点、颜色沉一点」的即时反馈；配合 pwa.js 里
+   的 .tapfx，慢一点的手指也能看见按钮亮一下。 */
+button,
+a[class],
+.opt, .group, .wcard, .word, .cz, .chip, .numtile, .seqslot,
+.ps-item, .pcard, .pcard-k, .tab, .icon-btn, .hx-pbtn, .di-back, .di-pill,
+.di-seg button, .modes button, .art-badge {
+  -webkit-tap-highlight-color: rgba(0,0,0,.05);
+  touch-action: manipulation;
+}
+button:active,
+a[class]:active,
+.opt:active, .group:active, .wcard:active, .word:active, .cz:active,
+.chip:active, .numtile:active, .seqslot:active,
+.ps-item:active, .pcard:active, .pcard-k:active,
+.tab:active, .icon-btn:active, .hx-pbtn:active, .di-back:active, .di-pill:active,
+.di-seg button:active, .modes button:active, .art-badge:active {
+  transform: scale(.955) !important;
+  filter: brightness(.92);
+}
+/* 点完 200ms 内的残留高亮（.tapfx 由 pwa.js 加） */
+.tapfx{
+  filter: brightness(.9) !important;
+  box-shadow: 0 0 0 3px rgba(88,204,2,.35) !important;
+}
