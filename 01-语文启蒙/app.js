@@ -513,10 +513,11 @@
     cv.width = Math.round(rect.width * dpr);
     cv.height = Math.round(rect.height * dpr);
     ctx.scale(dpr, dpr);
-    ctx.lineWidth = 11;
+    ctx.lineWidth = 10;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(240,130,79,0.40)';
+    /* 孩子自己写的笔画用蓝色，跟田字格里橙红的示范字区分开 */
+    ctx.strokeStyle = 'rgba(28,92,196,0.88)';
 
     var drawing = false, lx = 0, ly = 0;
     function pt(e) {
