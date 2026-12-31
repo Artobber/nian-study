@@ -500,8 +500,10 @@ a{text-decoration:none}
   background:#FFE9D6;color:#C4671F;font-size:22px;font-family:var(--font-cn);
 }
 .mk-head{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;margin-bottom:18px}
-.mk-head .stat{flex:1 1 200px;margin:0;height:56px;padding:0 18px;display:flex;flex-direction:column;justify-content:center;gap:2px;box-sizing:border-box}
-.mk-head .stat .v{line-height:1.05;margin-top:0}
+.mk-head .stat{flex:1 1 200px;margin:0;height:56px;padding:0 20px;display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:12px;box-sizing:border-box;white-space:nowrap}
+.mk-head .stat .k{font-size:18px}
+.mk-head .stat .v{line-height:1;margin-top:0;font-size:32px}
+.mk-head .stat .v small{font-size:18px}
 .mk-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
 .mk-acts .btn{height:56px;box-sizing:border-box}
 .mk-acts .btn.sm{height:56px;padding:0 24px;font-size:16px;border-radius:16px}
