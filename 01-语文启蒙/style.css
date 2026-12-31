@@ -499,9 +499,12 @@ a{text-decoration:none}
   display:flex;align-items:center;justify-content:center;
   background:#FFE9D6;color:#C4671F;font-size:22px;font-family:var(--font-cn);
 }
-.mk-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-.mk-head .stat{flex:1 1 200px;margin:0}
-.mk-acts{display:flex;gap:10px;flex-wrap:wrap}
+.mk-head{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;margin-bottom:18px}
+.mk-head .stat{flex:1 1 200px;margin:0;height:56px;padding:0 18px;display:flex;flex-direction:column;justify-content:center;gap:2px;box-sizing:border-box}
+.mk-head .stat .v{line-height:1.05;margin-top:0}
+.mk-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.mk-acts .btn{height:56px;box-sizing:border-box}
+.mk-acts .btn.sm{height:56px;padding:0 24px;font-size:16px;border-radius:16px}
 .mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
 .mk-card{
   background:#fff;border:2px solid #F0C79E;border-radius:16px;
