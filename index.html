@@ -400,8 +400,8 @@ var doneSet = new Set(plan[today] || []);
    ============================================================ */
 var SUBS = [
   { id:'cn', mark:'字', name:'语文', kicker:'汉字 + 拼音', dur:10, illu:'obj-books', scene:'scene-cn',
-    desc:'看图认字、听发音、看笔顺、描红；拼音声母韵母四声都能点读；还有古诗背诵，40 首每天背一首。',
-    tip:'放在最前面，脑子最清醒的时候认字。拼音先认字母，不着急拼。',
+    desc:'',
+    tip:'',
     tags:['320 个字','拼音 63 个','古诗 40 首'],
     href:'01-语文启蒙/index.html',
     more:[['拼音启蒙','01-语文启蒙/拼音/index.html'],['古诗背诵','01-语文启蒙/古诗/背诗.html'],['古诗朗读','01-语文启蒙/古诗/index.html'],['10/100 加减','01-语文启蒙/口算/index.html']] },
@@ -563,7 +563,7 @@ function renderCards(){
       '<div class="hx-card-body">' +
         '<h3>' + s.name + ' · ' + s.kicker +
           (done ? '<span class="hx-card-flag">今天已完成</span>' : '') + '</h3>' +
-        '<p class="hx-card-d">' + s.desc + '</p>' +
+        (s.desc ? '<p class="hx-card-d">' + s.desc + '</p>' : '') +
         (more ? '<div class="hx-card-links">' + more + '</div>' : '') +
         '<div class="hx-card-foot">' +
           '<span class="hx-card-go">' + (done ? '再练一次' : '开始') +
@@ -697,14 +697,14 @@ function openSheet(s){
     '<button class="sheet-close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>' +
     '<div class="sheet-ico">' + s.mark + '</div>' +
     '<h3>' + s.name + ' · ' + s.kicker + '</h3>' +
-    '<p class="sheet-sub">' + s.desc + '</p>' +
+    (s.desc ? '<p class="sheet-sub">' + s.desc + '</p>' : '') +
     '<div class="sheet-scene" data-illu="' + s.scene + '"></div>' +
     '<div class="sheet-meta">' +
       '<span><svg><use href="#i-clock"/></svg>' + s.dur + ' 分钟</span>' +
       '<span><svg><use href="#i-' + (done ? 'check' : 'play') + '"/></svg>' +
         (done ? '今天已完成' : '第 ' + idx + ' 个做') + '</span>' +
     '</div>' +
-    '<div class="sheet-tip">' + s.tip + '</div>' +
+    (s.tip ? '<div class="sheet-tip">' + s.tip + '</div>' : '') +
     '<div class="sheet-acts">' +
       '<button class="btn block" id="sheetGo">' + (done ? '再打开一次' : '开始学习') + '</button>' +
       (done ? '<button class="link-danger" id="sheetUndo">取消今天的打勾</button>'
