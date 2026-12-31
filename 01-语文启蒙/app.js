@@ -784,7 +784,6 @@
         '<span class="wdot">✓</span></button>';
     }
     h += '</div>';
-    h += '<div class="hint" id="rv-hint">' + esc(it.h) + '</div>';
     h += '<div class="actions">';
     h += '<button class="btn ghost" id="b-all"><span class="spk">' + spkIco() + '</span> 连起来听一遍</button>';
     h += '<button class="btn" id="b-next">下一个 →</button>';
@@ -820,7 +819,6 @@
             btn.classList.add('on');
             read++;
             if (read === cards.length) {
-              $('rv-hint').textContent = '再问他一句：还有哪个词里也有「' + it.c + '」？';
               popTip('都会读啦！');
             }
           }
