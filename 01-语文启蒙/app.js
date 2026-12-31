@@ -779,8 +779,6 @@
     h += '<div class="rv-py">' + esc(it.p) + '</div>';
     h += '<div class="rv-char">' + esc(it.c) + '</div>';
     h += '</div>';
-    h += '<div class="q-title" style="margin-top:10px">「<span style="color:var(--primary)">' + esc(it.c) + '</span>」可以组这 4 个词</div>';
-    h += '<div class="q-sub" id="rv-sub">点一个词读一遍，跟着一起读出声</div>';
     h += '<div class="wgrid" id="wgrid">';
     for (var i = 0; i < list.length; i++) {
       h += '<button class="wcard" data-i="' + i + '">' + revealWord(list[i], it.c) +
@@ -823,7 +821,6 @@
             btn.classList.add('on');
             read++;
             if (read === cards.length) {
-              $('rv-sub').textContent = '4 个词都读过了，这个字放进词里就忘不掉了';
               $('rv-hint').textContent = '再问他一句：还有哪个词里也有「' + it.c + '」？';
               popTip('都会读啦！');
             }
