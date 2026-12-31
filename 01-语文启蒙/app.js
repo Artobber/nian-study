@@ -863,7 +863,6 @@
     var h = '<div class="hero">';
     h += '<div class="step-tag">③ 找一找</div>';
     h += '<div class="q-title" style="margin-top:14px">哪个字读「<span style="color:var(--primary)">' + esc(it.p) + '</span>」？</div>';
-    h += '<div class="q-sub">听一听，把它找出来</div>';
     h += '<button class="q-speaker" id="b-play"><span class="ico">🔊</span> 再听一遍</button>';
     h += '<div class="opts">';
     opts.forEach(function (o, idx) {
