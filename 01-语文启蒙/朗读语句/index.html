@@ -12,6 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="年年学习角">
 <script src="../../assets/pwa.js?v=1231" defer></script>
+<script src="../../assets/illu.js?v=1231"></script>
 <style>
 .rs-tip{
   background:#FFF8EC;border:2px dashed #EBD7BD;border-radius:16px;
@@ -169,7 +170,7 @@
     acts.className = 'rs-acts';
     var bWhole = document.createElement('button');
     bWhole.className = 'btn';
-    bWhole.textContent = '🔊 听一遍';
+    bWhole.innerHTML = '<span class="spk">' + ((window.ILLU && ILLU.art) ? ILLU.art('obj-speaker') : '🔊') + '</span> 听一遍';
     var bEach = document.createElement('button');
     bEach.className = 'btn ghost';
     bEach.textContent = '👆 一字一字读';

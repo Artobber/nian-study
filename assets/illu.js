@@ -550,6 +550,20 @@
       sp(101, 20, .85, GOLD) +
       '</svg>';
   }
+
+  /* 绿色小喇叭（再听一遍按钮用）：圆润绿喇叭 + 两道声波 + 金色小星星，和本子/拼音卡同一套画法 */
+  function objSpeaker() {
+    return '<svg viewBox="0 0 120 120" aria-hidden="true" preserveAspectRatio="xMidYMid meet">' +
+      '<path d="M16 50a10 10 0 0 1 10-10h8l24-19a9 9 0 0 1 15 7v64a9 9 0 0 1-15 7L34 80h-8a10 10 0 0 1-10-10z" fill="' + ACC + '"/>' +
+      '<path d="M34 40h24l-24 19zM34 80h24L34 61z" fill="' + ACCD + '" opacity=".25"/>' +
+      '<path d="M58 21a9 9 0 0 1 15 7v64a9 9 0 0 1-15 7z" fill="' + ACCD + '" opacity=".22"/>' +
+      '<rect x="24" y="47" width="7" height="26" rx="3.5" fill="#fff" opacity=".32"/>' +
+      '<circle cx="44" cy="58" r="3.4" fill="#fff" opacity=".45"/>' +
+      '<path d="M84 46a20 20 0 0 1 0 28" stroke="' + ACCD + '" stroke-width="6.5" stroke-linecap="round" fill="none"/>' +
+      '<path d="M94 36a34 34 0 0 1 0 48" stroke="' + G + '" stroke-width="5.6" stroke-linecap="round" fill="none" opacity=".8"/>' +
+      sp(101, 23, .85, GOLD) +
+      '</svg>';
+  }
   /* 绿色小本子（错题本入口用）：绿封面 + 白标签 + 金书签，和书堆/气泡/铅笔同一套画法 */
   function objNotebook() {
     return '<svg viewBox="0 0 120 120" aria-hidden="true" preserveAspectRatio="xMidYMid meet">' +
@@ -786,6 +800,7 @@
       case 'obj-notebook': return objNotebook();
       case 'obj-pinyin': return objPinyin();
       case 'obj-poem': return objPoem();
+      case 'obj-speaker': return objSpeaker();
       case 'hero-cn': return heroCn();
       case 'hero-math': return heroMath();
       case 'hero-en': return heroEn();

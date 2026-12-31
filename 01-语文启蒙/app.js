@@ -25,6 +25,10 @@
     s.onerror = function () { strokesLoading = false; finishStrokes(); };
     document.body.appendChild(s);
   }
+  /* 绿色小喇叭图标（2026-12-31）：统一替换丑丑的 🔊 emoji */
+  function spkIco() {
+    return (window.ILLU && ILLU.art) ? ILLU.art('obj-speaker') : '🔊';
+  }
   var ALL = [];
   UNITS.forEach(function (u, ui) {
     u.items.forEach(function (it) {
@@ -516,7 +520,7 @@
     }).join('') + '</div>';
     h += '<div class="hint">' + esc(it.h) + '</div>';
     h += '<div class="actions">' +
-      '<button class="btn ghost" id="b-listen">🔊 再听一遍</button>' +
+      '<button class="btn ghost" id="b-listen"><span class="spk">' + spkIco() + '</span> 再听一遍</button>' +
       '<button class="btn" id="b-next">写一写 →</button>' +
       '</div>';
     h += '</div>';
@@ -718,7 +722,7 @@
     h += '<div class="pick-py">' + esc(it.p) + '</div>';
     h += '<div class="q-title" style="margin-top:6px">哪个字读「<span style="color:var(--primary)">' + esc(it.p) + '</span>」？</div>';
     h += '<div class="q-sub">先听一遍，再从下面四个字里把它挑出来</div>';
-    h += '<button class="q-speaker" id="b-play"><span class="ico">🔊</span> 再听一遍</button>';
+    h += '<button class="q-speaker" id="b-play"><span class="ico">' + spkIco() + '</span> 再听一遍</button>';
     h += '<div class="opts">';
     opts.forEach(function (o, idx) {
       h += '<button class="opt" data-c="' + esc(o.c) + '" data-i="' + idx + '"' +
@@ -786,7 +790,7 @@
     h += '</div>';
     h += '<div class="hint" id="rv-hint">' + esc(it.h) + '</div>';
     h += '<div class="actions">';
-    h += '<button class="btn ghost" id="b-all">🔊 连起来听一遍</button>';
+    h += '<button class="btn ghost" id="b-all"><span class="spk">' + spkIco() + '</span> 连起来听一遍</button>';
     h += '<button class="btn" id="b-next">下一个 →</button>';
     h += '</div></div>';
     $('learn-body').innerHTML = h;
@@ -863,7 +867,7 @@
     var h = '<div class="hero">';
     h += '<div class="step-tag">③ 找一找</div>';
     h += '<div class="q-title" style="margin-top:14px">哪个字读「<span style="color:var(--primary)">' + esc(it.p) + '</span>」？</div>';
-    h += '<button class="q-speaker" id="b-play"><span class="ico">🔊</span> 再听一遍</button>';
+    h += '<button class="q-speaker" id="b-play"><span class="ico">' + spkIco() + '</span> 再听一遍</button>';
     h += '<div class="opts">';
     opts.forEach(function (o, idx) {
       h += '<button class="opt" data-c="' + esc(o.c) + '" data-i="' + idx + '"' +

@@ -310,6 +310,9 @@ a{text-decoration:none}
 .q-speaker:hover{color:var(--primary-d)}
 .q-speaker:active{transform:translateY(3px);box-shadow:0 0 0 var(--line)}
 .q-speaker .ico{font-size:21px;line-height:1;display:flex}
+.q-speaker .ico svg{width:26px;height:26px;display:block}
+.btn .spk{display:inline-flex;align-items:center}
+.btn .spk svg{width:22px;height:22px;display:block}
 
 /* 完成屏 */
 .done-wrap{
