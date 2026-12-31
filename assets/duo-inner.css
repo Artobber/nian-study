@@ -397,3 +397,48 @@ img,svg{ display:block; max-width:100%; }
     transition-duration:.001ms !important;
   }
 }
+
+/* ============================================================
+   iPad / 触屏通用优化（2026-12-31）
+   ============================================================ */
+body{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+.di-bar{padding-top:env(safe-area-inset-top,0px)}
+.di-back,.di-btn,.di-chip,.di-seg button,.di-opt,.di-mini,.di-card,.di-pill{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+
+@media (hover:none){
+  .di-back:hover{color:var(--ink2);border-color:var(--line)}
+  .di-chip:hover{color:var(--ink2);border-color:var(--line)}
+  .di-btn:hover{filter:none}
+  .di-mini:hover{transform:none;box-shadow:0 2px 0 var(--line)}
+  .di-seg button:hover{border-color:var(--line);color:var(--ink2)}
+  .di-opt:hover{border-color:var(--line)}
+}
+
+@media (min-width:700px){
+  .di-bar-in{max-width:960px;height:72px;padding:0 24px;gap:14px}
+  .di-back{height:44px;padding:0 18px;font-size:15px}
+  .di-back svg{width:17px;height:17px}
+  .di-brand-mark{width:40px;height:40px;border-radius:13px}
+  .di-brand-mark > *{width:24px;height:24px}
+  .di-title{font-size:20px}
+  .di-title small{font-size:12px}
+  .di-pill{height:40px;padding:0 16px;font-size:16px}
+  .di-chip{height:40px;padding:0 16px;font-size:14px}
+  .di-page{max-width:960px;padding:24px 24px 56px}
+  .di-page.narrow{max-width:720px}
+  .di-hero{padding:26px 26px;border-radius:24px;gap:22px}
+  .di-hero h1{font-size:26px}
+  .di-hero p{font-size:15px}
+  .di-hero-art{width:178px}
+  .di-btn{min-height:54px;padding:15px 30px;font-size:18px;border-radius:18px}
+  .di-btn.sm{min-height:44px;padding:10px 20px;font-size:15px}
+  .di-seg{gap:10px;margin-top:22px}
+  .di-seg button{min-height:46px;padding:11px 22px;font-size:16px}
+  .di-opts{gap:14px;margin-top:22px}
+  .di-opt{padding:22px 8px;font-size:28px;border-radius:18px}
+  .di-sec{margin:34px 2px 14px}
+  .di-sec h2{font-size:21px}
+  .di-sec span{font-size:13px}
+  .di-card{padding:20px 18px;border-radius:18px}
+  .di-toast{bottom:38px;font-size:17px;padding:13px 28px}
+}

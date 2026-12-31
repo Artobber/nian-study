@@ -556,3 +556,177 @@ a{text-decoration:none}
 .sheet-hw-grid .grid-h{top:50%;left:0;right:0;height:1px}
 .sheet-hw-grid #sheet-hw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .sheet-hw-grid #sheet-hw svg{display:block}
+
+/* ============================================================
+   iPad / 触屏优化（2026-12-31 下午）
+   目标：大屏不空、字号够大、按钮好点、触屏没有粘滞 hover
+   ============================================================ */
+body{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+.di-bar{padding-top:env(safe-area-inset-top,0px)}
+button,.unit,.mini,.cz,.mk-card,.opt,.wcard,.chip,.word,.q-speaker,.di-back,.di-chip,.shortcut-grid>.di-card{
+  touch-action:manipulation;-webkit-user-select:none;user-select:none;
+}
+.shortcut-grid{margin-top:14px}
+.shortcut-grid>.di-card:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+
+/* 触屏设备：不要粘滞 hover，只保留按压反馈 */
+@media (hover:none){
+  .btn:hover{filter:none}
+  .btn.ghost:hover{color:var(--ink-2);border-color:var(--line)}
+  .mini:hover,.unit:hover,.cz:hover,.mk-card:hover{transform:none}
+  .mini:hover{box-shadow:0 2px 0 var(--line)}
+  .unit:hover{box-shadow:0 3px 0 var(--line)}
+  .cz:hover{box-shadow:0 3px 0 var(--line)}
+  .mk-card:hover{box-shadow:0 3px 0 #F6DCC3}
+  .word:hover{background:#f5f5f5;color:var(--ink-2)}
+  .q-speaker:hover{color:var(--ink-2)}
+  .opt:hover,.wcard:hover{border-color:var(--line)}
+  .chip:hover{border-color:var(--line);color:var(--ink-2)}
+  .sheet .close-x:hover{background:transparent;color:var(--muted)}
+}
+
+/* ---------- iPad 及更宽的平板（竖屏 768/820、横屏 1024/1180） ---------- */
+@media (min-width:700px){
+  .di-bar-in{max-width:960px;height:72px;padding:0 24px;gap:14px}
+  .di-back{height:44px;padding:0 18px;font-size:15px}
+  .di-back svg{width:17px;height:17px}
+  .di-brand-mark{width:40px;height:40px;border-radius:13px}
+  .di-brand-mark > *{width:24px;height:24px}
+  .di-title{font-size:20px}
+  .di-title small{font-size:12px}
+  .di-pill{height:40px;padding:0 16px;font-size:16px}
+
+  .app{max-width:960px;padding:24px 24px 56px}
+
+  /* 首页 */
+  .hero-today{padding:30px 32px;border-radius:28px;gap:28px;box-shadow:0 4px 0 #cfeab9}
+  .ht-label{font-size:13px}
+  .ht-title{font-size:31px;margin:6px 0 8px}
+  .ht-desc{font-size:15px;margin-bottom:22px}
+  .ht-desc b{font-size:18px}
+  .hero-fig{width:150px;height:140px}
+  .today-ring{width:108px;height:108px;padding:8px}
+  .today-ring .num b{font-size:26px}
+  .today-ring .num span{font-size:11px}
+  .home-actions{gap:14px;margin-top:22px}
+  .btn.lg{height:62px;padding:0 42px;font-size:20px}
+
+  .mini-row{gap:12px;margin-top:18px}
+  .mini{padding:15px 16px;border-radius:18px;gap:12px;min-height:80px}
+  .mini .ico{width:44px;height:44px;border-radius:13px}
+  .mini .ico svg{width:24px;height:24px}
+  .mini .k{font-size:12.5px}
+  .mini .v{font-size:22px}
+
+  .shortcut-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+  .shortcut-grid>.di-card{margin-top:0!important;min-height:76px;padding:14px 18px!important;border-radius:18px;box-shadow:0 3px 0 var(--line);transition:transform .1s,box-shadow .1s}
+  .shortcut-grid>.di-card b{font-size:17px!important}
+  .shortcut-grid>.di-card .art-obj{width:50px!important;height:50px!important}
+  .shortcut-grid>.di-card>span>span:not(.di-chip){font-size:12.5px!important}
+  .shortcut-grid .di-chip{height:40px;padding:0 16px;font-size:14px;flex:0 0 auto;white-space:nowrap}
+
+  .sec-title{margin:32px 2px 14px}
+  .sec-title h2{font-size:21px}
+  .sec-title span{font-size:13px}
+  .units{grid-template-columns:repeat(auto-fill,minmax(182px,1fr));gap:14px}
+  .unit{padding:18px 18px 17px;border-radius:20px}
+  .unit .ico{width:50px;height:50px;border-radius:15px;margin-bottom:12px}
+  .unit .ico svg{width:30px;height:30px}
+  .unit .nm{font-size:17px}
+  .unit .ds{font-size:12.5px;height:19px}
+  .unit .cnt{font-size:13px;top:18px;right:16px}
+  .unit .bar{height:8px;margin-top:13px}
+
+  /* 学习屏：撑满一屏并让卡片垂直居中，不再下半屏大片空白 */
+  #sc-learn.on{
+    display:flex;flex-direction:column;
+    min-height:calc(100vh - 72px - 24px - 56px - env(safe-area-inset-top,0px));
+    min-height:calc(100dvh - 72px - 24px - 56px - env(safe-area-inset-top,0px));
+  }
+  #sc-learn .progress-line{margin:2px 0 18px;gap:16px;flex:0 0 auto}
+  #sc-learn #pl-label{font-size:15px!important}
+  #sc-learn .p-txt{font-size:15px;min-width:58px}
+  #learn-body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+  .hero{padding:28px 28px 32px;border-radius:28px;box-shadow:0 4px 0 var(--line);
+    background:linear-gradient(180deg,#fbfff8 0%,#fff 42%)}
+  .step-tag{height:36px;padding:0 18px;font-size:15px}
+  .pic-wrap{height:148px}
+  .pic{font-size:100px}
+  .dots i{width:28px;height:28px}
+  .pinyin{font-size:32px}
+  .hz{font-size:224px;line-height:1.05}
+  .words{gap:12px;margin:10px 0 6px}
+  .word{padding:11px 24px;font-size:25px;box-shadow:0 2px 0 #ececec}
+  .actions{gap:14px;margin-top:26px}
+  .actions .btn{height:60px;padding:0 36px;font-size:19px;border-radius:18px}
+  .actions .btn .spk svg{width:24px;height:24px}
+  .write-area{width:368px;height:368px;border-radius:24px;margin-top:12px;border-width:3px}
+  .opts{max-width:620px;gap:16px;margin-top:22px}
+  .opt{height:136px;font-size:74px;border-radius:22px}
+  .q-title{font-size:23px;margin:8px 0 2px}
+  .q-speaker{height:56px;padding:0 30px;font-size:17px;margin-top:18px}
+  .q-speaker .ico svg{width:28px;height:28px}
+  .pick-py{font-size:66px;margin:14px 0 2px}
+  .wgrid{max-width:600px;gap:16px;margin-top:22px}
+  .wcard{padding:24px 12px;font-size:38px;border-radius:22px}
+  .rv-hero{padding-top:22px}
+  .rv-fig{font-size:66px}
+  .rv-py{font-size:25px}
+  .rv-char{font-size:146px}
+  .mk-tag{width:36px;height:36px;top:10px;right:10px}
+  .mk-tag .mk-dot{width:12px;height:12px}
+  .done-wrap{padding:38px 28px 44px;border-radius:28px}
+  .done-emoji{font-size:88px}
+  .done-wrap h2{font-size:29px}
+  .done-wrap p{font-size:15px}
+  .recap .cz{width:88px;height:102px;font-size:48px}
+
+  /* 字卡库 / 错题本 / 家长 / 弹层 */
+  .card-grid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:12px}
+  .cz .c{font-size:46px}
+  .cz .p{font-size:12.5px}
+  .mk-head .stat{height:60px}
+  .mk-head .stat .k{font-size:19px}
+  .mk-head .stat .v{font-size:34px}
+  .mk-acts .btn,.mk-acts .btn.sm{height:60px}
+  .mk-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+  .mk-card{padding:16px 8px 12px;border-radius:18px}
+  .mk-card .mk-ch{font-size:46px}
+  .mk-card .mk-py{font-size:12.5px}
+  .mk-card .mk-times{font-size:13px}
+  .mk-card .mk-unit{font-size:12px}
+  .stat .k{font-size:13px}
+  .stat .v{font-size:30px}
+  .stat-grid{gap:14px;margin-bottom:26px}
+  .sheet{max-width:460px;padding:30px 26px 26px;border-radius:28px}
+  .sheet .hz{font-size:140px}
+  .sheet .close-x{width:44px;height:44px;font-size:24px;right:10px;top:8px}
+}
+
+/* iPad 横屏：一屏放得下，不出现尴尬滚动 */
+@media (min-width:700px) and (max-height:900px){
+  .app{padding-top:16px;padding-bottom:32px}
+  #sc-learn.on{min-height:calc(100vh - 72px - 16px - 32px - env(safe-area-inset-top,0px));min-height:calc(100dvh - 72px - 16px - 32px - env(safe-area-inset-top,0px))}
+  .hero{padding:18px 22px 22px}
+  .step-tag{height:32px;font-size:14px}
+  .pic-wrap{height:96px}
+  .pic{font-size:72px}
+  .pinyin{font-size:26px}
+  .hz{font-size:164px}
+  .words{margin:6px 0 2px}
+  .word{padding:8px 20px;font-size:22px}
+  .actions{margin-top:16px}
+  .actions .btn{height:54px;font-size:18px;padding:0 30px}
+  .write-area{width:318px;height:318px}
+  .opts{margin-top:14px;gap:12px;max-width:560px}
+  .opt{height:106px;font-size:62px}
+  .q-speaker{height:48px;margin-top:10px}
+  .pick-py{font-size:52px;margin:8px 0 0}
+  .wgrid{margin-top:14px;gap:12px;max-width:540px}
+  .wcard{padding:18px 10px;font-size:34px}
+  .rv-char{font-size:118px}
+  .rv-fig{font-size:48px}
+  .rv-py{font-size:21px}
+  .rv-hero{padding-top:12px}
+}
