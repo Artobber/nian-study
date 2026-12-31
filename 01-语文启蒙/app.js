@@ -1097,7 +1097,7 @@
       return '<button class="word" data-w="' + esc(w) + '">' + esc(w) + '</button>';
     }).join('') + '</div>';
     h += '<div class="hint" style="margin-top:8px">' + esc(it.h) + '</div>';
-    h += '<div style="margin-top:6px" id="sheet-hw"></div>';
+    h += '<div class="sheet-hw-wrap"><div class="sheet-hw-grid"><div class="grid-v"></div><div class="grid-h"></div><div id="sheet-hw"></div></div></div>';
     if (!learned) h += '<div style="margin-top:10px;font-size:13.5px;color:var(--muted)">这个字还没学过，在学习里会遇到的</div>';
     b.innerHTML = h;
 
