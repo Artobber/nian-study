@@ -320,10 +320,19 @@
         var it = BY_CHAR[c];
         if (!it) return;
         var m = mistakes();
-        if (m[c]) { sfxTap(); popTip('「' + c + '」已经在错题本里啦'); return; }
+        if (m[c]) {
+          /* 已经标记过：再点一下 = 取消标记，并从错题本里移除 */
+          delete m[c];
+          save();
+          refreshMistakeBadge();
+          sfxTap();
+          syncOptTags(root);
+          popTip('「' + c + '」已从错题本移除');
+          return;
+        }
         addMistake(it);
         sfxTap();
-        if (root.querySelectorAll) syncOptTags(root);
+        syncOptTags(root);
         popTip('「' + c + '」已加入错题本');
       });
     }
@@ -1033,7 +1042,7 @@
     if (box) {
       box.innerHTML = '';
       if (!list.length) {
-        box.innerHTML = '<div class="mk-empty">错题本还是空的。<br>在「找一找」和复习的「听音找字」里点错了哪个字，那个字就会自己记到这里来；也可以点选项右上角的小圆点手动加进来。</div>';
+        box.innerHTML = '<div class="mk-empty">错题本还是空的。<br>在「找一找」和复习的「听音找字」里点错了哪个字，那个字就会自己记到这里来；也可以点选项右上角的小圆点手动加、再点一下取消。</div>';
       } else {
         list.forEach(function (w) {
           var it = w.it;
