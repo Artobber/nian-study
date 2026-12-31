@@ -334,7 +334,7 @@
         btn.style.display = '';
       } else {
         var pct = Math.floor(n * 100 / total);
-        tipEl.textContent = '正在下载离线内容（' + pct + '%）…请保持联网、不要关闭本页。也可以先让应用退到后台挂着，过几分钟回来再看；没存满之前先别断网。';
+        tipEl.textContent = '正在下载离线内容（' + pct + '%）…请保持联网，留在本页不要锁屏或切走；切走会暂停，回来后会自动接着下。没存满之前先别断网。';
         btn.style.display = '';
       }
     }
@@ -363,7 +363,7 @@
       if (!sw) return;
       btn.disabled = true;
       cntEl.textContent = '下载中…';
-      tipEl.textContent = '正在检查并补下还没存好的内容，请保持联网，不要关闭页面。';
+      tipEl.textContent = '正在补下还没存好的内容，请保持联网，留在本页不要锁屏或切走。';
       warmAskedAt = Date.now();
       sw.postMessage({ type: 'WARM' });
     });
