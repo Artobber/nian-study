@@ -1033,7 +1033,7 @@
     if (box) {
       box.innerHTML = '';
       if (!list.length) {
-        box.innerHTML = '<div class="mk-empty">错题本还是空的。<br>在「找一找」和复习的「听音找字」里点错了哪个字，那个字就会自己记到这里来。</div>';
+        box.innerHTML = '<div class="mk-empty">错题本还是空的。<br>在「找一找」和复习的「听音找字」里点错了哪个字，那个字就会自己记到这里来；也可以点选项右上角的「＋ 错题本」手动加进来。</div>';
       } else {
         list.forEach(function (w) {
           var it = w.it;
