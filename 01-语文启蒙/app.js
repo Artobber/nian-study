@@ -296,8 +296,8 @@
   /* 选项右上角的「＋ 错题本」小标签：点一下就把这个字记进错题本，不算答对也不算答错 */
   function mkTagHtml(c) {
     var on = !!(mistakes()[c]);
-    return '<span class="mk-tag' + (on ? ' on' : '') + '" role="button" data-mk="' + esc(c) + '">' +
-      (on ? '✓ 已在错题本' : '＋ 错题本') + '</span>';
+    return '<span class="mk-tag' + (on ? ' on' : '') + '" role="button" aria-label="加入错题本" data-mk="' + esc(c) + '">' +
+      (on ? '✓' : '<i class="mk-dot"></i>') + '</span>';
   }
   function syncOptTags(root) {
     if (!root) return;
@@ -306,7 +306,7 @@
     for (var i = 0; i < tags.length; i++) {
       var on = !!m[tags[i].getAttribute('data-mk')];
       tags[i].classList.toggle('on', on);
-      tags[i].textContent = on ? '✓ 已在错题本' : '＋ 错题本';
+      tags[i].innerHTML = on ? '✓' : '<i class="mk-dot"></i>';
     }
   }
   function bindOptTags(root) {
@@ -1033,7 +1033,7 @@
     if (box) {
       box.innerHTML = '';
       if (!list.length) {
-        box.innerHTML = '<div class="mk-empty">错题本还是空的。<br>在「找一找」和复习的「听音找字」里点错了哪个字，那个字就会自己记到这里来；也可以点选项右上角的「＋ 错题本」手动加进来。</div>';
+        box.innerHTML = '<div class="mk-empty">错题本还是空的。<br>在「找一找」和复习的「听音找字」里点错了哪个字，那个字就会自己记到这里来；也可以点选项右上角的小圆点手动加进来。</div>';
       } else {
         list.forEach(function (w) {
           var it = w.it;

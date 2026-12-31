@@ -520,16 +520,18 @@ a{text-decoration:none}
 .filter-row{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:8px;scrollbar-width:thin}
 .filter-row .chip{flex:0 0 auto}
 
-/* 选项右上角：手动加入错题本的小标签（不触发选项作答） */
+/* 选项右上角：手动加入错题本的小圆按钮（未加 = 圆点，已加 = 对号；不触发选项作答） */
 .opt{position:relative}
 .mk-tag{
-  position:absolute;top:7px;right:9px;
-  display:inline-flex;align-items:center;
-  padding:4px 10px;border-radius:999px;
-  font-family:var(--font-cn);font-size:12px;line-height:1.25;letter-spacing:.2px;font-weight:700;
-  background:#fff4cc;color:#a86b00;border:1.5px solid #ffe08a;
+  position:absolute;top:8px;right:8px;
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#fff;border:2px solid var(--line);box-shadow:0 2px 0 var(--line);
+  color:var(--muted);font-family:var(--font-cn);font-size:17px;font-weight:900;line-height:1;
   cursor:pointer;user-select:none;-webkit-user-select:none;
-  transition:transform .08s,background .15s,color .15s,border-color .15s;
+  transition:transform .07s,box-shadow .07s,background .15s,border-color .15s,color .15s;
 }
-.mk-tag:active{transform:scale(.94)}
-.mk-tag.on{background:var(--green-soft);color:var(--primary-d);border-color:#bfe6a8}
+.mk-tag:active{transform:translateY(2px);box-shadow:0 0 0 var(--line)}
+.mk-tag .mk-dot{display:block;width:10px;height:10px;border-radius:50%;background:#cfcfcf}
+.mk-tag.on{background:var(--green-soft);border-color:#bfe6a8;box-shadow:0 2px 0 #bfe6a8;color:var(--primary-d)}
+.mk-tag.on:active{transform:translateY(2px);box-shadow:0 0 0 #bfe6a8}
