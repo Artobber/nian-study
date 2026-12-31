@@ -514,6 +514,29 @@
       '</svg>';
   }
 
+  /* 绿色诗卷（古诗背诵入口用）：上下绿卷轴 + 白纸上的竖排诗句 + 金色小印章，和本子/拼音卡/书堆同一套画法 */
+  function objPoem() {
+    return '<svg viewBox="0 0 120 120" aria-hidden="true" preserveAspectRatio="xMidYMid meet">' +
+      // 纸面
+      '<rect x="30" y="28" width="60" height="66" fill="#fff"/>' +
+      '<rect x="30" y="28" width="60" height="66" fill="none" stroke="' + ACC + '" stroke-width="3.5"/>' +
+      // 竖排诗句：三列，每列几个小短横（像线装古诗）
+      '<g stroke="' + ACC + '" stroke-width="3.4" stroke-linecap="round" opacity=".85">' +
+        '<path d="M43 41v9M43 56v9M43 71v9"/>' +
+        '<path d="M60 41v9M60 56v9M60 71v12"/>' +
+        '<path d="M77 41v9M77 56v9"/>' +
+      '</g>' +
+      // 金色小印章
+      '<rect x="71" y="72" width="12" height="12" rx="3" fill="' + GOLD + '"/>' +
+      // 上卷轴
+      '<rect x="22" y="16" width="76" height="13" rx="6.5" fill="' + ACC + '"/>' +
+      '<circle cx="22" cy="22.5" r="7" fill="' + ACCD + '"/><circle cx="98" cy="22.5" r="7" fill="' + ACCD + '"/>' +
+      // 下卷轴
+      '<rect x="22" y="93" width="76" height="13" rx="6.5" fill="' + ACCD + '"/>' +
+      '<circle cx="22" cy="99.5" r="6" fill="' + ACC + '"/><circle cx="98" cy="99.5" r="6" fill="' + ACC + '"/>' +
+      sp(101, 38, .85, GOLD) +
+      '</svg>';
+  }
   /* 绿色拼音卡（拼音启蒙入口用）：亮绿卡片 + 白色拼音字母 ā + 后面斜靠一张深绿卡，加一点金色星光 */
   function objPinyin() {
     return '<svg viewBox="0 0 120 120" aria-hidden="true" preserveAspectRatio="xMidYMid meet">' +
@@ -762,6 +785,7 @@
       case 'obj-bubble': return objBubble();
       case 'obj-notebook': return objNotebook();
       case 'obj-pinyin': return objPinyin();
+      case 'obj-poem': return objPoem();
       case 'hero-cn': return heroCn();
       case 'hero-math': return heroMath();
       case 'hero-en': return heroEn();
