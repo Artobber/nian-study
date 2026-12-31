@@ -1,0 +1,22 @@
+/* ============================================================
+   年年的学习角 · 统一字体（2026-12-31）
+   全站只用「猫啃网糖原体」这一套字：正文、标题、汉字大字、古诗、数字都一致。
+   之前有的地方写 KaiTi / 楷体 / serif / Nunito，在 iPad 上会各自替换成
+   系统字体（宋体、黑体、思源…），所以看起来字体不统一。
+   这个文件放在每个页面 <head> 的最后引入，专门兜底定义变量。
+   ============================================================ */
+@font-face{
+  font-family:"MaoKenTangYuan";
+  src:url("fonts/MaoKenTangYuan.ttf") format("truetype");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+:root{
+  --font-cn:"MaoKenTangYuan","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-kai:var(--font-cn);
+  --font-d:var(--font-cn);
+  --font-num:var(--font-cn);
+  --font:var(--font-cn);
+  --font-sans:var(--font-cn);
+  --font-display:var(--font-cn);
+}
+html,body,button,input,select,textarea{font-family:var(--font-cn)}

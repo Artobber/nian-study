@@ -169,7 +169,7 @@ function generateIndexPage(links) {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@800&display=swap" rel="stylesheet">
     <style>
         :root { --primary: #6366f1; --bg: #f8fafc; --text: #1e293b; }
-        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); padding: 0; margin: 0; }
+        body { font-family:var(--font-cn); background: var(--bg); color: var(--text); padding: 0; margin: 0; }
         .hero { padding: 6rem 0 4rem; text-align: center; background: white; border-bottom: 1px solid #e2e8f0; }
         .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
         .section-title { font-size: 1.5rem; font-weight: 800; margin: 3rem 0 1.5rem; color: #1e293b; }
@@ -180,7 +180,7 @@ function generateIndexPage(links) {
 <body>
     <header class="hero">
         <div class="container">
-            <h1 style="font-size: 3.5rem; font-family: 'Outfit'; font-weight: 800; margin: 0;">规则百科</h1>
+            <h1 style="font-size: 3.5rem; font-family:var(--font-cn); font-weight: 800; margin: 0;">规则百科</h1>
             <p style="font-size: 1.2rem; color: #64748b; margin-top: 1rem;">107 条自然拼读发音规则，零基础全掌握</p>
             <div style="margin-top: 2rem;">
                 <a href="../#/" style="text-decoration:none; font-weight:600; color:var(--primary);">← 返回主程序</a>

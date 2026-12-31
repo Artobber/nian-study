@@ -1,7 +1,7 @@
 /* ============================================================
    自然拼读页皮肤覆盖层 duo-phonics.css
    放在 css/style.css 之后加载，只换外观，不动任何逻辑。
-   主色：英蓝 #1cb0f6
+   主色：英蓝 #4A90D9
    ============================================================ */
 
 @font-face{
@@ -31,37 +31,37 @@
   --font-sans:"Nunito","MaoKenTangYuan","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --font-display:"Nunito","MaoKenTangYuan","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
 
-  --bg-main:#ffffff;
+  --bg-main:#FBF6EC;
   --bg-card:#ffffff;
-  --text-main:#3c3c3c;
-  --text-muted:#6f6f6f;
-  --border-soft:#e5e5e5;
-  --accent:#1cb0f6;
+  --text-main:#4B4453;
+  --text-muted:#7A7085;
+  --border-soft:#EFE4D2;
+  --accent:#4A90D9;
 
-  --shadow-sm:0 2px 0 #e5e5e5;
-  --shadow-md:0 3px 0 #e5e5e5;
-  --shadow-lg:0 6px 0 #e5e5e5;
+  --shadow-sm:0 2px 0 #EFE4D2;
+  --shadow-md:0 3px 0 #EFE4D2;
+  --shadow-lg:0 6px 0 #EFE4D2;
 
   /* 插图（illu.js）用到的调色板，本页不加载 duo-inner.css，这里补齐 */
-  --accent-d:#1899d6;
-  --accent-t:#ddf4ff;
-  --gold:#ffc800;
-  --pink:#ff8fb1;
-  --green:#56c22b;
-  --green-d:#479e20;
-  --green-l:#61cf35;
-  --line:#e5e5e5;
-  --ink:#3c3c3c;
+  --accent-d:#316FB8;
+  --accent-t:#DFECFA;
+  --gold:#F6C945;
+  --pink:#F4A3B4;
+  --green:#5BB36A;
+  --green-d:#3C8F4D;
+  --green-l:#6EC27C;
+  --line:#EFE4D2;
+  --ink:#4B4453;
 }
 
 body{
-  background:#fff;
+  background:#FBF6EC;
   color:var(--text-main);
-  font-family:var(--font-sans);
+  font-family:var(--font-cn);
   -webkit-font-smoothing:antialiased;
 }
 h1,h2,h3,h4{
-  font-family:var(--font-display);
+  font-family:var(--font-cn);
   letter-spacing:.4px;
   color:var(--text-main);
 }
@@ -72,7 +72,7 @@ h1,h2,h3,h4{
 }
 .card h3,.card h4,.category-grid h3{
   color:var(--text-main) !important;
-  font-family:var(--font-display);
+  font-family:var(--font-cn);
 }
 
 /* ---------- 顶栏 ---------- */
@@ -87,7 +87,7 @@ h1,h2,h3,h4{
   display:flex; align-items:center; gap:12px;
 }
 .logo{
-  font-family:var(--font-display);
+  font-family:var(--font-cn);
   font-size:18px; font-weight:900; letter-spacing:.6px;
   color:var(--text-main);
   text-decoration:none;
@@ -103,7 +103,7 @@ h1,h2,h3,h4{
   height:36px; padding:0 15px; border-radius:999px;
   background:#fff; border:2px solid var(--border-soft);
   box-shadow:0 3px 0 var(--border-soft);
-  font-family:var(--font-sans); font-size:13.5px; font-weight:800;
+  font-family:var(--font-cn); font-size:13.5px; font-weight:800;
   color:var(--text-muted); text-decoration:none;
   transition:transform .07s, box-shadow .07s, color .15s, background .15s;
 }
@@ -111,17 +111,17 @@ h1,h2,h3,h4{
 .nav-link:hover{ color:var(--text-main); }
 .nav-link:active{ transform:translateY(3px); box-shadow:0 0 0 var(--border-soft); }
 .nav-link.active{
-  background:var(--accent); border-color:#1899d6; color:#fff;
-  box-shadow:0 3px 0 #1899d6;
+  background:var(--accent); border-color:#316FB8; color:#fff;
+  box-shadow:0 3px 0 #316FB8;
 }
-.nav-link.active:active{ box-shadow:0 0 0 #1899d6; }
+.nav-link.active:active{ box-shadow:0 0 0 #316FB8; }
 
 .nav-back{
   display:inline-flex; align-items:center;
   height:36px; padding:0 15px; border-radius:999px;
   background:#fff; border:2px solid var(--border-soft);
   box-shadow:0 3px 0 var(--border-soft);
-  font-family:"MaoKenTangYuan",sans-serif; font-size:13.5px; letter-spacing:.4px;
+  font-family:var(--font-cn); font-size:13.5px; letter-spacing:.4px;
   color:var(--text-muted); text-decoration:none; white-space:nowrap;
   transition:transform .07s, box-shadow .07s, color .15s;
 }
@@ -133,11 +133,11 @@ h1,h2,h3,h4{
 
 /* ---------- 本地提示条 ---------- */
 #local-audio-note{
-  background:#fff8ec !important;
-  border:2px solid #ffe6bf !important;
+  background:#FEF5E4 !important;
+  border:2px solid #FBE7C8 !important;
   border-radius:14px !important;
-  color:#8a6a3a !important;
-  font-family:var(--font-sans) !important;
+  color:#80603F !important;
+  font-family:var(--font-cn);
   font-size:12.5px !important;
   line-height:1.8 !important;
   padding:12px 16px !important;
@@ -201,7 +201,7 @@ h1,h2,h3,h4{
   padding:12px 24px;
   border-radius:14px;
   border:2px solid transparent;
-  font-family:"MaoKenTangYuan",sans-serif;
+  font-family:var(--font-cn);
   font-size:15.5px; letter-spacing:.6px; font-weight:400;
   background:#fff; color:var(--text-muted);
   border-color:var(--border-soft);
@@ -213,41 +213,41 @@ h1,h2,h3,h4{
 .btn:active{ transform:translateY(3px); box-shadow:0 0 0 var(--border-soft); }
 .btn-primary{
   background:var(--accent);
-  border-color:#1899d6;
+  border-color:#316FB8;
   color:#fff;
-  box-shadow:0 4px 0 #1899d6;
+  box-shadow:0 4px 0 #316FB8;
 }
 .btn-primary:hover{ color:#fff; filter:brightness(1.06); }
-.btn-primary:active{ transform:translateY(4px); box-shadow:0 0 0 #1899d6; }
+.btn-primary:active{ transform:translateY(4px); box-shadow:0 0 0 #316FB8; }
 
 .nav-btn{
   border-radius:14px;
   border:2px solid var(--border-soft);
   box-shadow:0 3px 0 var(--border-soft);
   background:#fff; color:var(--text-main);
-  font-family:var(--font-sans); font-weight:800;
+  font-family:var(--font-cn); font-weight:800;
   padding:11px 20px;
   transition:transform .07s, box-shadow .07s, border-color .15s;
 }
 .nav-btn:hover:not(:disabled){ border-color:var(--accent); }
 .nav-btn:active:not(:disabled){ transform:translateY(3px); box-shadow:0 0 0 var(--border-soft); }
-.nav-btn:disabled{ opacity:.4; box-shadow:0 3px 0 #efefef; background:#fafafa; }
+.nav-btn:disabled{ opacity:.4; box-shadow:0 3px 0 #F3EBDD; background:#FAF5EA; }
 .nav-btn.next{
-  background:var(--accent); border-color:#1899d6; color:#fff;
-  box-shadow:0 3px 0 #1899d6;
+  background:var(--accent); border-color:#316FB8; color:#fff;
+  box-shadow:0 3px 0 #316FB8;
 }
 
 /* ---------- 练习区 ---------- */
 .practice-stage{ margin-top:32px; }
 .practice-header{ margin-bottom:26px; }
 .practice-pattern{
-  font-family:var(--font-display); font-weight:900;
+  font-family:var(--font-cn); font-weight:900;
   color:var(--text-main); letter-spacing:.4px;
 }
-.practice-ipa{ color:var(--accent); font-family:var(--font-sans); }
+.practice-ipa{ color:var(--accent); font-family:var(--font-cn); }
 .practice-note{
   color:var(--text-muted);
-  background:#f7f7f7;
+  background:#F6EEDF;
   border-radius:12px;
   padding:10px 14px;
   font-size:13px;
@@ -255,7 +255,7 @@ h1,h2,h3,h4{
   display:inline-block;
 }
 .practice-progress{
-  font-family:var(--font-sans); font-weight:900;
+  font-family:var(--font-cn); font-weight:900;
   color:var(--text-muted);
 }
 
@@ -269,7 +269,7 @@ h1,h2,h3,h4{
 }
 .word-main,
 .flashcard .word-main{
-  font-family:var(--font-sans);
+  font-family:var(--font-cn);
   font-weight:900;
   color:var(--text-main);
   letter-spacing:.5px;
@@ -281,11 +281,11 @@ h1,h2,h3,h4{
 /* ---------- 音素分解 ---------- */
 .breakdown-display,
 .syllables-display{
-  font-family:var(--font-sans);
+  font-family:var(--font-cn);
   font-weight:900;
 }
 .pattern-box{
-  background:#f7f7f7;
+  background:#F6EEDF;
   border:2px solid var(--border-soft);
   border-radius:16px;
 }
@@ -294,13 +294,13 @@ h1,h2,h3,h4{
   border:2px solid var(--border-soft);
   box-shadow:0 3px 0 var(--border-soft);
   background:#fff;
-  font-family:var(--font-sans); font-weight:900;
+  font-family:var(--font-cn); font-weight:900;
   transition:transform .07s, box-shadow .07s, border-color .15s;
 }
 .pattern-chip:active{ transform:translateY(3px); box-shadow:0 0 0 var(--border-soft); }
 .pattern-chip.active{
   border-color:var(--accent);
-  box-shadow:0 3px 0 #bfe7fb;
+  box-shadow:0 3px 0 #C4DFF5;
 }
 /* 音素彩色保持不变（有区分音素的功能意义） */
 .phoneme{ font-weight:900; }
@@ -316,14 +316,14 @@ h1,h2,h3,h4{
 .sentence-box:active,
 .sentence-box.active{
   border-color:var(--accent);
-  box-shadow:0 3px 0 #bfe7fb;
+  box-shadow:0 3px 0 #C4DFF5;
   transform:none;
 }
 .sentence-en{ color:var(--text-main); font-weight:800; }
 .sentence-cn{ color:var(--text-muted); }
 .play-tag{
   color:var(--accent);
-  font-family:var(--font-sans); font-weight:900;
+  font-family:var(--font-cn); font-weight:900;
 }
 
 /* ---------- 右下角规则百科（本地没有对应页面，隐藏） ---------- */

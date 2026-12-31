@@ -6,6 +6,25 @@
   var UNITS = window.CHAR_UNITS || [];
   var STROKES = window.CHAR_STROKES || {};
   var WORDS = window.CHAR_WORDS || {};
+
+  /* 笔顺库现在有 1000 字、约 2.5MB，不再在首屏加载：
+     第一次进「写一写」或者点开字卡时，才按需把 data/char-strokes.js 拉进来 */
+  var strokesLoading = false, strokesWaiters = [];
+  function finishStrokes() {
+    var ws = strokesWaiters; strokesWaiters = [];
+    for (var i = 0; i < ws.length; i++) { try { ws[i](); } catch (e) { } }
+  }
+  function needStrokes(cb) {
+    if (window.CHAR_STROKES) { STROKES = window.CHAR_STROKES; cb(); return; }
+    strokesWaiters.push(cb);
+    if (strokesLoading) return;
+    strokesLoading = true;
+    var s = document.createElement('script');
+    s.src = 'data/char-strokes.js?v=1231';
+    s.onload = function () { STROKES = window.CHAR_STROKES || {}; strokesLoading = false; finishStrokes(); };
+    s.onerror = function () { strokesLoading = false; finishStrokes(); };
+    document.body.appendChild(s);
+  }
   var ALL = [];
   UNITS.forEach(function (u, ui) {
     u.items.forEach(function (it) {
@@ -20,9 +39,9 @@
   var REVIEW_N = 10;    /* 随机复习每次抽出的字数 */
   var BY_CHAR = {};
   ALL.forEach(function (it) { BY_CHAR[it.c] = it; });
-  var UNIT_COLORS = ['#F0824F', '#5FB878', '#6FA8DC', '#E4685C', '#F4C251',
-    '#9B8BD4', '#4FB3A8', '#E08CB0', '#8CA84E', '#B98A5E',
-    '#E9A23B', '#7A8FD9', '#59B7A6', '#C77FA8', '#8DA33B'];
+  var UNIT_COLORS = ['#E98052', '#5FB878', '#6A9FD6', '#E4685C', '#F6C945',
+    '#9B8BC9', '#DC8AA2', '#D684A2', '#8CA84E', '#B98A5E',
+    '#E9A23B', '#7A8FD9', '#DC8AA2', '#C084A8', '#8DA33B'];
 
   /* 答对时的浮层小提示。自己建元素，不依赖任何外部组件 */
   var __ttEl = null, __ttTimer = null;
@@ -43,7 +62,7 @@
   /* ================= 存储 ================= */
   var KEY = 'nian_hz_v2';
   function defState() {
-    return { v: 1, stars: 0, learned: {}, streak: { last: '', n: 0 }, log: {} };
+    return { v: 1, stars: 0, learned: {}, streak: { last: '', n: 0 }, log: {}, mistakes: {} };
   }
   var S = defState();
   try {
@@ -55,6 +74,7 @@
         S.learned = o.learned || {};
         S.log = o.log || {};
         S.streak = o.streak || { last: '', n: 0 };
+        S.mistakes = o.mistakes || {};
       }
     }
   } catch (e) { }
@@ -139,7 +159,7 @@
   function sfxTap() { tone(680, 0, 0.05, 'sine', 0.05); }
 
   /* ================= 路由 ================= */
-  var SCREENS = ['home', 'learn', 'cards', 'parent'];
+  var SCREENS = ['home', 'learn', 'cards', 'master', 'parent'];
   function show(name) {
     SCREENS.forEach(function (s) {
       var e = $('sc-' + s);
@@ -228,6 +248,51 @@
     save();
   }
 
+  /* ================= 错题本 =================
+     只要在「找一找」或复习的「听音找字」里点错，这个字就记一笔进来。
+     之后同一个字连着答对 2 次，就自动从错题本里毕业。 */
+  function mistakes() { if (!S.mistakes) S.mistakes = {}; return S.mistakes; }
+  function addMistake(it) {
+    if (!it) return;
+    var m = mistakes();
+    var r = m[it.c] || { n: 0, ok: 0, last: 0, unit: it.unitName || '' };
+    r.n = (r.n || 0) + 1;
+    r.ok = 0;
+    r.last = Date.now();
+    m[it.c] = r;
+    save();
+    refreshMistakeBadge();
+  }
+  function clearMistake(it) {
+    if (!it) return;
+    var m = mistakes();
+    var r = m[it.c];
+    if (!r) return;
+    r.ok = (r.ok || 0) + 1;
+    if (r.ok >= 2) delete m[it.c];
+    save();
+    refreshMistakeBadge();
+  }
+  function mistakeList() {
+    var m = S.mistakes || {}, arr = [];
+    Object.keys(m).forEach(function (c) {
+      var it = BY_CHAR[c];
+      if (!it) return;
+      arr.push({ it: it, n: m[c].n || 1, last: m[c].last || 0 });
+    });
+    arr.sort(function (a, b) { return (b.n - a.n) || (b.last - a.last); });
+    return arr;
+  }
+  function refreshMistakeBadge() {
+    var n = mistakeList().length;
+    var a = $('mk-inline');
+    if (a) a.textContent = n ? n + ' 个待巩固' : '暂时没有错字';
+    var b = $('mk-badge');
+    if (b) { b.textContent = n; b.style.display = n ? '' : 'none'; }
+    var c = $('mini-mistake');
+    if (c) c.innerHTML = n + '<small>个</small>';
+  }
+
   /* ================= 首页 ================= */
   var COLORS_BY_UNIT = {};
   UNITS.forEach(function (u, i) { COLORS_BY_UNIT[u.id] = UNIT_COLORS[i % UNIT_COLORS.length]; });
@@ -269,6 +334,7 @@
     $('mini-total').innerHTML = n + '<small>/' + TOTAL + '</small>';
     $('mini-streak').innerHTML = (S.streak.n || 0) + '<small>天</small>';
     $('stars').textContent = S.stars || 0;
+    refreshMistakeBadge();
 
 
     $('ring-num').textContent = n;
@@ -449,8 +515,8 @@
     $('learn-body').innerHTML = h;
 
     setTimeout(function () {
-      initWriter(it);
       initPen();
+      needStrokes(function () { if (document.body.dataset.screen === 'learn') initWriter(it); });
     }, 30);
 
     $('b-again').onclick = function () { sfxTap(); playStrokes(it); };
@@ -471,7 +537,7 @@
     var t = $('hwTarget');
     if (!t) return;
     if (!window.HanziWriter || !STROKES[it.c]) {
-      t.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-family:KaiTi,serif;font-size:150px;color:#EFE3D6">' + esc(it.c) + '</div>';
+      t.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-cn);font-size:150px;color:#EFE4D4">' + esc(it.c) + '</div>';
       return;
     }
     var size = t.clientWidth || 300;
@@ -481,9 +547,9 @@
         height: size,
         padding: 14,
         showOutline: true,
-        strokeColor: '#F0824F',
-        radicalColor: '#F0824F',
-        outlineColor: '#E4D5BE',
+        strokeColor: '#E98052',
+        radicalColor: '#E98052',
+        outlineColor: '#E6D6C0',
         strokeAnimationSpeed: 1.2,
         delayBetweenStrokes: 380,
         charDataLoader: function (ch, onLoad) {
@@ -493,7 +559,7 @@
       });
       writer.animateCharacter();
     } catch (e) {
-      t.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-family:KaiTi,serif;font-size:150px;color:#EFE3D6">' + esc(it.c) + '</div>';
+      t.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-cn);font-size:150px;color:#EFE4D4">' + esc(it.c) + '</div>';
     }
   }
   function playStrokes(it) {
@@ -632,6 +698,7 @@
             btn.classList.add('right');
             sfxRight();
             popTip('听对了！');
+            clearMistake(it);
             setTimeout(function () {
               if (!sess) return;
               sess.step = 'words';
@@ -642,6 +709,7 @@
             sfxWrong();
             speak(it.c);
             sess.curWrong = true;
+            addMistake(it);
             setTimeout(function () { btn.classList.remove('wrong'); }, 620);
           }
         };
@@ -776,6 +844,7 @@
             popTip('认对了！');
             if (sess.type === 'review') markReview(it, true);
             sess.ok++;
+            clearMistake(it);
             if (!sess.curWrong) sess.firstOk = (sess.firstOk || 0) + 1;
             setTimeout(function () { advance(); }, 720);
           } else {
@@ -784,6 +853,7 @@
             speak(it.c);
             if (sess.type === 'review' && S.learned[it.c]) markReview(it, false);
             sess.curWrong = true;
+            addMistake(it);
             setTimeout(function () { btn.classList.remove('wrong'); }, 620);
           }
         };
@@ -853,7 +923,7 @@
     var box = $('confetti');
     if (!box) return;
     box.innerHTML = '';
-    var colors = ['#F0824F', '#F4C251', '#5FB878', '#6FA8DC', '#E4685C', '#9B8BD4'];
+    var colors = ['#E98052', '#F6C945', '#5FB878', '#6A9FD6', '#E4685C', '#9B8BC9'];
     for (var i = 0; i < 64; i++) {
       var p = document.createElement('i');
       p.style.left = (Math.random() * 100) + '%';
@@ -906,6 +976,66 @@
       });
   }
 
+  /* ================= 错题本页 ================= */
+  function openMistakes() {
+    renderMistakes();
+    show('master');
+  }
+  function renderMistakes() {
+    var list = mistakeList();
+    var cnt = $('mk-count');
+    if (cnt) cnt.innerHTML = list.length + '<small> 个</small>';
+    var sub = $('mk-sub');
+    if (sub) sub.textContent = list.length ? '这些字点错了，同一个字连对两次就自动出本' : '';
+
+    var box = $('mk-list');
+    if (box) {
+      box.innerHTML = '';
+      if (!list.length) {
+        box.innerHTML = '<div class="mk-empty">错题本还是空的。<br>在「找一找」和复习的「听音找字」里点错了哪个字，那个字就会自己记到这里来。</div>';
+      } else {
+        list.forEach(function (w) {
+          var it = w.it;
+          var d = document.createElement('div');
+          d.className = 'mk-card';
+          d.innerHTML = '<div class="mk-ch">' + esc(it.c) + '</div>' +
+            '<div class="mk-py">' + esc(it.p) + '</div>' +
+            '<div class="mk-times">错 <b>' + w.n + '</b> 次</div>' +
+            '<div class="mk-unit">' + esc(it.unitName || '') + '</div>';
+          d.onclick = function () { sfxTap(); openSheet(it, !!S.learned[it.c]); };
+          box.appendChild(d);
+        });
+      }
+    }
+
+    var pr = $('btn-practice');
+    if (pr) {
+      pr.textContent = list.length ? '练一练这 ' + Math.min(list.length, REVIEW_N) + ' 个字 →' : '练一练';
+      pr.onclick = function () {
+        if (!list.length) { popTip('错题本里还没有字'); return; }
+        sfxTap();
+        startMistakePractice();
+      };
+    }
+    var cl = $('btn-clear-mk');
+    if (cl) cl.onclick = function () {
+      if (!list.length) { popTip('本来就是空的'); return; }
+      if (!confirm('清空错题本？记下的错字会全部删掉。')) return;
+      S.mistakes = {};
+      save();
+      refreshMistakeBadge();
+      renderMistakes();
+      popTip('清空了');
+    };
+  }
+  function startMistakePractice() {
+    var list = mistakeList().map(function (w) { return w.it; }).slice(0, REVIEW_N);
+    if (!list.length) { popTip('错题本里还没有字'); return; }
+    sess = { type: 'review', form: 'words', queue: list, i: 0, step: 'pick', ok: 0, unitName: '错题本' };
+    show('learn');
+    renderLearn();
+  }
+
   /* ================= 字卡弹层 ================= */
   var sheetWriter = null;
   function openSheet(it, learned) {
@@ -931,20 +1061,22 @@
     speak(it.c + '，' + (it.w || []).join('，'));
 
     setTimeout(function () {
-      var t = $('sheet-hw');
-      if (!t || !window.HanziWriter || !STROKES[it.c]) return;
-      try {
-        sheetWriter = window.HanziWriter.create(t, it.c, {
-          width: 168, height: 168, padding: 8,
-          showOutline: true,
-          strokeColor: '#F0824F',
-          outlineColor: '#E4D5BE',
-          strokeAnimationSpeed: 1.2,
-          delayBetweenStrokes: 340,
-          charDataLoader: function (ch, onLoad) { onLoad(STROKES[ch] || null); }
-        });
-        sheetWriter.animateCharacter();
-      } catch (e) { }
+      needStrokes(function () {
+        var t = $('sheet-hw');
+        if (!t || !window.HanziWriter || !STROKES[it.c]) return;
+        try {
+          sheetWriter = window.HanziWriter.create(t, it.c, {
+            width: 168, height: 168, padding: 8,
+            showOutline: true,
+            strokeColor: '#E98052',
+            outlineColor: '#E6D6C0',
+            strokeAnimationSpeed: 1.2,
+            delayBetweenStrokes: 340,
+            charDataLoader: function (ch, onLoad) { onLoad(STROKES[ch] || null); }
+          });
+          sheetWriter.animateCharacter();
+        } catch (e) { }
+      });
     }, 60);
   }
   function closeSheet() {
@@ -1067,6 +1199,7 @@
           sfxTap();
           if (go === 'review') { if (dueList().length || learnedCount()) startReview(); else startToday(); }
           else if (go === 'cards') openCards();
+          else if (go === 'mistake') openMistakes();
           else { renderParent(); show('parent'); }
         };
       })(minis[i].getAttribute('data-go'));
@@ -1084,6 +1217,8 @@
       };
     }
     $('sheet-close').onclick = closeSheet;
+    var mkCard = $('card-mistakes');
+    if (mkCard) mkCard.onclick = function () { sfxTap(); openMistakes(); };
     $('mask').onclick = function (e) { if (e.target === $('mask')) closeSheet(); };
     $('btn-export').onclick = exportData;
     $('btn-import').onclick = importData;

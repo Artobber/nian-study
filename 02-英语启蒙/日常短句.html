@@ -9,7 +9,7 @@
 <style>
   .tipbar{
     margin-top:14px; padding:12px 15px; border-radius:var(--r-sm);
-    background:#fff8ec; color:#8a6a3a; font-size:13px; line-height:1.7; display:none;
+    background:#FEF5E4; color:#80603F; font-size:13px; line-height:1.7; display:none;
   }
   .panel{
     margin-top:14px; background:#fff;
@@ -27,23 +27,23 @@
   .sc-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:10px; }
   .sc{
     background:#fff; border:2px solid var(--line); border-radius:var(--r-md);
-    padding:13px 15px; text-align:left; cursor:pointer; font-family:inherit;
+    padding:13px 15px; text-align:left; cursor:pointer; font-family:var(--font-cn);
     min-height:78px; display:flex; flex-direction:column; justify-content:center;
     box-shadow:0 3px 0 var(--line);
     transition:transform .07s, box-shadow .07s, border-color .15s, background .15s;
   }
   .sc:hover{ border-color:var(--line2); }
   .sc:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line); }
-  .sc.on{ border-color:var(--gold); background:#fffbe9; box-shadow:0 3px 0 #f0dfa8; }
+  .sc.on{ border-color:var(--gold); background:#FEF7DE; box-shadow:0 3px 0 #F3E3B5; }
   .sc .en{
-    font-family:"Nunito",sans-serif; font-size:18px; font-weight:900;
+    font-family:var(--font-cn); font-size:18px; font-weight:900;
     color:var(--ink); letter-spacing:.2px;
   }
   .sc .zh{ font-size:12.5px; color:var(--ink3); margin-top:5px; }
 
   .read{ display:flex; flex-direction:column; align-items:center; text-align:center; }
   .rbig{
-    font-family:"Nunito",sans-serif; font-size:clamp(26px,6vw,40px); font-weight:900;
+    font-family:var(--font-cn); font-size:clamp(26px,6vw,40px); font-weight:900;
     color:var(--ink); line-height:1.35; letter-spacing:.2px;
   }
   .rzh{ font-family:var(--font-cn); font-size:17px; color:var(--ink2); margin-top:14px; letter-spacing:.5px; }
@@ -61,11 +61,11 @@
   .nav{
     width:54px; height:54px; border-radius:50%; border:0; cursor:pointer;
     background:#fff; color:var(--accent-d); font-size:26px; line-height:1;
-    font-family:inherit; box-shadow:0 3px 0 var(--line), inset 0 0 0 2px var(--line);
+    font-family:var(--font-cn); box-shadow:0 3px 0 var(--line), inset 0 0 0 2px var(--line);
     transition:transform .07s, box-shadow .07s;
   }
   .nav:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line), inset 0 0 0 2px var(--line); }
-  .cnt{ font-family:"Nunito",sans-serif; font-size:14px; font-weight:800; color:var(--ink3); min-width:64px; }
+  .cnt{ font-family:var(--font-cn); font-size:14px; font-weight:800; color:var(--ink3); min-width:64px; }
 
   @media (max-width:520px){
     .sc-grid{ grid-template-columns:1fr 1fr; }
@@ -79,6 +79,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="年年学习角">
 <script src="../assets/pwa.js" defer></script>
+<link rel="stylesheet" href="../assets/typo.css?v=1231">
+  <link rel="stylesheet" href="../assets/pastelki.css?v=20261231">
 </head>
 <body class="t-en">
 
@@ -109,7 +111,7 @@
   <div class="tipbar" id="tipbar"></div>
 
   <div class="art-row" style="margin:16px 0 4px">
-    <span class="art-obj md art-float" data-illu="obj-bubble"></span>
+    <span class="art-obj md art-float" data-illu="obj-note"></span>
     <span class="art-obj md art-float d1" data-illu="obj-books"></span>
     <span class="art-obj md art-float d2" data-illu="obj-leaf"></span>
     <span class="art-obj md art-float d3" data-illu="obj-spark"></span>

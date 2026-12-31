@@ -39,7 +39,7 @@
             color: #d4d4d4;
             padding: 20px;
             border-radius: 20px;
-            font-family: 'Consolas', 'Monaco', monospace;
+            font-family:var(--font-cn);
             height: 600px;
             overflow-y: auto;
             font-size: 0.85rem;
@@ -158,6 +158,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="年年学习角">
 <script src="../../assets/pwa.js" defer></script>
+<link rel="stylesheet" href="../../assets/typo.css?v=1231">
 </head>
 
 <body>
@@ -217,7 +218,7 @@
                         </summary>
                         <div style="margin-top: 10px;">
                             <textarea id="custom-prompt" rows="4" placeholder="例如：生成更简单的单词 / 优先选择动物类词汇 / 避免复杂拼写"
-                                style="width: 100%; padding: 10px; border: 1px solid var(--border-soft); border-radius: 8px; font-size: 0.85rem; resize: vertical; font-family: inherit;"></textarea>
+                                style="width: 100%; padding: 10px; border: 1px solid var(--border-soft); border-radius: 8px; font-size: 0.85rem; resize: vertical; font-family:var(--font-cn);"></textarea>
                             <div style="display: flex; justify-content: space-between; margin-top: 8px;">
                                 <button type="button" onclick="clearCustomPrompt()"
                                     style="background: none; border: none; font-size: 0.75rem; color: var(--text-muted); cursor: pointer;">清空</button>

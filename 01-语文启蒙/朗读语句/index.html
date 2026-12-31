@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>朗读语句 · 汉字启蒙</title>
+<link rel="stylesheet" href="../../assets/duo-inner.css?v=1231">
+<link rel="stylesheet" href="../../assets/duo-art.css?v=1231">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="年年学习角">
+<script src="../../assets/pwa.js?v=1231" defer></script>
+<style>
+.rs-tip{
+  background:#FEF5E4;border:2px dashed #EAD7BE;border-radius:16px;
+  padding:14px 18px;font-size:13.5px;line-height:1.8;color:#80603F;margin-bottom:18px;
+}
+.rs-list{display:flex;flex-direction:column;gap:14px}
+.rs-card{
+  background:#fff;border:2px solid var(--line);border-radius:18px;
+  box-shadow:0 3px 0 var(--line);padding:16px 18px;
+}
+.rs-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rs-no{
+  width:28px;height:28px;border-radius:50%;flex:0 0 auto;
+  background:#FBE7D4;color:#BF6B2C;font-size:14px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.rs-len{font-size:12px;color:var(--muted)}
+.rs-unk{font-size:12px;color:#BF6B2C;margin-left:auto}
+.rs-text{
+  font-family:var(--font-cn);font-size:27px;line-height:1.95;color:var(--ink);
+  letter-spacing:.04em;word-break:break-all;
+}
+.rs-text .ch{
+  display:inline-block;border-radius:6px;padding:0 1px;
+  transition:background .12s,color .12s;
+}
+.rs-text .ch.un{border-bottom:2px dotted #E9AE72}
+.rs-text .ch.on{background:#FCE3C4;color:#A64C13}
+.rs-text .pu{color:#A89C8C}
+.rs-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.rs-acts .btn{height:44px;padding:0 18px;font-size:14.5px}
+.rs-acts .btn.on{background:var(--primary);border-color:var(--primary-d);color:#fff;box-shadow:0 3px 0 var(--primary-d)}
+</style>
+<link rel="stylesheet" href="../../assets/typo.css?v=1231">
+  <link rel="stylesheet" href="../../assets/pastelki.css?v=20261231">
+</head>
+<body class="t-cn">
+
+<div class="di-bar">
+  <div class="di-bar-in">
+    <a class="di-back" href="../index.html">← 汉字启蒙</a>
+    <div class="di-brand">
+      <span class="di-brand-mark">📖</span>
+      <div class="di-title">朗读语句<small>10 句 · 只用学过的字</small></div>
+    </div>
+    <span class="di-pill gold"><span class="s-ico">⭐</span><span id="rs-learned">0</span></span>
+  </div>
+</div>
+
+<div class="app">
+  <div class="sec-title" style="margin-top:4px"><h2>一句一句读</h2><span>先听一遍，再跟着一个字一个字读</span></div>
+  <div class="rs-tip">
+    这 10 句都是从 1050 个字库里挑出来写的，没有超纲字。<b>带橙色虚线的字还没学过</b>，可以先跳过，不影响读整句。<br>
+    点「一字一字读」，字会一个接一个亮起来，孩子跟着读一遍就好。
+  </div>
+  <div class="rs-list" id="rs-list"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 10 个句子：每句 20 字以上，全部只用字库里的字 */
+  var SENTENCES = [
+    '早上我和妈妈一起去公园散步，看见树上有小鸟在唱歌。',
+    '弟弟把红色的皮球踢到草地上，我跑过去把它捡起来。',
+    '天黑了月亮升起来，星星一闪一闪，好像在眨眼睛。',
+    '冬天到了，雪花从天上飘下来，我们在院子里堆了一个雪人。',
+    '妈妈在厨房里煮了一锅热汤，香味飘满了整个屋子。',
+    '我喜欢用彩笔画画，画了大树小河和一群快乐的小鸟。',
+    '小狗摇着尾巴跑到门口，等我把手洗干净再一起玩。',
+    '春天来了，草地上开满五颜六色的小花，蝴蝶飞来飞去。',
+    '老师说做事情要认真，写字要一笔一笔慢慢写。',
+    '晚上睡觉前，我把书本收进书包，明天还要早早起床去上学。'
+  ];
+
+  /* 学习进度：和认字页共用同一个 localStorage 记录 */
+  var learned = {};
+  try {
+    var raw = localStorage.getItem('nian_hz_v2');
+    if (raw) { var o = JSON.parse(raw); learned = (o && o.learned) || {}; }
+  } catch (e) { }
+
+  var zhVoice = null;
+  function pickVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    var vs = [];
+    try { vs = speechSynthesis.getVoices() || []; } catch (e) { return null; }
+    var prefer = ['Huihui', 'Yaoyao', 'Xiaoxiao', 'Kangkang', 'Tingting', 'Meijia', 'Xiaoyi', 'Yunxi'];
+    for (var i = 0; i < prefer.length; i++) {
+      for (var j = 0; j < vs.length; j++) {
+        if (vs[j].name && vs[j].name.indexOf(prefer[i]) >= 0) return vs[j];
+      }
+    }
+    for (var k = 0; k < vs.length; k++) { if (/^zh/i.test(vs[k].lang || '')) return vs[k]; }
+    return null;
+  }
+  if ('speechSynthesis' in window) {
+    zhVoice = pickVoice();
+    try { speechSynthesis.onvoiceschanged = function () { zhVoice = pickVoice(); }; } catch (e) { }
+  }
+  function utter(text, rate) {
+    var u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'zh-CN';
+    u.rate = rate || 0.8;
+    u.pitch = 1.04;
+    var v = zhVoice || pickVoice();
+    if (v) { zhVoice = v; u.voice = v; }
+    return u;
+  }
+  function say(text) {
+    if (!('speechSynthesis' in window) || !text) return;
+    try { speechSynthesis.cancel(); speechSynthesis.speak(utter(text, 0.8)); } catch (e) { }
+  }
+
+  var isCn = function (c) { return /[\u4e00-\u9fa5]/.test(c); };
+
+  var list = document.getElementById('rs-list');
+  SENTENCES.forEach(function (s, idx) {
+    var chars = Array.from(s);
+    var unknown = 0;
+    var card = document.createElement('div');
+    card.className = 'rs-card';
+
+    var head = document.createElement('div');
+    head.className = 'rs-head';
+    head.innerHTML = '<div class="rs-no">' + (idx + 1) + '</div>' +
+      '<div class="rs-len">' + chars.length + ' 个字符</div><div class="rs-unk" id="unk' + idx + '"></div>';
+    card.appendChild(head);
+
+    var text = document.createElement('div');
+    text.className = 'rs-text';
+    var spans = [];
+    chars.forEach(function (c) {
+      if (!isCn(c)) {
+        var pu = document.createElement('span');
+        pu.className = 'pu';
+        pu.textContent = c;
+        text.appendChild(pu);
+        spans.push(null);
+        return;
+      }
+      var sp = document.createElement('span');
+      sp.className = 'ch' + (learned[c] ? '' : ' un');
+      sp.textContent = c;
+      if (!learned[c]) unknown++;
+      text.appendChild(sp);
+      spans.push(sp);
+    });
+    card.appendChild(text);
+
+    var unkEl = head.querySelector('.rs-unk');
+    unkEl.textContent = unknown ? '生字 ' + unknown + ' 个' : '全部认识';
+
+    var acts = document.createElement('div');
+    acts.className = 'rs-acts';
+    var bWhole = document.createElement('button');
+    bWhole.className = 'btn';
+    bWhole.textContent = '🔊 听一遍';
+    var bEach = document.createElement('button');
+    bEach.className = 'btn ghost';
+    bEach.textContent = '👆 一字一字读';
+    acts.appendChild(bWhole); acts.appendChild(bEach);
+    card.appendChild(acts);
+
+    var playing = false;
+    function clearHL() { spans.forEach(function (sp) { if (sp) sp.classList.remove('on'); }); bWhole.classList.remove('on'); bEach.classList.remove('on'); }
+
+    bWhole.onclick = function () {
+      if (!('speechSynthesis' in window)) return;
+      playing = false;
+      clearHL();
+      try { speechSynthesis.cancel(); } catch (e) { }
+      bWhole.classList.add('on');
+      var u = utter(s, 0.78);
+      u.onend = function () { bWhole.classList.remove('on'); };
+      u.onerror = function () { bWhole.classList.remove('on'); };
+      try { speechSynthesis.speak(u); } catch (e) { }
+    };
+
+    bEach.onclick = function () {
+      if (!('speechSynthesis' in window)) return;
+      try { speechSynthesis.cancel(); } catch (e) { }
+      clearHL();
+      playing = true;
+      bEach.classList.add('on');
+      chars.forEach(function (c, i) {
+        if (!isCn(c)) return;
+        var u = utter(c, 0.62);
+        u.onstart = function () {
+          if (!playing) return;
+          spans.forEach(function (sp) { if (sp) sp.classList.remove('on'); });
+          if (spans[i]) spans[i].classList.add('on');
+        };
+        u.onend = function () {
+          if (i === chars.length - 1 || (i === chars.length - 2 && !isCn(chars[chars.length - 1]))) {
+            playing = false;
+            bEach.classList.remove('on');
+            if (spans[i]) spans[i].classList.remove('on');
+          }
+        };
+        u.onerror = function () { playing = false; bEach.classList.remove('on'); };
+        try { speechSynthesis.speak(u); } catch (e) { }
+      });
+    };
+
+    list.appendChild(card);
+  });
+
+  var n = Object.keys(learned).length;
+  document.getElementById('rs-learned').textContent = n;
+})();
+</script>
+</body>
+</html>

@@ -27,12 +27,12 @@
   .ring::after{ content:""; position:absolute; inset:9px; background:#fff; border-radius:50%; }
   .ring span{
     position:relative; z-index:2;
-    font-family:"Nunito",sans-serif; font-weight:900; font-size:17px;
+    font-family:var(--font-cn); font-weight:900; font-size:17px;
     color:var(--accent-d); font-variant-numeric:tabular-nums;
   }
   .sumText{ flex:1 1 220px; font-size:13.5px; line-height:1.95; color:var(--ink2); }
   .sumText b{
-    font-family:"Nunito",var(--font-cn); font-weight:900; font-size:16px;
+    font-family:var(--font-cn); font-weight:900; font-size:16px;
     color:var(--accent-d);
   }
 
@@ -49,7 +49,7 @@
     transition:transform .1s, box-shadow .1s, border-color .18s, background .18s;
   }
   .task:hover{ transform:translateY(-2px); box-shadow:0 5px 0 var(--line); }
-  .task.done{ border-color:var(--accent); background:var(--accent-t); box-shadow:0 3px 0 #ffc9c9; }
+  .task.done{ border-color:var(--accent); background:var(--accent-t); box-shadow:0 3px 0 #F7C3BD; }
   .task .top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
   .task .nm{
     font-family:var(--font-cn); font-size:16px; letter-spacing:.4px; line-height:1.45;
@@ -60,7 +60,7 @@
     flex:0 0 auto; display:inline-flex; align-items:center; gap:4px;
     height:24px; padding:0 9px; border-radius:var(--r-pill);
     background:var(--bg2); color:var(--ink2);
-    font-family:"Nunito",var(--font-cn); font-weight:900; font-size:12px;
+    font-family:var(--font-cn); font-weight:900; font-size:12px;
     white-space:nowrap;
   }
   .task.done .dur{ background:#fff; color:var(--accent-d); }
@@ -76,9 +76,9 @@
   .task .go:active{ transform:translateY(3px); box-shadow:0 0 0 var(--accent-d); }
   .task.done .go{
     background:#fff; color:var(--accent-d);
-    border:2px solid var(--accent); box-shadow:0 3px 0 #ffc9c9; padding:9px;
+    border:2px solid var(--accent); box-shadow:0 3px 0 #F7C3BD; padding:9px;
   }
-  .task.done .go:active{ transform:translateY(3px); box-shadow:0 0 0 #ffc9c9; }
+  .task.done .go:active{ transform:translateY(3px); box-shadow:0 0 0 #F7C3BD; }
 
   /* ---------- 计时浮层 ---------- */
   .overlay{
@@ -117,7 +117,7 @@
     margin-top:8px; font-size:12.5px; color:var(--ink2); line-height:1.85;
   }
   .clock{
-    font-family:"Nunito",sans-serif; font-weight:900;
+    font-family:var(--font-cn); font-weight:900;
     font-size:72px; line-height:1.1; letter-spacing:1px;
     font-variant-numeric:tabular-nums; color:var(--ink);
     margin:14px 0 2px;
@@ -161,6 +161,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="年年学习角">
 <script src="../assets/pwa.js" defer></script>
+<link rel="stylesheet" href="../assets/typo.css?v=1231">
+  <link rel="stylesheet" href="../assets/pastelki.css?v=20261231">
 </head>
 <body class="t-sport">
 

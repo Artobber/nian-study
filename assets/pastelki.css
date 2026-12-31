@@ -1,0 +1,391 @@
+/* ============================================================
+   年年的学习角 · Pastelki 马卡龙主题层 pastelki.css（2026-12-31）
+   风格参考 pastelki.club：奶油米白底 + 糖果马卡龙色块 +
+   深梅色 #4B4453 粗描边圆头插画 + 大圆角药丸元素。
+   本文件在所有页面样式之后加载，只做「统一气质」的覆盖，
+   不改任何布局结构和脚本逻辑。
+   ============================================================ */
+
+:root{
+  --pk-cream:#FBF6EC;
+  --pk-cream-2:#F5EDDD;
+  --pk-paper:#FFFFFF;
+  --pk-ink:#4B4453;
+  --pk-ink-2:#7A7085;
+  --pk-ink-3:#A69CAE;
+  --pk-line:#EFE4D2;
+  --pk-line-2:#E0D2B9;
+  --pk-shadow:#E8DBC3;
+
+  --pk-yellow:#F6C945;  --pk-yellow-d:#D9A521;  --pk-yellow-t:#FDF3D0;  --pk-yellow-ink:#6E5410;
+  --pk-coral:#E5534B;   --pk-coral-d:#C43C35;   --pk-coral-t:#FBE3DF;
+  --pk-orange:#F28C38;  --pk-orange-d:#C9661A;  --pk-orange-t:#FDE7D3;
+  --pk-green:#5BB36A;   --pk-green-d:#3C8F4D;   --pk-green-t:#DDF0DF;
+  --pk-blue:#4A90D9;    --pk-blue-d:#316FB8;    --pk-blue-t:#DFECFA;
+  --pk-purple:#9B6BC9;  --pk-purple-d:#7A4CAE;  --pk-purple-t:#EFE4FA;
+  --pk-pink:#F4A3B4;    --pk-pink-d:#C9607F;    --pk-pink-t:#FBE4EB;
+
+  --pk-pastel-band:linear-gradient(100deg,#FBDDE3 0%,#FCEFC8 38%,#DEF0E0 72%,#E8DEF8 100%);
+}
+
+/* ---------- 0. 基础：奶油米白底 + 深梅色文字 ---------- */
+html{ background:var(--pk-cream); }
+body{
+  background-color:var(--pk-cream) !important;
+  color:var(--pk-ink);
+}
+::selection{ background:var(--pk-yellow); color:var(--pk-ink); }
+
+/* ---------- 1. Pastelki 插画（img）与「主图 + 小配角」组合 ---------- */
+[data-illu] > img.pk-svg{
+  width:100%; height:100%; display:block; object-fit:contain;
+  pointer-events:none; -webkit-user-drag:none;
+}
+.art-obj > img.pk-svg,
+.art-scene-art > img.pk-svg,
+.art-illus-art > img.pk-svg,
+.art-badge-art > img.pk-svg,
+.art-strip-art > img.pk-svg,
+.art-portrait > img.pk-svg,
+.art-deco > img.pk-svg,
+.art-say-art > img.pk-svg,
+.sheet-scene > img.pk-svg,
+.di-hero-art > img.pk-svg,
+.hero-art > img.pk-svg,
+.hx-cluster-main > img.pk-svg,
+.hx-float > img.pk-svg,
+.mi-illu > img.pk-svg,
+.hx-card-art-illu > img.pk-svg,
+.hx-bonus-art > img.pk-svg,
+.hx-end-art > img.pk-svg{
+  width:100%; height:100%; display:block; object-fit:contain; overflow:visible;
+}
+.pk-scene{
+  display:flex; align-items:center; justify-content:center;
+  width:100%; height:100%; overflow:visible;
+}
+.pk-scene > img{
+  display:block; height:84%; width:auto; max-width:54%;
+  object-fit:contain; flex:0 0 auto;
+}
+.pk-scene > img.pk-s2{
+  height:48%; max-width:40%; align-self:flex-end;
+  margin-left:-3%; margin-bottom:5%;
+}
+
+/* ---------- 2. 星星图标：阳光黄 + 梅色描边 ---------- */
+[data-illu="star"]{ color:var(--pk-yellow); }
+.di-bar .di-pill .s-ico,
+.di-bar .di-pill.gold .s-ico{ color:var(--pk-yellow); }
+.di-done-stars .s{ color:#E4D8C4; }
+.di-done-stars .s.lit{ color:var(--pk-yellow); }
+.stat svg, .hx-goal-pill.star svg, .hx-trophy svg, .hx-kv-row svg{ color:var(--pk-yellow); }
+.cel-stars .s{ color:#E9DCC7; }
+.cel-stars .s.lit{ color:var(--pk-yellow); }
+
+/* ============================================================
+   3. 首页（index.html）
+   ============================================================ */
+
+/* ---- 顶栏：奶油半透明 + 更圆润 ---- */
+.topbar{
+  background:rgba(251,246,236,.92);
+  -webkit-backdrop-filter:saturate(1.4) blur(10px);
+  backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:2px solid var(--pk-line);
+}
+.brand-mark{
+  width:34px; height:34px; border-radius:12px;
+  background:var(--pk-yellow);
+  border:2px solid var(--pk-ink);
+  box-shadow:0 3px 0 var(--pk-yellow-d);
+  padding:2px; overflow:hidden;
+}
+.brand-mark img{ width:100%; height:100%; object-fit:contain; display:block; }
+.brand-name{ letter-spacing:1px; }
+.stat{
+  background:#fff; color:var(--pk-ink);
+  border:2px solid var(--pk-ink);
+  box-shadow:0 2px 0 rgba(75,68,83,.22);
+  padding:4px 12px 4px 8px;
+}
+.stat small{ opacity:.7; }
+.icon-btn{
+  width:38px; height:38px; border-radius:12px;
+  background:#fff; color:var(--pk-ink);
+  border:2px solid var(--pk-ink);
+  box-shadow:0 2px 0 rgba(75,68,83,.22);
+}
+.icon-btn:active{ transform:translateY(2px); box-shadow:none; }
+
+/* ---- Hero ---- */
+.hx-chip{
+  background:#fff; border:2px solid var(--pk-line-2);
+  color:var(--pk-ink-2);
+}
+.hx-chip-dot{
+  background:var(--pk-orange);
+  border:2px solid var(--pk-ink);
+  box-shadow:none;
+}
+.hx-chip b{ color:var(--pk-orange-d); }
+.hx-hero h1 em{ color:#CE4C44; }
+.hx-btn{
+  color:var(--pk-ink);
+  background:var(--pk-yellow);
+  box-shadow:0 4px 0 var(--pk-yellow-d);
+  font-weight:700;
+}
+.hx-btn:active{ box-shadow:0 0 0 var(--pk-yellow-d); }
+.hx-btn.ghost{
+  background:#fff; color:var(--pk-ink);
+  border:2px solid var(--pk-ink);
+  box-shadow:0 4px 0 rgba(75,68,83,.2);
+}
+.hx-btn.ghost:active{ box-shadow:0 0 0 rgba(75,68,83,.2); }
+@media (hover:hover){
+  .hx-btn.ghost:hover{ background:var(--pk-yellow-t); color:var(--pk-ink); }
+}
+
+/* 插画簇：给猫头鹰垫一块柔和的奶油黄圆垫 */
+.hx-cluster::before{
+  content:""; position:absolute; z-index:0;
+  left:50%; bottom:2px; transform:translateX(-50%);
+  width:172px; height:132px; border-radius:50%;
+  background:radial-gradient(ellipse at 50% 45%, #FCE9B8 0%, #FDF3D3 58%, rgba(253,243,211,0) 72%);
+}
+.hx-cluster-main{
+  filter:drop-shadow(0 8px 0 rgba(75,68,83,.10));
+}
+.hx-float > img.pk-svg{
+  filter:drop-shadow(0 4px 0 rgba(75,68,83,.12));
+}
+
+/* ---- 进度色带：马卡龙渐变 + 墨色描边 ---- */
+.hx-band{
+  background:var(--pk-pastel-band);
+  box-shadow:inset 0 0 0 2.5px var(--pk-ink), 0 5px 0 rgba(75,68,83,.14);
+}
+.hx-goal{
+  border:2.5px solid var(--pk-ink);
+  box-shadow:0 4px 0 rgba(75,68,83,.18);
+}
+.hx-ring{
+  background:conic-gradient(var(--pk-yellow) calc(var(--hxp,0) * 1%), #F1E6D0 0);
+  box-shadow:inset 0 0 0 2px var(--pk-ink);
+}
+.hx-ring::after{ background:#fff; }
+.hx-ring-in b{ color:var(--pk-ink); }
+.hx-goal-bar{ background:#F1E6D0; }
+.hx-goal-bar i{ background:var(--pk-yellow); box-shadow:inset 0 0 0 2px rgba(75,68,83,.14); }
+.hx-goal-foot span:last-child{ color:var(--pk-blue-d); }
+.hx-goal-pill{ background:var(--pk-cream-2); color:var(--pk-ink-2); }
+.hx-goal-pill.star{ background:var(--pk-yellow-t); color:var(--pk-yellow-ink); }
+.hx-goal-pill.star svg{ color:var(--pk-yellow); }
+
+/* ---- 区块标题 ---- */
+.hx-sec-ico{
+  background:var(--pk-yellow); color:var(--pk-ink);
+  border:2px solid var(--pk-ink); box-shadow:0 3px 0 var(--pk-yellow-d);
+  border-radius:12px;
+}
+.hx-sec-ico.violet{
+  background:#C7A9E8; color:var(--pk-ink);
+  border-color:var(--pk-ink); box-shadow:0 3px 0 #A583D3;
+}
+.hx-sec-count{ color:var(--pk-yellow-ink); border:2px solid var(--pk-line); box-shadow:none; }
+.hx-trophy{ background:#fff; border:2px solid var(--pk-line-2); color:var(--pk-ink-2); }
+.hx-trophy.on{
+  background:var(--pk-yellow); color:var(--pk-ink);
+  border-color:var(--pk-ink); box-shadow:0 2px 0 var(--pk-yellow-d);
+  box-sizing:border-box;
+}
+.hx-trophy.on svg{ color:var(--pk-yellow); }
+
+/* ---- 今日五关卡片 ---- */
+.mi{
+  border:2.5px solid var(--pk-ink);
+  box-shadow:0 4px 0 rgba(75,68,83,.2);
+  border-radius:22px;
+  overflow:hidden;
+}
+.mi-illu{
+  width:72px; height:72px; padding:6px; border-radius:20px;
+  background:var(--pk-yellow-t);
+  box-sizing:border-box;
+}
+.mi.n-cn .mi-illu{ background:var(--pk-coral-t); }
+.mi.n-math .mi-illu{ background:var(--pk-purple-t); }
+.mi.n-en .mi-illu{ background:var(--pk-blue-t); }
+.mi.n-music .mi-illu{ background:var(--pk-orange-t); }
+.mi.n-sport .mi-illu{ background:var(--pk-green-t); }
+.mi-name{ margin-top:7px; }
+.mi-meta{ color:var(--pk-ink-2); }
+.mi-tag{
+  background:var(--pk-yellow); color:var(--pk-ink);
+  border:2px solid var(--pk-ink); box-shadow:0 2px 0 var(--pk-yellow-d);
+}
+.mi-tag svg{ color:var(--pk-ink); }
+.mi[data-state="todo"] .mi-illu{ opacity:1; filter:none; }
+.mi[data-state="todo"] .mi-name{ color:var(--pk-ink-2); }
+.mi[data-state="now"]{
+  border-color:var(--pk-ink);
+  box-shadow:0 4px 0 var(--pk-yellow-d);
+  animation:hxBreathePk 2.4s ease-in-out infinite;
+}
+@keyframes hxBreathePk{
+  0%,100%{ box-shadow:0 4px 0 var(--pk-yellow-d), 0 0 0 0 rgba(246,201,69,.55); }
+  62%{ box-shadow:0 4px 0 var(--pk-yellow-d), 0 0 0 12px rgba(246,201,69,0); }
+}
+.mi[data-state="now"]:active{ box-shadow:0 1px 0 var(--pk-yellow-d); }
+@media (hover:hover){
+  .mi:hover{ box-shadow:0 7px 0 rgba(75,68,83,.2); }
+  .mi[data-state="now"]:hover{ box-shadow:0 7px 0 var(--pk-yellow-d); }
+}
+.mi[data-state="done"]{
+  background:var(--pk-green-t); border-color:var(--pk-green-d);
+  box-shadow:0 4px 0 #A9D4B0;
+}
+.mi[data-state="done"] .mi-name{ color:#2F6B3C; }
+.mi[data-state="done"] .mi-meta{ color:#4E7F58; }
+.mi[data-state="done"] .mi-illu{ background:#fff; }
+.mi-check{ border-color:var(--pk-green-d); color:var(--pk-green-d); box-shadow:0 2px 0 rgba(60,143,77,.25); }
+
+/* ---- 随时练卡片 ---- */
+.hx-card{
+  border:2.5px solid var(--pk-ink);
+  border-radius:22px;
+  box-shadow:0 4px 0 rgba(75,68,83,.2);
+}
+.hx-card-art{ background:var(--pk-cream-2); }
+.hx-card.n-cn .hx-card-art{ background:var(--pk-coral-t); }
+.hx-card.n-math .hx-card-art{ background:var(--pk-purple-t); }
+.hx-card.n-en .hx-card-art{ background:var(--pk-blue-t); }
+.hx-card.n-music .hx-card-art{ background:var(--pk-orange-t); }
+.hx-card.n-sport .hx-card-art{ background:var(--pk-green-t); }
+.hx-card-flag{ color:var(--pk-yellow-ink); background:var(--pk-yellow-t); }
+.hx-card-go{ color:var(--pk-ink); background:var(--pk-yellow); box-shadow:0 3px 0 var(--pk-yellow-d); border-radius:999px; padding:5px 13px; }
+.hx-card-go svg{ color:var(--pk-ink); }
+.hx-card.done .hx-card-go{ background:var(--pk-line); color:var(--pk-ink-3); box-shadow:0 3px 0 #E0D2B9; }
+@media (hover:hover){
+  .hx-card:hover{ box-shadow:0 7px 0 rgba(75,68,83,.2); }
+}
+.hx-card:active{ box-shadow:0 1px 0 rgba(75,68,83,.2); }
+
+/* 小宝箱奖励卡 */
+.hx-bonus{
+  background:var(--pk-yellow-t); border:2.5px solid var(--pk-ink);
+  border-radius:22px; box-shadow:0 4px 0 rgba(75,68,83,.2);
+}
+.hx-bonus-txt b{ color:var(--pk-yellow-ink); }
+.hx-bonus-txt span{ color:#7A6142; }
+.hx-bonus.on{ background:#fff; border-color:var(--pk-ink); box-shadow:0 4px 0 var(--pk-yellow-d); }
+.hx-bonus.on .hx-bonus-txt b{ color:var(--pk-yellow-ink); }
+.hx-bonus.on .hx-bonus-txt span{ color:var(--pk-ink-2); }
+@media (hover:hover){
+  .hx-bonus:hover{ box-shadow:0 7px 0 rgba(75,68,83,.2); }
+  .hx-bonus.on:hover{ box-shadow:0 7px 0 var(--pk-yellow-d); }
+}
+
+/* ---- 右侧三块面板 ---- */
+.hx-panel{
+  background:#fff; border:2px solid var(--pk-line);
+  box-shadow:0 4px 0 var(--pk-line); border-radius:20px;
+}
+.hx-panel-head h3 svg{ color:var(--pk-yellow); }
+.hx-kv-row{ background:var(--pk-cream-2); }
+.hx-kv-row svg{ color:var(--pk-yellow); }
+.hx-wd-dot{ background:var(--pk-cream-2); color:var(--pk-ink-2); }
+.hx-wd.on .hx-wd-dot{
+  background:var(--pk-yellow); color:var(--pk-ink);
+  box-shadow:0 2px 0 var(--pk-yellow-d), inset 0 0 0 2px rgba(75,68,83,.18);
+}
+.hx-wd.today .hx-wd-dot{ background:var(--pk-yellow-t); color:var(--pk-yellow-ink); }
+.hx-wd.today .hx-wd-lbl{ color:var(--pk-yellow-ink); }
+.hx-wd.today.on .hx-wd-dot{
+  background:var(--pk-yellow); color:var(--pk-ink);
+  box-shadow:0 2px 0 var(--pk-yellow-d), inset 0 0 0 2px rgba(255,255,255,.6);
+}
+/* 横屏：右栏整块底板改成马卡龙渐变 + 墨色描边（和顶部色带同一套） */
+@media (min-width:1000px){
+  .hx-rail{
+    background:var(--pk-pastel-band);
+    box-shadow:inset 0 0 0 2.5px var(--pk-ink), 0 5px 0 rgba(75,68,83,.14);
+    border-radius:26px;
+  }
+  .hx-rail > .hx-panel{ border:0; box-shadow:none; background:#fff; border-radius:18px; }
+}
+/* 窄屏：三块独立小卡 */
+@media (max-width:999px){
+  .hx-panel{ background:#fff; border:2.5px solid var(--pk-ink); box-shadow:0 4px 0 rgba(75,68,83,.2); }
+  .hx-panel .hx-panel-head .k{ color:var(--pk-ink-3); }
+  .hx-panel .hx-kv-row{ background:var(--pk-cream-2); }
+  .hx-panel .hx-kv-row svg{ color:var(--pk-yellow); }
+  .hx-panel .hx-wd:not(.on) .hx-wd-dot{ background:var(--pk-cream-2); color:var(--pk-ink-2); }
+  .hx-panel .hx-wd.today:not(.on) .hx-wd-dot{
+    background:var(--pk-yellow-t); color:var(--pk-yellow-ink);
+    box-shadow:inset 0 0 0 2px var(--pk-yellow);
+  }
+  .hx-panel .hx-wd-lbl{ color:var(--pk-ink-3); }
+  .hx-panel .art-badge{ border-color:var(--pk-line); box-shadow:0 2px 0 var(--pk-line); }
+}
+
+/* ---- 家长区 ---- */
+.hx-parent{ background:var(--pk-cream-2); border-radius:26px; }
+.hx-parent-head h2{ color:var(--pk-ink); }
+.hx-pbtn{
+  background:#fff; color:var(--pk-ink);
+  border:2px solid var(--pk-ink);
+  box-shadow:0 3px 0 rgba(75,68,83,.2);
+  border-radius:14px;
+}
+.hx-pbtn:active{ box-shadow:none; }
+@media (hover:hover){ .hx-pbtn:hover{ background:var(--pk-yellow-t); } }
+.hx-tips .hx-tip{ border:2px solid var(--pk-line); border-radius:14px; }
+.hx-tip i{ background:var(--pk-yellow); box-shadow:0 0 0 2px var(--pk-ink); }
+
+/* ---- 收尾 ---- */
+.hx-end{
+  background:var(--pk-yellow-t);
+  box-shadow:inset 0 0 0 2.5px var(--pk-ink);
+  border-radius:22px;
+}
+.hx-end-txt b{ color:var(--pk-yellow-ink); }
+.hx-end-txt span{ color:#7A6142; }
+
+/* ---- 底部导航（窄屏） ---- */
+.tabbar{ background:rgba(251,246,236,.96); border-top:2px solid var(--pk-line); }
+.tab.on{ color:var(--pk-ink); }
+.tab.on svg{ filter:drop-shadow(0 2px 0 rgba(246,201,69,.8)); }
+
+/* ---- 弹层：学科色票 ---- */
+.sheet-ico{ border:2.5px solid var(--pk-ink); color:var(--pk-ink); }
+.sheet-acts .btn, .celebrate .btn.block{
+  background:var(--pk-yellow); color:var(--pk-ink);
+  box-shadow:0 4px 0 var(--pk-yellow-d);
+}
+.sheet-acts .btn:active, .celebrate .btn.block:active{ box-shadow:0 0 0 var(--pk-yellow-d); }
+.cel-mascot img.mascot{ width:120px; height:120px; object-fit:contain; display:block; }
+.n-cn{ --c:var(--pk-coral);  --cd:var(--pk-coral-d);  --ct:var(--pk-coral-t);  --ctd:#F5C5C0; }
+.n-math{ --c:var(--pk-purple); --cd:var(--pk-purple-d); --ct:var(--pk-purple-t); --ctd:#D9C6F0; }
+.n-en{ --c:var(--pk-blue);   --cd:var(--pk-blue-d);   --ct:var(--pk-blue-t);   --ctd:#BFDBF5; }
+.n-music{ --c:var(--pk-orange); --cd:var(--pk-orange-d); --ct:var(--pk-orange-t); --ctd:#F9D2AC; }
+.n-sport{ --c:var(--pk-green); --cd:var(--pk-green-d); --ct:var(--pk-green-t); --ctd:#C4E2C8; }
+
+/* ============================================================
+   4. 家长设置页（沿用 duo.css 的黄色品牌令牌，补对比度）
+   ============================================================ */
+.seg button.on{
+  background:var(--pk-yellow-t); border-color:var(--pk-yellow-d);
+  color:var(--pk-yellow-ink); box-shadow:0 3px 0 #F0D68C;
+}
+.txt:focus{ border-color:var(--pk-yellow-d); }
+.row .val{ color:var(--pk-yellow-ink); }
+.sw.on{ background:var(--pk-yellow); }
+input[type=range]::-webkit-slider-thumb{ border-color:var(--pk-yellow-d); }
+.btn.block{
+  background:var(--pk-yellow); color:var(--pk-ink);
+  box-shadow:0 4px 0 var(--pk-yellow-d);
+}
+.btn.block:active{ box-shadow:0 0 0 var(--pk-yellow-d); }
+.pbtn{ border:2px solid var(--pk-line-2); box-shadow:0 3px 0 var(--pk-line); }

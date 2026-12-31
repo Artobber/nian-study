@@ -12,21 +12,21 @@
 
 
   /* Color Palette - Premium & Soft */
-  --p-50: #eff6ff;
-  --p-100: #dbeafe;
-  --p-500: #3b82f6;
-  --p-600: #2563eb;
-  --p-700: #1d4ed8;
+  --p-50: #EEF5FD;
+  --p-100: #DFECFA;
+  --p-500: #4A90D9;
+  --p-600: #316FB8;
+  --p-700: #2A5FA0;
 
-  --slate-50: #f8fafc;
-  --slate-100: #f1f5f9;
-  --slate-200: #e2e8f0;
-  --slate-400: #94a3b8;
-  --slate-600: #475569;
-  --slate-900: #0f172a;
+  --slate-50: #F8F4EA;
+  --slate-100: #F1ECE1;
+  --slate-200: #E9DFCE;
+  --slate-400: #A69CAE;
+  --slate-600: #5E5568;
+  --slate-900: #3E3749;
 
   /* Theme Tokens */
-  --bg-main: var(--slate-50);
+  --bg-main: #FBF6EC;
   --bg-card: #ffffff;
   --text-main: var(--slate-900);
   --text-muted: var(--slate-600);
@@ -34,17 +34,17 @@
   --accent: var(--p-600);
 
   /* Phoneme Colors - 彩虹渐变风格 */
-  --phoneme-1: #3b82f6;
+  --phoneme-1: #4A90D9;
   /* 蓝色 - 辅音 */
   --phoneme-2: #10b981;
   /* 绿色 - 元音 */
   --phoneme-3: #f59e0b;
   /* 橙色 */
-  --phoneme-4: #8b5cf6;
+  --phoneme-4: #8B6BC9;
   /* 紫色 - digraph */
-  --phoneme-5: #ef4444;
+  --phoneme-5: #E5534B;
   /* 红色 - 高亮 */
-  --phoneme-6: #06b6d4;
+  --phoneme-6: #3FA7B5;
   /* 青色 */
 
   /* Shadows */
@@ -57,13 +57,13 @@
 }
 
 [data-theme="dark"] {
-  --bg-main: #0b1120;
-  --bg-card: #1e293b;
-  --text-main: #f1f5f9;
-  --text-muted: #cbd5e1;
+  --bg-main: #2E2838;
+  --bg-card: #3E3749;
+  --text-main: #F1ECE1;
+  --text-muted: #D8CEC0;
   /* Lighter muted text for better readability */
-  --border-soft: #334155;
-  --accent: #60a5fa;
+  --border-soft: #544B60;
+  --accent: #6BAAE8;
   --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
 }
 
@@ -80,7 +80,7 @@
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family:var(--font-cn);
   background-color: var(--bg-main);
   color: var(--text-main);
   line-height: 1.6;
@@ -93,7 +93,7 @@ h1,
 h2,
 h3,
 .logo {
-  font-family: var(--font-display);
+  font-family:var(--font-cn);
 }
 
 /* --- Layout --- */
@@ -251,7 +251,7 @@ h3,
 }
 
 .practice-pattern {
-  font-family: var(--font-display);
+  font-family:var(--font-cn);
   font-size: clamp(2.6rem, 6vw, 5rem);
   font-weight: 800;
   line-height: 1.15;
@@ -262,7 +262,7 @@ h3,
 }
 
 .practice-pattern.is-concept {
-  font-family: var(--font-sans);
+  font-family:var(--font-cn);
   font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.4;
@@ -304,7 +304,7 @@ h3,
 }
 
 .word-main {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  font-family:var(--font-cn);
   font-size: 2.5rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
@@ -337,7 +337,7 @@ h3,
 
 .phoneme {
   display: inline-block;
-  font-family: var(--font-display);
+  font-family:var(--font-cn);
   font-size: clamp(2rem, 7vw, 3.5rem);
   /* Larger text since boxes are gone */
   font-weight: 700;
@@ -413,7 +413,7 @@ h3,
 
 /* 音节分隔显示 */
 .syllables-display {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  font-family:var(--font-cn);
   font-size: 1.1rem;
   font-weight: 500;
   color: var(--text-muted);
@@ -479,7 +479,7 @@ h3,
 }
 
 .pattern-chip .p-text {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  font-family:var(--font-cn);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -491,7 +491,7 @@ h3,
 }
 
 .pattern-chip.concept-chip .p-text {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  font-family:var(--font-cn);
   font-size: 0.85rem;
   font-weight: 500;
 }
@@ -819,12 +819,12 @@ h3,
 /* === Dark Mode System Preference Auto-Switch === */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-main: #0b1120;
-    --bg-card: #1e293b;
-    --text-main: #f1f5f9;
-    --text-muted: #cbd5e1;
-    --border-soft: #334155;
-    --accent: #60a5fa;
+    --bg-main: #2E2838;
+    --bg-card: #3E3749;
+    --text-main: #F1ECE1;
+    --text-muted: #D8CEC0;
+    --border-soft: #544B60;
+    --accent: #6BAAE8;
   }
 }
 
@@ -1126,10 +1126,10 @@ h3,
   /* General English text - improve contrast */
   body.dark-mode {
     --text-color-primary: #ffffff;
-    --text-color-secondary: #e0e0e0;
+    --text-color-secondary: #E9DCC7;
     --english-text-color: #ffffff;
-    --highlight-bg-dark: #1a3a1a;
-    --highlight-text-dark: #90ee90;
+    --highlight-bg-dark: #223326;
+    --highlight-text-dark: #A6DDAE;
   }
 
   /* English sentence text with enhanced contrast */
@@ -1145,8 +1145,8 @@ h3,
   .english-text mark,
   [lang="en"] mark,
   mark {
-    background-color: var(--highlight-bg-dark, #1a3a1a);
-    color: var(--highlight-text-dark, #90ee90);
+    background-color: var(--highlight-bg-dark, #223326);
+    color: var(--highlight-text-dark, #A6DDAE);
     font-weight: 600;
     padding: 4px 6px;
     border-radius: 4px;
@@ -1172,23 +1172,23 @@ h3,
 @media (prefers-color-scheme: light) {
   body {
     --text-color-primary: #000000;
-    --text-color-secondary: #333333;
-    --english-text-color: #1a1a1a;
-    --highlight-bg-light: #fff3cd;
+    --text-color-secondary: #4B4453;
+    --english-text-color: #3A3342;
+    --highlight-bg-light: #FBF0CC;
     --highlight-text-light: #664d00;
   }
 
   .english-sentence,
   .english-text,
   [lang="en"] {
-    color: var(--english-text-color, #1a1a1a);
+    color: var(--english-text-color, #3A3342);
   }
 
   .english-sentence mark,
   .english-text mark,
   [lang="en"] mark,
   mark {
-    background-color: var(--highlight-bg-light, #fff3cd);
+    background-color: var(--highlight-bg-light, #FBF0CC);
     color: var(--highlight-text-light, #664d00);
     padding: 4px 6px;
     border-radius: 4px;
@@ -1261,7 +1261,7 @@ header,
     .english-sentence mark,
     .english-text mark,
     [lang="en"] mark {
-      background-color: #0d2d0d;
+      background-color: #1C2A1E;
       color: #ffff00;
       font-weight: 700;
     }

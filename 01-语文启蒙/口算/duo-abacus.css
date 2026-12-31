@@ -1,7 +1,7 @@
 /* ============================================================
    口算页皮肤覆盖层 duo-abacus.css
    放在 index.css 之后加载，只换外观，不动 Vue 逻辑。
-   主色：紫 #b96cff（--math）
+   主色：紫 #9B6BC9（--math）
    布局改动：整页改成纵向 flex，题目区独立滚动，数字键盘固定贴底。
    ============================================================ */
 
@@ -22,17 +22,17 @@
 }
 
 :root{
-  --accent:#b96cff;
-  --accent-d:#9b52de;
-  --accent-t:#f3e6ff;
-  --ink:#3c3c3c;
-  --ink2:#6f6f6f;
-  --ink3:#a8a8a8;
-  --line:#e5e5e5;
-  --line2:#d5d5d5;
-  --green:#56c22b;
-  --green-d:#479e20;
-  --red:#ff4b4b;
+  --accent:#9B6BC9;
+  --accent-d:#7A4CAE;
+  --accent-t:#EFE4FA;
+  --ink:#4B4453;
+  --ink2:#7A7085;
+  --ink3:#A69CAE;
+  --line:#EFE4D2;
+  --line2:#E0D2B9;
+  --green:#5BB36A;
+  --green-d:#3C8F4D;
+  --red:#E5534B;
   --font:"Nunito","MaoKenTangYuan","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --cn:"MaoKenTangYuan","Nunito","PingFang SC","Microsoft YaHei",sans-serif;
 }
@@ -40,8 +40,8 @@
 /* ---------- 整页布局：纵向三段 ---------- */
 html,body{ height:100%; }
 body{
-  font-family:var(--font);
-  background:#fff;
+  font-family:var(--font-cn);
+  background:#FBF6EC;
   color:var(--ink);
   -webkit-font-smoothing:antialiased;
   overflow:hidden;
@@ -68,7 +68,7 @@ body{
   height:38px; padding:0 14px; border-radius:999px;
   background:#fff; border:2px solid var(--line); box-shadow:0 3px 0 var(--line);
   color:var(--ink2); text-decoration:none; white-space:nowrap;
-  font-family:var(--cn); font-size:13.5px; letter-spacing:.4px;
+  font-family:var(--font-cn); font-size:13.5px; letter-spacing:.4px;
   transition:transform .07s, box-shadow .07s, color .15s;
 }
 .di-chip:hover{ color:var(--ink); }
@@ -79,7 +79,7 @@ body{
   border:2px solid var(--line); border-radius:999px;
   box-shadow:0 3px 0 var(--line);
   background-color:#fff;
-  font-family:var(--cn); font-size:14px; letter-spacing:.4px; color:var(--ink);
+  font-family:var(--font-cn); font-size:14px; letter-spacing:.4px; color:var(--ink);
   cursor:pointer;
   background-image:url('data:image/svg+xml;utf8,<svg fill="%23a8a8a8" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
   background-repeat:no-repeat;
@@ -93,7 +93,7 @@ body{
   display:inline-flex; align-items:center; gap:7px;
   height:38px; padding:0 14px; border-radius:999px;
   background:#fff; border:2px solid var(--line); box-shadow:0 3px 0 var(--line);
-  font-family:var(--cn); font-size:14px; letter-spacing:.4px; color:var(--ink2);
+  font-family:var(--font-cn); font-size:14px; letter-spacing:.4px; color:var(--ink2);
   line-height:1; cursor:pointer;
 }
 .controls label input[type="checkbox"]{
@@ -106,14 +106,14 @@ body{
   border:2px solid var(--accent-d); border-radius:999px;
   background:var(--accent); color:#fff;
   box-shadow:0 3px 0 var(--accent-d);
-  font-family:var(--cn); font-size:14.5px; letter-spacing:.6px;
+  font-family:var(--font-cn); font-size:14.5px; letter-spacing:.6px;
   cursor:pointer;
   transition:transform .07s, box-shadow .07s, filter .13s, background .15s, color .15s;
 }
 .controls button:hover{ filter:brightness(1.06); }
 .controls button:active{ transform:translateY(3px); box-shadow:0 0 0 var(--accent-d); }
 .controls button.on{
-  background:var(--accent-d); box-shadow:0 3px 0 #7f3cc0;
+  background:var(--accent-d); box-shadow:0 3px 0 #6E43A8;
 }
 
 /* ---------- 题目区 ---------- */
@@ -140,7 +140,7 @@ body{
   border:2px solid var(--line);
   border-radius:16px;
   box-shadow:0 3px 0 var(--line);
-  font-family:"Nunito",var(--cn);
+  font-family:var(--font-cn);
   font-size:min(5.4vw,29px);
   font-weight:900;
   color:var(--ink);
@@ -152,7 +152,7 @@ body{
 .problem:hover{ transform:translateY(-2px); box-shadow:0 5px 0 var(--line); }
 .problem.active{
   border-color:var(--accent);
-  background:#fdf9ff;
+  background:#F8F2FC;
   box-shadow:0 3px 0 var(--accent-t);
 }
 .answer-box{
@@ -163,21 +163,21 @@ body{
   border:2px solid transparent;
   border-radius:10px;
   color:var(--accent-d);
-  font-family:"Nunito",sans-serif; font-weight:900;
+  font-family:var(--font-cn); font-weight:900;
   transition:background .2s, border-color .2s, color .2s;
 }
-.answer-box.off{ color:#b9a3cc; }
+.answer-box.off{ color:#B7A3CC; }
 .answer-box.correct,
 .correct{
-  background:#e8f8de !important;
+  background:#E3F2E1 !important;
   border:2px solid var(--green) !important;
   color:var(--green-d) !important;
 }
 .answer-box.wrong,
 .wrong{
-  background:#ffe4e4 !important;
-  border:2px solid #ff9c9c !important;
-  color:#e35b5b !important;
+  background:#FBE3DF !important;
+  border:2px solid #F29B95 !important;
+  color:#CE4B44 !important;
 }
 
 /* ---------- 数字键盘 ---------- */
@@ -204,12 +204,12 @@ body{
   background:#fff;
   box-shadow:0 3px 0 var(--line);
   color:var(--ink);
-  font-family:"Nunito",sans-serif; font-weight:900; font-size:24px;
+  font-family:var(--font-cn); font-weight:900; font-size:24px;
   text-shadow:none;
   display:flex; align-items:center; justify-content:center;
   transition:transform .07s, box-shadow .07s, background .15s, border-color .15s;
 }
-.number-pad button:hover{ border-color:var(--line2); background:#fbfbfb; }
+.number-pad button:hover{ border-color:var(--line2); background:#FBF6EC; }
 .number-pad button:active{
   transform:translateY(3px);
   box-shadow:0 0 0 var(--line);
@@ -217,12 +217,12 @@ body{
   border-color:var(--accent);
 }
 .number-pad button.btn-del{
-  background:#fff4f4; border-color:#ffd6d6;
-  box-shadow:0 3px 0 #ffd6d6;
-  color:#e35b5b; font-size:22px;
+  background:#FDF2F0; border-color:#F9D5D2;
+  box-shadow:0 3px 0 #F9D5D2;
+  color:#CE4B44; font-size:22px;
 }
 .number-pad button.btn-del:active{
-  transform:translateY(3px); box-shadow:0 0 0 #ffd6d6; background:#ffe9e9;
+  transform:translateY(3px); box-shadow:0 0 0 #F9D5D2; background:#FCEDEA;
 }
 .number-pad button.btn-img{
   background-color:var(--accent-t);
@@ -230,7 +230,7 @@ body{
   border-color:var(--accent);
   box-shadow:0 3px 0 var(--accent-d);
   color:var(--accent-d);
-  font-family:"MaoKenTangYuan",sans-serif;
+  font-family:var(--font-cn);
   font-size:15px;
   letter-spacing:.5px;
 }

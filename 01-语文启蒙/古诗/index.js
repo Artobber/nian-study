@@ -21,10 +21,10 @@ const app = {
             // 主题相关
             currentTheme: 'theme-default', // 默认主题
             themes: [
-                { key: 'theme-default', color: '#fff5e1' }, // 淡黄
-                { key: 'theme-green', color: '#e8f5e9' },   // 淡绿
-                { key: 'theme-blue', color: '#e3f2fd' },    // 淡蓝
-                { key: 'theme-purple', color: '#f3e5f5' }   // 淡紫
+                { key: 'theme-default', color: '#FBF0DB' }, // 淡黄
+                { key: 'theme-green', color: '#E3F2E1' },   // 淡绿
+                { key: 'theme-blue', color: '#DFECFA' },    // 淡蓝
+                { key: 'theme-purple', color: '#F1E7F8' }   // 淡紫
             ],
             timer: null,
         };

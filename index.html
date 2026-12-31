@@ -3,90 +3,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#FBF6EC">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>年年的学习角 · 今日任务</title>
-<link rel="stylesheet" href="assets/duo.css?v=1218">
-<link rel="stylesheet" href="assets/duo-art.css?v=1218">
-<link rel="stylesheet" href="assets/home.css?v=1218">
+<link rel="stylesheet" href="assets/duo.css?v=20261231">
+<link rel="stylesheet" href="assets/duo-art.css?v=20261231">
+<link rel="stylesheet" href="assets/home.css?v=20261231">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="年年学习角">
 <script src="assets/pwa.js" defer></script>
+<link rel="stylesheet" href="assets/typo.css?v=1231">
+  <link rel="stylesheet" href="assets/pastelki.css?v=20261231">
 </head>
 <body>
 
 <!-- ============ 图标精灵 ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-flame" viewBox="0 0 24 24">
-    <path d="M12.6 22c4.1 0 6.9-2.7 6.9-6.4 0-4-3-6.3-4.6-8.6C13.3 5 12.9 3.2 12.9 2c0 0-3 1.8-3.6 5.3-.3 1.7.2 3 .2 3S8.4 9 7.2 10.5C5.9 12.1 5.2 13.8 5.2 15.6 5.2 19.3 8.2 22 12.6 22Z" fill="#ff9600"/>
-    <path d="M12.2 21.7c2 0 3.4-1.4 3.4-3.3 0-2-1.5-3.2-2.3-4.4-.6-.9-.8-1.8-.8-2.4 0 0-1.6 1-1.9 2.8-.1.9.1 1.6.1 1.6s-.6-.6-1.2.2c-.7.8-1.1 1.7-1.1 2.6 0 1.9 1.6 2.9 3.8 2.9Z" fill="#ffc800"/>
+    <path d="M13 2.4c.6 2.9-1.2 4.4-2.1 5.9-.8 1.4-.5 2.9.5 2.9 1.1 0 1.5-1.2 1.3-2.6 2 1.3 3.4 3.1 3.4 5.4 0 3.2-2.3 5.5-5.3 5.5S5.5 17.2 5.5 14.1c0-3.8 3.4-6.1 4.9-8.7.8-.4 1.9-1.6 2.6-3Z" fill="#F28C38" stroke="#4B4453" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M11.9 20.4c1.5 0 2.6-1.1 2.6-2.6 0-1.4-1-2.4-1.8-3.4-.5.6-1.2 1.2-1.2 2.1 0 .4-.5.6-.8.3-.4-.3-.9.4-1.1 1.1-.3 1.4.7 2.5 2.3 2.5Z" fill="#F6C945"/>
   </symbol>
   <symbol id="i-star" viewBox="0 0 24 24">
-    <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z" fill="#ffc800"/>
+    <path d="M12 2.9l2.8 5.6 6.2.9-4.5 4.4 1.1 6.1L12 17l-5.6 2.9 1.1-6.1L3 9.4l6.2-.9L12 2.9Z" fill="currentColor" stroke="#4B4453" stroke-width="1.9" stroke-linejoin="round"/>
   </symbol>
   <symbol id="i-gear" viewBox="0 0 24 24">
-    <path d="M4 8h9M17 8h3M4 16h3M11 16h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-    <circle cx="15" cy="8" r="2.6" stroke="currentColor" stroke-width="2.2" fill="none"/>
-    <circle cx="9" cy="16" r="2.6" stroke="currentColor" stroke-width="2.2" fill="none"/>
+    <path d="M4 8h7.4M16.6 8H20M4 16h2.4M11.6 16H20" stroke="#4B4453" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+    <circle cx="14" cy="8" r="2.7" fill="#F6C945" stroke="#4B4453" stroke-width="2"/>
+    <circle cx="9" cy="16" r="2.7" fill="#F4A3B4" stroke="#4B4453" stroke-width="2"/>
   </symbol>
   <symbol id="i-home" viewBox="0 0 24 24">
-    <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+    <path d="M4 10.8 12 4.2l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6h-3.6v-5.8H9.2v5.8H5.6A1.6 1.6 0 0 1 4 19v-8.2Z" fill="#FFF3D6" stroke="#4B4453" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M2.8 11.4 12 3.6l9.2 7.8" fill="none" stroke="#E5534B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="i-target" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.2" fill="none"/>
-    <circle cx="12" cy="12" r="3" fill="currentColor"/>
+    <circle cx="12" cy="12" r="8.6" fill="#DFECFA" stroke="#4B4453" stroke-width="2"/>
+    <circle cx="12" cy="12" r="5.2" fill="#FFFFFF" stroke="#4B4453" stroke-width="2"/>
+    <circle cx="12" cy="12" r="2.2" fill="#E5534B" stroke="#4B4453" stroke-width="1.8"/>
   </symbol>
   <symbol id="i-user" viewBox="0 0 24 24">
-    <circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="2.2" fill="none"/>
-    <path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <circle cx="12" cy="8.2" r="3.8" fill="#F6C945" stroke="#4B4453" stroke-width="2"/>
+    <path d="M4.6 20.4c1.2-3.8 4-5.6 7.4-5.6s6.2 1.8 7.4 5.6" fill="#DFECFA" stroke="#4B4453" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="i-clock" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="2.2" fill="none"/>
-    <path d="M12 7.6V12l3 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <circle cx="12" cy="12.8" r="8" fill="#FFF3D6" stroke="#4B4453" stroke-width="2"/>
+    <path d="M12 8.4v4.7l3.1 1.8" fill="none" stroke="#4B4453" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9.4 3.4l2.6-1.2 2.6 1.2" fill="none" stroke="#4B4453" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24">
-    <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M9 5l7 7-7 7" stroke="#4B4453" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   </symbol>
   <symbol id="i-check" viewBox="0 0 24 24">
-    <path d="M4.5 12.6l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M4.6 12.6l4.9 4.9L19.4 7" stroke="#3C8F4D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   </symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24">
-    <path d="M7 4h10v4.5a5 5 0 0 1-10 0V4Z" fill="currentColor"/>
-    <path d="M7 5.5H4.6a1 1 0 0 0-1 1c0 2.4 1.6 4 4 4M17 5.5h2.4a1 1 0 0 1 1 1c0 2.4-1.6 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
-    <path d="M12 13.5v4M8 20.5h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path d="M7.2 4h9.6v4.6a4.8 4.8 0 0 1-9.6 0V4Z" fill="#F6C945" stroke="#4B4453" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M7.2 5.6H4.8a1 1 0 0 0-1 1c0 2.3 1.5 3.8 3.8 3.8M16.8 5.6h2.4a1 1 0 0 1 1 1c0 2.3-1.5 3.8-3.8 3.8" fill="none" stroke="#4B4453" stroke-width="2" stroke-linecap="round"/>
+    <path d="M12 13.4v3.4M9.6 16.8h4.8M8 20.4h8" stroke="#4B4453" stroke-width="2.1" stroke-linecap="round" fill="none"/>
   </symbol>
   <symbol id="i-sprout" viewBox="0 0 24 24">
-    <path d="M12 21v-7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-    <path d="M12 13.5C8 13.5 5 10.6 5 7c3.9 0 7 2.9 7 6.5Z" fill="currentColor"/>
-    <path d="M12 13.5c4 0 7-2.9 7-6.5-3.9 0-7 2.9-7 6.5Z" fill="currentColor" opacity=".65"/>
+    <path d="M12 21v-7.6" stroke="#4B4453" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path d="M12 13.4C8 13.4 5 10.5 5 6.9c3.9 0 7 2.9 7 6.5Z" fill="#8FD49B" stroke="#4B4453" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M12 13.4c4 0 7-2.9 7-6.5-3.9 0-7 2.9-7 6.5Z" fill="#5BB36A" stroke="#4B4453" stroke-width="2" stroke-linejoin="round"/>
   </symbol>
   <symbol id="i-volume" viewBox="0 0 24 24">
-    <path d="M5 9.5h3L13 5v14L8 14.5H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z" fill="currentColor"/>
-    <path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path d="M4.6 9.4h3.2L13 5v14l-5.2-4.4H4.6a1 1 0 0 1-1-1v-3.2a1 1 0 0 1 1-1Z" fill="#4A90D9" stroke="#4B4453" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16.4 8.8a4.5 4.5 0 0 1 0 6.4M19 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="#4B4453" stroke-width="2.2" stroke-linecap="round"/>
   </symbol>
   <symbol id="i-mute" viewBox="0 0 24 24">
-    <path d="M5 9.5h3L13 5v14L8 14.5H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z" fill="currentColor"/>
-    <path d="M16.5 9.5l4 5M20.5 9.5l-4 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path d="M4.6 9.4h3.2L13 5v14l-5.2-4.4H4.6a1 1 0 0 1-1-1v-3.2a1 1 0 0 1 1-1Z" fill="#C9C1CE" stroke="#4B4453" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16.2 9.6l4.4 4.8M20.6 9.6l-4.4 4.8" fill="none" stroke="#4B4453" stroke-width="2.2" stroke-linecap="round"/>
   </symbol>
   <symbol id="i-save" viewBox="0 0 24 24">
-    <path d="M12 4v10M8 10.5l4 4 4-4M5 19h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M12 3.8v10.4M7.8 10.4l4.2 4.2 4.2-4.2M4.6 19.2h14.8" fill="none" stroke="#4B4453" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="i-load" viewBox="0 0 24 24">
-    <path d="M12 15V5M8 8.5l4-4 4 4M5 19h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M12 15V4.6M7.8 8.8 12 4.6l4.2 4.2M4.6 19.2h14.8" fill="none" stroke="#4B4453" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="i-book" viewBox="0 0 24 24">
-    <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13ZM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5A1.5 1.5 0 0 0 20 18.5v-13Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/>
+    <path d="M4 5.8c2.6-1.1 5.3-1.1 8 .2 2.7-1.3 5.4-1.3 8-.2v12.4c-2.6-1-5.3-1-8 .3-2.7-1.3-5.4-1.3-8-.3V5.8Z" fill="#DFECFA" stroke="#4B4453" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M12 6v12.5" fill="none" stroke="#4B4453" stroke-width="2" stroke-linecap="round"/>
+    <path d="M7 9.4h2.6M7 12.6h2.6M14.4 9.4H17M14.4 12.6H17" fill="none" stroke="#4A90D9" stroke-width="1.9" stroke-linecap="round"/>
   </symbol>
   <symbol id="i-close" viewBox="0 0 24 24">
-    <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <path d="M6 6l12 12M18 6 6 18" stroke="#4B4453" stroke-width="2.6" stroke-linecap="round" fill="none"/>
   </symbol>
   <symbol id="i-play" viewBox="0 0 24 24">
-    <path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor"/>
+    <path d="M8.2 5.3v13.4c0 .8.9 1.3 1.6.9l10-6.7c.6-.4.6-1.4 0-1.8l-10-6.7c-.7-.4-1.6.1-1.6.9Z" fill="#FFFFFF" stroke="#4B4453" stroke-width="2" stroke-linejoin="round"/>
   </symbol>
 </svg>
 
@@ -94,7 +101,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html">
-      <span class="brand-mark"><svg style="color:#fff"><use href="#i-sprout"/></svg></span>
+      <span class="brand-mark"><img src="assets/pastelki/owl.svg" alt=""></span>
       <span class="brand-name" id="brandName">年年的学习角</span>
     </a>
     <div class="topbar-right">
@@ -137,7 +144,7 @@
       <div class="hx-cluster-main" data-illu="mascot"></div>
       <div class="hx-float q1" style="left:2%;top:6%;width:56px;height:56px" data-illu="obj-books"></div>
       <div class="hx-float q2" style="right:4%;top:0;width:52px;height:52px" data-illu="obj-abacus"></div>
-      <div class="hx-float q3" style="left:-2%;top:44%;width:46px;height:46px" data-illu="obj-bubble"></div>
+      <div class="hx-float q3" style="left:-2%;top:44%;width:46px;height:46px" data-illu="obj-macaw"></div>
       <div class="hx-float q4" style="right:2%;top:42%;width:48px;height:48px" data-illu="obj-drum"></div>
       <div class="hx-float q2" style="left:15%;bottom:-3%;width:44px;height:44px" data-illu="obj-ball"></div>
     </div>
@@ -306,7 +313,7 @@
     <button class="sheet-close" id="bkClose"><svg><use href="#i-close"/></svg></button>
     <h3 id="bkTitle" style="text-align:left;font-size:19px">备份学习记录</h3>
     <p class="sheet-sub" id="bkDesc" style="text-align:left"></p>
-    <textarea id="bkTa" spellcheck="false" style="width:100%;height:170px;margin-top:14px;border:2px solid var(--line);border-radius:12px;padding:10px;font:12px/1.6 ui-monospace,Consolas,monospace;color:var(--ink2);background:var(--bg2);resize:none;word-break:break-all"></textarea>
+    <textarea id="bkTa" spellcheck="false" style="width:100%;height:170px;margin-top:14px;border:2px solid var(--line);border-radius:12px;padding:10px;font-family:var(--font-cn);font-size:12px;line-height:1.6;color:var(--ink2);background:var(--bg2);resize:none;word-break:break-all"></textarea>
     <div class="sheet-acts">
       <button class="btn block" id="bkSave">存成文件</button>
       <button class="btn ghost block" id="bkCopy">复制内容</button>
@@ -318,31 +325,7 @@
 <div class="celebrate" id="celebrate">
   <div class="celebrate-inner">
     <div class="cel-mascot">
-    <svg class="mascot" viewBox="0 0 120 120" aria-hidden="true">
-      <g class="body">
-        <path d="M60 22c24 0 42 20 42 44s-18 40-42 40S18 90 18 66s18-44 42-44Z" fill="#56c22b"/>
-        <path d="M60 106c-24 0-42-16-42-40 0 24 18 40 42 40s42-16 42-40c0 24-18 40-42 40Z" fill="#479e20" opacity=".5"/>
-        <ellipse cx="60" cy="86" rx="26" ry="15" fill="#74d13a" opacity=".55"/>
-        <g class="leaf-l">
-          <path d="M60 24c-1-6-1-9-1-12" stroke="#479e20" stroke-width="4.4" stroke-linecap="round" fill="none"/>
-          <path d="M59 14C50 14 42 8 41 1c10 0 17 5 18 13Z" fill="#3f8f1c"/>
-          <path d="M59 14c10 0 18-6 19-13-10 0-17 5-18 13Z" fill="#56c22b"/>
-        </g>
-        <g class="eye-g a">
-          <ellipse cx="45" cy="60" rx="14" ry="15.5" fill="#fff"/>
-          <circle cx="46.5" cy="62" r="7" fill="#3c3c3c"/>
-          <circle cx="43.4" cy="58" r="2.6" fill="#fff"/>
-        </g>
-        <g class="eye-g b">
-          <ellipse cx="75" cy="60" rx="14" ry="15.5" fill="#fff"/>
-          <circle cx="76.5" cy="62" r="7" fill="#3c3c3c"/>
-          <circle cx="73.4" cy="58" r="2.6" fill="#fff"/>
-        </g>
-        <ellipse cx="29" cy="79" rx="8" ry="5" fill="#ff8fb1" opacity=".7"/>
-        <ellipse cx="91" cy="79" rx="8" ry="5" fill="#ff8fb1" opacity=".7"/>
-        <path d="M53.5 80c2.6 3.8 5 5 6.5 5s3.9-1.2 6.5-5" stroke="#2f6b14" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-      </g>
-    </svg>
+    <img class="mascot" src="assets/pastelki/owl.svg" alt="">
     </div>
     <h2>今天的关卡全过啦！</h2>
     <p class="cel-sub" id="celSub">年年，5 项都做完了，真棒</p>
@@ -362,7 +345,7 @@
 
 <div class="confetti" id="confetti"></div>
 
-<script src="assets/illu.js?v=1218"></script>
+<script src="assets/illu.js?v=20261231"></script>
 <script>
 (function(){
 'use strict';
@@ -412,7 +395,7 @@ var SUBS = [
     href:'03-数学启蒙/数感与口算.html',
     more:[] },
 
-  { id:'en', mark:'ABC', name:'英语', kicker:'字母与单词', dur:5, illu:'obj-bubble', scene:'scene-en',
+  { id:'en', mark:'ABC', name:'英语', kicker:'字母与单词', dur:5, illu:'obj-macaw', scene:'scene-en',
     desc:'26 个字母的大小写、字母名，每个字母 3 个常见单词，发音是本机录音，断网也能听；还有 48 个音标启蒙。',
     tip:'只要求认字母、听单词、敢开口，不要求拼写。',
     tags:['26 字母','78 个单词','音标 48 个'],
@@ -749,7 +732,7 @@ function openTrophy(allDone){
   sheet.className = 'sheet';
   sheet.innerHTML =
     '<button class="sheet-close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>' +
-    '<div class="sheet-ico" style="background:#fff6d9;color:var(--gold-d)">' + TROPHY_SVG + '</div>' +
+    '<div class="sheet-ico" style="background:#FCF2D2;color:var(--gold-d)">' + TROPHY_SVG + '</div>' +
     '<h3>今日奖杯</h3>' +
     '<p class="sheet-sub">还差 ' + left.length + ' 项就点亮了：' +
       left.map(function(s){ return s.name; }).join('、') + '</p>' +
@@ -776,7 +759,7 @@ document.addEventListener('keydown', function(e){
    ============================================================ */
 function confetti(){
   var box = $('#confetti');
-  var colors = ['#ffc800','#56c22b','#1cb0f6','#ff4b4b','#b96cff','#ff9600'];
+  var colors = ['#F6C945','#5BB36A','#4A90D9','#E5534B','#9B6BC9','#F28C38'];
   var html = '';
   for (var i = 0; i < 56; i++) {
     var l = Math.random() * 100, delay = Math.random() * 0.5, dur = 1.6 + Math.random() * 0.9;

@@ -45,12 +45,12 @@
 .art-scene-txt{ margin-top:4px; }
 .art-scene-txt b{
   display:block;
-  font-family:var(--font-cn,"MaoKenTangYuan","PingFang SC",sans-serif);
-  font-size:15.5px; letter-spacing:.6px; color:var(--ink,#3c3c3c);
+  font-family:var(--font-cn);
+  font-size:15.5px; letter-spacing:.6px; color:var(--ink,#4B4453);
 }
 .art-scene-txt span{
   display:block; margin-top:4px;
-  font-size:12.5px; line-height:1.65; color:var(--ink2,#6f6f6f);
+  font-size:12.5px; line-height:1.65; color:var(--ink2,#7A7085);
 }
 .art-scene.right{ text-align:left; }
 .art-scene.right .art-scene-art{ margin:0; }
@@ -58,19 +58,19 @@
 /* ---------- 横向图文卡：左画右字 ---------- */
 .art-illus{
   display:flex; align-items:center; gap:14px;
-  background:#fff; border:2px solid var(--line,#e5e5e5);
+  background:#fff; border:2px solid var(--line,#EFE4D2);
   border-radius:16px; padding:13px 15px;
-  box-shadow:0 2px 0 var(--line,#e5e5e5);
+  box-shadow:0 2px 0 var(--line,#EFE4D2);
 }
 .art-illus + .art-illus{ margin-top:12px; }
 .art-illus-art{ flex:0 0 auto; width:76px; height:76px; }
 .art-illus-art > svg{ width:100%; height:100%; display:block; overflow:visible; }
 .art-illus-txt{ min-width:0; }
 .art-illus-txt b{
-  display:block; font-family:var(--font-cn,"MaoKenTangYuan","PingFang SC",sans-serif);
-  font-size:14.5px; letter-spacing:.4px; color:var(--ink,#3c3c3c);
+  display:block; font-family:var(--font-cn);
+  font-size:14.5px; letter-spacing:.4px; color:var(--ink,#4B4453);
 }
-.art-illus-txt p{ margin:4px 0 0; font-size:12.5px; line-height:1.65; color:var(--ink2,#6f6f6f); }
+.art-illus-txt p{ margin:4px 0 0; font-size:12.5px; line-height:1.65; color:var(--ink2,#7A7085); }
 @media (max-width:440px){
   .art-illus-art{ width:62px; height:62px; }
   .art-illus{ gap:11px; padding:11px 12px; }
@@ -82,22 +82,22 @@
 }
 @media (max-width:560px){ .art-badge-row{ grid-template-columns:repeat(2,1fr); } }
 .art-badge{
-  background:#fff; border:2px solid var(--line,#e5e5e5);
-  border-radius:16px; box-shadow:0 2px 0 var(--line,#e5e5e5);
+  background:#fff; border:2px solid var(--line,#EFE4D2);
+  border-radius:16px; box-shadow:0 2px 0 var(--line,#EFE4D2);
   padding:12px 6px 11px; text-align:center;
   transition:transform .1s, box-shadow .1s;
 }
-.art-badge:hover{ transform:translateY(-2px); box-shadow:0 4px 0 var(--line,#e5e5e5); }
+.art-badge:hover{ transform:translateY(-2px); box-shadow:0 4px 0 var(--line,#EFE4D2); }
 .art-badge-art{ width:52px; height:52px; margin:0 auto 7px; }
 .art-badge-art > svg{ width:100%; height:100%; display:block; overflow:visible; }
 .art-badge b{
-  display:block; font-family:var(--font-cn,"MaoKenTangYuan","PingFang SC",sans-serif);
-  font-size:12px; letter-spacing:.3px; color:var(--ink2,#6f6f6f);
+  display:block; font-family:var(--font-cn);
+  font-size:12px; letter-spacing:.3px; color:var(--ink2,#7A7085);
   font-weight:400;
 }
 .art-badge.locked{ opacity:.55; filter:grayscale(.85); }
 .art-badge.on{ border-color:var(--accent); background:var(--accent-t); }
-.art-badge.on b{ color:var(--accent-d,#479e20); }
+.art-badge.on b{ color:var(--accent-d,#3C8F4D); }
 
 /* ---------- 提示条（带小图） ---------- */
 .art-strip{
@@ -109,16 +109,16 @@
 .art-strip-art > svg{ width:100%; height:100%; display:block; overflow:visible; }
 .art-strip-txt{ min-width:0; }
 .art-strip-txt b{
-  display:block; font-family:var(--font-cn,"MaoKenTangYuan","PingFang SC",sans-serif);
-  font-size:13.5px; letter-spacing:.3px; color:var(--accent-d,#479e20);
+  display:block; font-family:var(--font-cn);
+  font-size:13.5px; letter-spacing:.3px; color:var(--accent-d,#3C8F4D);
 }
-.art-strip-txt p{ margin:2px 0 0; font-size:12.5px; line-height:1.65; color:var(--ink2,#6f6f6f); }
+.art-strip-txt p{ margin:2px 0 0; font-size:12.5px; line-height:1.65; color:var(--ink2,#7A7085); }
 
 /* ---------- 圆形画框（奖项 / 头像位） ---------- */
 .art-portrait{
   width:96px; height:96px; border-radius:50%;
-  background:#fff; border:2px solid var(--line,#e5e5e5);
-  box-shadow:0 3px 0 var(--line,#e5e5e5);
+  background:#fff; border:2px solid var(--line,#EFE4D2);
+  box-shadow:0 3px 0 var(--line,#EFE4D2);
   display:grid; place-items:center; padding:14px;
 }
 .art-portrait > svg{ width:100%; height:100%; display:block; overflow:visible; }
@@ -162,26 +162,26 @@
 .art-say-art > svg{ width:100%; height:100%; display:block; }
 .art-say-balloon{
   position:relative; flex:1 1 auto; min-width:0;
-  background:#fff; border:2px solid var(--line,#e5e5e5);
+  background:#fff; border:2px solid var(--line,#EFE4D2);
   border-radius:16px; padding:11px 14px;
-  box-shadow:0 2px 0 var(--line,#e5e5e5);
-  font-size:13px; line-height:1.7; color:var(--ink2,#6f6f6f);
+  box-shadow:0 2px 0 var(--line,#EFE4D2);
+  font-size:13px; line-height:1.7; color:var(--ink2,#7A7085);
 }
 .art-say-balloon::before{
   content:""; position:absolute; left:-8px; top:16px;
   width:12px; height:12px; background:#fff;
-  border-left:2px solid var(--line,#e5e5e5);
-  border-bottom:2px solid var(--line,#e5e5e5);
+  border-left:2px solid var(--line,#EFE4D2);
+  border-bottom:2px solid var(--line,#EFE4D2);
   transform:rotate(45deg); border-radius:0 0 0 3px;
 }
-.art-say-balloon b{ color:var(--ink,#3c3c3c); }
+.art-say-balloon b{ color:var(--ink,#4B4453); }
 
 /* ---------- 学科色映射：让 .n-cn 之类的容器内部插图自动换色 ---------- */
-.n-cn  { --accent:var(--c-cn,#58cc02);  --accent-d:var(--c-cn-d,#58a700);  --accent-t:var(--c-cn-t,#d7feb9); }
-.n-math{ --accent:var(--c-math,#9069cd);--accent-d:var(--c-math-d,#7550b3);--accent-t:var(--c-math-t,#ede4f9); }
-.n-en  { --accent:var(--c-en,#1cb0f6);  --accent-d:var(--c-en-d,#1899d6);  --accent-t:var(--c-en-t,#ddf4ff); }
-.n-music{--accent:var(--c-music,#ff9600);--accent-d:var(--c-music-d,#e08600);--accent-t:var(--c-music-t,#fff0d9); }
-.n-sport{--accent:var(--c-sport,#ff4b4b);--accent-d:var(--c-sport-d,#ea2b2b);--accent-t:var(--c-sport-t,#ffe4e4); }
+.n-cn  { --accent:var(--c-cn,#5BB36A);  --accent-d:var(--c-cn-d,#3C8F4D);  --accent-t:var(--c-cn-t,#DDF0DF); }
+.n-math{ --accent:var(--c-math,#9B6BC9);--accent-d:var(--c-math-d,#7A4CAE);--accent-t:var(--c-math-t,#EFE4FA); }
+.n-en  { --accent:var(--c-en,#4A90D9);  --accent-d:var(--c-en-d,#316FB8);  --accent-t:var(--c-en-t,#DFECFA); }
+.n-music{--accent:var(--c-music,#F28C38);--accent-d:var(--c-music-d,#C9661A);--accent-t:var(--c-music-t,#FDE7D3); }
+.n-sport{--accent:var(--c-sport,#E5534B);--accent-d:var(--c-sport-d,#C43C35);--accent-t:var(--c-sport-t,#FBE3DF); }
 
 /* ---------- 关卡弹层里的场景图 ---------- */
 .sheet-scene{

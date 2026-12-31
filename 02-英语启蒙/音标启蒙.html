@@ -25,17 +25,18 @@
   .ipa-card:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line); }
   .ipa-card.on{
     border-color:var(--accent); background:var(--accent-t);
-    box-shadow:0 3px 0 #b9e4f8;
+    box-shadow:0 3px 0 #C0DDF4;
   }
   .ipa-card .big{
-    /* 音标符号用系统字体：Nunito 的 IPA 字形太像拉丁字母（ʌ 成 Λ、ɒ 成 D），
-       系统字体（Segoe UI / 苹方 / Helvetica）的 IPA 才标准 */
-    font-family:"Segoe UI","Helvetica Neue","Arial Unicode MS",Arial,sans-serif; font-weight:700;
+    /* 全站统一用糖原体，只有音标符号例外：糖原体没有 IPA 字形，
+       必须交给带国际音标的系统字体，否则 ʌ / ɒ / θ 会显示成别的样子。
+       这是全站唯一的字体例外，只影响音标卡片里的大符号。 */
+    font-family:"Segoe UI","PingFang SC","Helvetica Neue",Arial,sans-serif; font-weight:700;
     font-size:23px; line-height:1.35; color:var(--ink); letter-spacing:.2px;
   }
   .ipa-card.on .big{ color:var(--accent-d); }
   .ipa-card .ex{
-    margin-top:1px; font-family:"Nunito",sans-serif; font-weight:800;
+    margin-top:1px; font-family:var(--font-cn); font-weight:800;
     font-size:12.5px; color:var(--ink2);
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
@@ -48,32 +49,32 @@
     padding:0 4px; border-radius:6px; line-height:15px;
     background:var(--bg2); color:var(--ink3);
   }
-  .ipa-card .vc.vd{ background:#eef6ff; color:#3f7fb0; }
+  .ipa-card .vc.vd{ background:#EDF4FD; color:#3C6E98; }
   .ipa-card.on .vc{ background:#fff; color:var(--accent-d); }
 
   /* 选中后的说明条 */
   .ipa-detail{
     margin-top:12px; padding:13px 16px; border-radius:14px;
-    background:var(--accent-t); border:2px solid #b9e4f8;
+    background:var(--accent-t); border:2px solid #C0DDF4;
     display:flex; align-items:center; gap:14px; flex-wrap:wrap;
     min-height:60px;
   }
   .ipa-detail .sym{
-    font-family:"Segoe UI","Helvetica Neue","Arial Unicode MS",Arial,sans-serif; font-weight:700;
+    font-family:var(--font-cn); font-weight:700;
     font-size:26px; color:var(--accent-d); flex:0 0 auto;
   }
   .ipa-detail .txt{ flex:1 1 220px; min-width:0; }
-  .ipa-detail .txt b{ display:block; font-size:14px; color:#1d5f86; letter-spacing:.3px; }
-  .ipa-detail .txt small{ display:block; font-size:12.5px; color:#4a7f9e; margin-top:3px; line-height:1.6; }
+  .ipa-detail .txt b{ display:block; font-size:14px; color:#275574; letter-spacing:.3px; }
+  .ipa-detail .txt small{ display:block; font-size:12.5px; color:#4B7890; margin-top:3px; line-height:1.6; }
   .ipa-say{
     display:inline-flex; align-items:center; gap:7px; flex:0 0 auto;
     padding:9px 16px; border-radius:var(--r-pill); cursor:pointer;
-    background:#fff; color:var(--accent-d); border:2px solid #9ed6f2;
-    box-shadow:0 3px 0 #9ed6f2;
+    background:#fff; color:var(--accent-d); border:2px solid #B5D8F2;
+    box-shadow:0 3px 0 #B5D8F2;
     font-family:var(--font-cn); font-size:14px; letter-spacing:.4px;
     transition:transform .07s, box-shadow .07s;
   }
-  .ipa-say:active{ transform:translateY(3px); box-shadow:0 0 0 #9ed6f2; }
+  .ipa-say:active{ transform:translateY(3px); box-shadow:0 0 0 #B5D8F2; }
   .ipa-say svg{ width:16px; height:16px; }
   .ipa-say.playing{ animation:pulse .6s ease 2; }
   @keyframes pulse{ 50%{ transform:scale(1.06) } }
@@ -107,13 +108,13 @@
   .ipa-bigspk svg{ width:38px; height:38px; }
   .ipa-bigspk.playing{ animation:pulse .6s ease 2; }
   .ipa-reveal{
-    font-family:"Nunito",var(--font-cn); font-size:15px; font-weight:800;
+    font-family:var(--font-cn); font-size:15px; font-weight:800;
     color:var(--ink3); letter-spacing:.3px; text-align:center; line-height:1.5;
     min-height:24px;
   }
   .ipa-reveal b{ color:var(--accent-d); font-size:22px; }
   .ipa-stage .word{
-    font-family:"Nunito",sans-serif; font-weight:900; font-size:46px; line-height:1.1;
+    font-family:var(--font-cn); font-weight:900; font-size:46px; line-height:1.1;
     color:var(--ink); letter-spacing:.5px;
   }
   .ipa-stage .cnw{ font-size:13px; color:var(--ink3); }
@@ -124,15 +125,15 @@
   .ipa-opt{
     background:#fff; border:2px solid var(--line); border-radius:var(--r-md);
     padding:15px 4px; text-align:center;
-    font-family:"Segoe UI","Helvetica Neue","Arial Unicode MS",Arial,sans-serif;
+    font-family:var(--font-cn);
     font-size:22px; font-weight:700; color:var(--ink);
     box-shadow:0 4px 0 var(--line); cursor:pointer; user-select:none;
     transition:transform .07s, box-shadow .07s, border-color .15s, background .15s;
   }
   .ipa-opt:hover{ border-color:var(--line2); }
   .ipa-opt:active{ transform:translateY(4px); box-shadow:0 0 0 var(--line); }
-  .ipa-opt.ok{ border-color:var(--green); background:var(--green-t); color:var(--green-d); box-shadow:0 4px 0 #cbeab8; }
-  .ipa-opt.no{ border-color:#ff9c9c; background:#fff2f2; color:#e35b5b; box-shadow:0 4px 0 #ffd6d6; animation:diShake .36s; }
+  .ipa-opt.ok{ border-color:var(--green); background:var(--green-t); color:var(--green-d); box-shadow:0 4px 0 #CBE7CD; }
+  .ipa-opt.no{ border-color:#F29B95; background:#FDF0EE; color:#CE4B44; box-shadow:0 4px 0 #F9D5D2; animation:diShake .36s; }
   @keyframes diShake{
     0%,100%{ transform:translateX(0) } 20%{ transform:translateX(-8px) }
     40%{ transform:translateX(7px) } 60%{ transform:translateX(-5px) } 80%{ transform:translateX(3px) }
@@ -143,7 +144,7 @@
   }
   .ipa-stars{ display:flex; align-items:center; gap:2px; }
   .ipa-stars .st{ width:15px; height:15px; }
-  .ipa-stars .more{ margin-left:3px; font-size:12px; font-weight:900; color:#b58a00; }
+  .ipa-stars .more{ margin-left:3px; font-size:12px; font-weight:900; color:#946F0F; }
   .ipa-again{
     display:none; margin-top:18px;
     background:var(--accent); color:#fff;
@@ -157,9 +158,9 @@
 
   .ipa-tip{
     margin-top:16px; padding:12px 16px; border-radius:14px;
-    background:#FFF8EC; color:#8A6A3A; font-size:12.5px; line-height:1.8;
+    background:#FEF5E4; color:#80603F; font-size:12.5px; line-height:1.8;
   }
-  .ipa-tip b{ color:#7a5522; }
+  .ipa-tip b{ color:#6B4B2C; }
 
   /* 易混对比 */
   .ipa-pairs{ display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; margin-top:12px; }
@@ -170,8 +171,8 @@
     transition:transform .1s, box-shadow .1s, border-color .15s;
   }
   .ipa-pair:hover{ transform:translateY(-2px); box-shadow:0 5px 0 var(--line); border-color:var(--line2); }
-  .ipa-pair .pp{ font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; font-weight:700; font-size:17px; color:var(--accent-d); }
-  .ipa-pair .pw{ font-family:"Nunito",sans-serif; font-weight:800; font-size:13px; color:var(--ink2); }
+  .ipa-pair .pp{ font-family:var(--font-cn); font-weight:700; font-size:17px; color:var(--accent-d); }
+  .ipa-pair .pw{ font-family:var(--font-cn); font-weight:800; font-size:13px; color:var(--ink2); }
   .ipa-pair .sep{ width:1px; height:26px; background:var(--line); }
 
   @media (max-width:720px){
@@ -187,6 +188,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="年年学习角">
 <script src="../assets/pwa.js" defer></script>
+<link rel="stylesheet" href="../assets/typo.css?v=1231">
+  <link rel="stylesheet" href="../assets/pastelki.css?v=20261231">
 </head>
 <body class="t-en">
 
@@ -461,7 +464,7 @@ var ALL = VOW_M.concat(VOW_D, CONS);
 var qNo = 0, right = 0, stars = 0, locked = false, ans = null;
 
 function starSVG(){
-  return '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 15.1 9l7 1-5 4.9 1.2 6.9L12 18.5 5.7 21.8 6.9 14.9l-5-4.9 7-1Z" fill="#ffc800"/></svg>';
+  return '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 15.1 9l7 1-5 4.9 1.2 6.9L12 18.5 5.7 21.8 6.9 14.9l-5-4.9 7-1Z" fill="#F6C945"/></svg>';
 }
 function renderStars(){
   var n = Math.min(stars, 10);

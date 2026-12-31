@@ -17,11 +17,11 @@
   }
   .letters{ display:flex; align-items:baseline; gap:14px; }
   .big{
-    font-family:"Nunito",Georgia,serif; font-weight:900; letter-spacing:-2px;
+    font-family:var(--font-cn); font-weight:900; letter-spacing:-2px;
     font-size:clamp(78px,15vw,124px); line-height:1; color:var(--accent);
   }
   .small{
-    font-family:"Nunito",Georgia,serif; font-weight:900;
+    font-family:var(--font-cn); font-weight:900;
     font-size:clamp(44px,8vw,68px); line-height:1; color:var(--accent); opacity:.45;
   }
   .saybtns{ display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; justify-content:center; }
@@ -37,12 +37,12 @@
 
   .drills{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:14px 0 4px; }
   .drills button{
-    border:2px dashed var(--accent-t); background:var(--accent-bg, #f2fbec); color:var(--accent-d);
+    border:2px dashed var(--accent-t); background:var(--accent-bg, #EEF7EA); color:var(--accent-d);
     padding:10px 20px; border-radius:var(--r-pill); cursor:pointer;
     font-family:var(--font-cn); font-size:14px; letter-spacing:.4px; font-weight:700;
     transition:transform .07s, border-color .15s, background .15s, box-shadow .15s;
   }
-  .drills button:hover{ background:#eaf7df; }
+  .drills button:hover{ background:#E6F3E1; }
   .drills button:active{ transform:scale(.97); }
   .drills button.playing{
     border-style:solid; background:var(--accent); color:#fff; border-color:var(--accent-d);
@@ -74,9 +74,9 @@
   }
   .word:hover{ transform:translateY(-2px); box-shadow:0 6px 0 var(--line); border-color:var(--line2); }
   .word:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--line); }
-  .word.speaking{ border-color:var(--gold); background:#fffbe9; box-shadow:0 4px 0 #f0dfa8; }
+  .word.speaking{ border-color:var(--gold); background:#FEF7DE; box-shadow:0 4px 0 #F3E3B5; }
   .emoji{ font-size:44px; line-height:1.1; }
-  .en{ font-family:"Nunito",sans-serif; font-size:21px; font-weight:900; letter-spacing:.3px; color:var(--ink); margin-top:4px; overflow-wrap:anywhere; }
+  .en{ font-family:var(--font-cn); font-size:21px; font-weight:900; letter-spacing:.3px; color:var(--ink); margin-top:4px; overflow-wrap:anywhere; }
   .cn{ font-size:12.5px; color:var(--ink3); margin-top:3px; }
 
   .row{ display:flex; justify-content:space-between; align-items:center; width:100%; margin-top:22px; gap:10px; }
@@ -89,7 +89,7 @@
   .nav:hover{ filter:brightness(1.06); }
   .nav:active{ transform:translateY(4px); box-shadow:0 0 0 var(--accent-d); }
   .dots{ display:flex; gap:5px; flex-wrap:wrap; justify-content:center; max-width:100%; }
-  .dot{ width:8px; height:8px; border-radius:50%; background:#e5e5e5; cursor:pointer; transition:.15s; }
+  .dot{ width:8px; height:8px; border-radius:50%; background:#EFE4D2; cursor:pointer; transition:.15s; }
   .dot:hover{ background:var(--line2); }
   .dot.on{ background:var(--accent); transform:scale(1.3); }
 
@@ -101,7 +101,7 @@
     flex-direction:column; align-items:center;
   }
   .quiz .q{ font-family:var(--font-cn); font-size:17px; color:var(--ink2); text-align:center; }
-  .quiz .q b{ font-family:"Nunito",sans-serif; font-size:24px; color:var(--accent-d); }
+  .quiz .q b{ font-family:var(--font-cn); font-size:24px; color:var(--accent-d); }
   .opts{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; width:100%; max-width:480px; margin-top:18px; }
   .opt{
     background:#fff; border:2px solid var(--line); border-radius:var(--r-md);
@@ -113,14 +113,14 @@
   .opt:active{ transform:translateY(4px); box-shadow:0 0 0 var(--line); }
   .opt .emoji{ font-size:34px; }
   .opt .en{ font-size:16px; }
-  .opt.ok{ border-color:var(--green); background:var(--green-t); box-shadow:0 4px 0 #cbeab8; }
-  .opt.no{ border-color:#ff9c9c; background:#fff2f2; box-shadow:0 4px 0 #ffd6d6; animation:diShake .36s; }
+  .opt.ok{ border-color:var(--green); background:var(--green-t); box-shadow:0 4px 0 #CBE7CD; }
+  .opt.no{ border-color:#F29B95; background:#FDF0EE; box-shadow:0 4px 0 #F9D5D2; animation:diShake .36s; }
   @keyframes diShake{
     0%,100%{ transform:translateX(0) } 20%{ transform:translateX(-8px) }
     40%{ transform:translateX(7px) } 60%{ transform:translateX(-5px) } 80%{ transform:translateX(3px) }
   }
   .score{
-    margin-top:16px; font-family:"Nunito",var(--font-cn); font-size:13.5px;
+    margin-top:16px; font-family:var(--font-cn); font-size:13.5px;
     color:var(--ink3); font-weight:700;
   }
   @media (max-width:620px){
@@ -135,6 +135,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="年年学习角">
 <script src="../assets/pwa.js" defer></script>
+<link rel="stylesheet" href="../assets/typo.css?v=1231">
+  <link rel="stylesheet" href="../assets/pastelki.css?v=20261231">
 </head>
 <body class="t-en">
 
