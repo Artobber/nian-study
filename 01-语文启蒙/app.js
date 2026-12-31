@@ -518,7 +518,6 @@
     h += '<div class="words">' + it.w.map(function (w, i) {
       return '<button class="word" data-i="' + i + '">' + esc(w) + '</button>';
     }).join('') + '</div>';
-    h += '<div class="hint">' + esc(it.h) + '</div>';
     h += '<div class="actions">' +
       '<button class="btn ghost" id="b-listen"><span class="spk">' + spkIco() + '</span> 再听一遍</button>' +
       '<button class="btn" id="b-next">写一写 →</button>' +
