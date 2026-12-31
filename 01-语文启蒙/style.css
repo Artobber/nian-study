@@ -132,12 +132,12 @@ a{text-decoration:none}
 }
 .today-ring .num span{font-size:10px;font-weight:700;color:var(--muted);margin-top:1px}
 
-/* 三张小结卡 */
-.mini-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+/* 四张小结卡：一排四个 */
+.mini-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 .mini{
   background:#fff;border:2px solid var(--line);border-radius:16px;
-  padding:13px 15px;box-shadow:0 2px 0 var(--line);cursor:pointer;
-  display:flex;align-items:center;gap:11px;
+  padding:13px 13px;box-shadow:0 2px 0 var(--line);cursor:pointer;
+  display:flex;align-items:center;gap:10px;min-width:0;
   transition:transform .1s,box-shadow .1s;
 }
 .mini:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--line)}
@@ -485,7 +485,7 @@ a{text-decoration:none}
   .hz{font-size:140px}
   .write-area{width:262px;height:262px}
   .opt{height:88px;font-size:48px}
-  .mini-row{grid-template-columns:1fr;gap:9px}
+  .mini-row{grid-template-columns:repeat(2,1fr);gap:9px}
   .mini{padding:11px 13px}
 }
 

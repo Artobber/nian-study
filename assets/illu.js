@@ -514,6 +514,20 @@
       '</svg>';
   }
 
+  /* 绿色小本子（错题本入口用）：绿封面 + 白标签 + 金书签，和书堆/气泡/铅笔同一套画法 */
+  function objNotebook() {
+    return '<svg viewBox="0 0 120 120" aria-hidden="true" preserveAspectRatio="xMidYMid meet">' +
+      '<rect x="28" y="16" width="62" height="88" rx="11" fill="' + ACC + '"/>' +
+      '<path d="M78 16h1a11 11 0 0 1 11 11v66a11 11 0 0 1-11 11h-1V16Z" fill="' + ACCD + '" opacity=".32"/>' +
+      '<path d="M28 29a13 13 0 0 1 13-13h1v88h-1a13 13 0 0 1-13-13V29Z" fill="' + ACCD + '" opacity=".45"/>' +
+      '<circle cx="37" cy="36" r="3.2" fill="#fff"/><circle cx="37" cy="54" r="3.2" fill="#fff"/>' +
+      '<circle cx="37" cy="72" r="3.2" fill="#fff"/><circle cx="37" cy="90" r="3.2" fill="#fff"/>' +
+      '<rect x="50" y="40" width="30" height="36" rx="6" fill="#fff"/>' +
+      '<path d="M57 51h16M57 59h16M57 67h10" stroke="' + ACC + '" stroke-width="2.8" stroke-linecap="round" opacity=".7"/>' +
+      '<path d="M62 16h11v22l-5.5-5.5L62 38V16Z" fill="' + GOLD + '"/>' +
+      sp(97, 86, .85, GOLD) +
+      '</svg>';
+  }
   function objPuzzle() {
     return '<svg viewBox="0 0 120 120" aria-hidden="true" preserveAspectRatio="xMidYMid meet">' +
       '<path d="M24 24h26a9 9 0 1 1 20 0h26v26a9 9 0 1 0 0 20v26H70a9 9 0 1 1-20 0H24V70a9 9 0 1 0 0-20V24z" fill="' + ACC + '" opacity=".9"/>' +
@@ -733,6 +747,7 @@
       case 'obj-target': return objTarget();
       case 'obj-spark': return objSpark();
       case 'obj-bubble': return objBubble();
+      case 'obj-notebook': return objNotebook();
       case 'hero-cn': return heroCn();
       case 'hero-math': return heroMath();
       case 'hero-en': return heroEn();
