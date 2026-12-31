@@ -297,7 +297,7 @@
   function mkTagHtml(c) {
     var on = !!(mistakes()[c]);
     return '<span class="mk-tag' + (on ? ' on' : '') + '" role="button" aria-label="加入错题本" data-mk="' + esc(c) + '">' +
-      (on ? '✓' : '<i class="mk-dot"></i>') + '</span>';
+      '<i class="mk-dot"></i></span>';
   }
   function syncOptTags(root) {
     if (!root) return;
@@ -306,7 +306,7 @@
     for (var i = 0; i < tags.length; i++) {
       var on = !!m[tags[i].getAttribute('data-mk')];
       tags[i].classList.toggle('on', on);
-      tags[i].innerHTML = on ? '✓' : '<i class="mk-dot"></i>';
+      tags[i].innerHTML = '<i class="mk-dot"></i>';
     }
   }
   function bindOptTags(root) {
