@@ -29,33 +29,33 @@
 
 :root{
   /* 主色：整页只有一个绿（色值取自 abc.duolingo.com） */
-  --green:#F6C945;
-  --green-d:#D9A521;
-  --green-l:#FBE08F;
-  --green-tint:#FDF3D0;
-  --green-soft:#FBF6EC;
+  --green:#58cc02;
+  --green-d:#58a700;
+  --green-l:#a5ed6e;
+  --green-tint:#d7feb9;
+  --green-soft:#f7f7f7;
 
   /* 学科色（同样取自 abc.duolingo.com） */
-  --c-cn:#E5534B;      --c-cn-d:#C43C35;      --c-cn-t:#FBE3DF;
-  --c-math:#9B6BC9;    --c-math-d:#7A4CAE;    --c-math-t:#EFE4FA;
-  --c-en:#4A90D9;      --c-en-d:#316FB8;      --c-en-t:#DFECFA;
-  --c-music:#F28C38;   --c-music-d:#C9661A;   --c-music-t:#FDE7D3;
-  --c-sport:#5BB36A;   --c-sport-d:#3C8F4D;   --c-sport-t:#DFF1E1;
+  --c-cn:#58cc02;      --c-cn-d:#58a700;      --c-cn-t:#d7feb9;
+  --c-math:#9069cd;    --c-math-d:#7550b3;    --c-math-t:#ede4f9;
+  --c-en:#1cb0f6;      --c-en-d:#1899d6;      --c-en-t:#ddf4ff;
+  --c-music:#ff9600;   --c-music-d:#e08600;   --c-music-t:#fff0d9;
+  --c-sport:#ff4b4b;   --c-sport-d:#ea2b2b;   --c-sport-t:#ffe4e4;
 
   /* 插图用别名：首页整页只有一个主色，就是品牌绿 */
   --accent:var(--green); --accent-d:var(--green-d); --accent-t:var(--green-tint);
 
-  --gold:#F6C945;      --gold-d:#D9A521;
-  --pink:#F4A3B4;
+  --gold:#ffc800;      --gold-d:#e5b200;
+  --pink:#ff8fb1;
 
-  /* 中性色：主文字 #4B4453 是 ABC 页面里出现最多的一个色 */
-  --ink:#4B4453;
-  --ink2:#7A7085;
-  --ink3:#A69CAE;
-  --line:#EFE4D2;
-  --line2:#E0D1B8;
-  --bg:#FBF6EC;
-  --bg2:#F6EEDF;
+  /* 中性色：主文字 #4b4b4b 是 ABC 页面里出现最多的一个色 */
+  --ink:#4b4b4b;
+  --ink2:#777777;
+  --ink3:#afafaf;
+  --line:#e5e5e5;
+  --line2:#d8d8d8;
+  --bg:#ffffff;
+  --bg2:#f7f7f7;
 
   /* 圆角 */
   --r-lg:20px;
@@ -68,7 +68,7 @@
   --font-d: "Nunito","MaoKenTangYuan","PingFang SC","Microsoft YaHei",sans-serif;
   --font-cn: "MaoKenTangYuan","Nunito","PingFang SC","Microsoft YaHei",sans-serif;
 
-  --sh-card: 0 3px 0 #E8DBC3;
+  --sh-card: 0 2px 0 var(--line);
 }
 
 *,*::before,*::after{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -177,7 +177,7 @@ img{ display:block; max-width:100%; }
 .goal-top .goal-count{ font-weight:900; font-family:var(--font-cn); color:var(--green-d); }
 
 .bar{
-  height:16px; border-radius:var(--r-pill); background:#EFE4D2; overflow:hidden;
+  height:16px; border-radius:var(--r-pill); background:#e5e5e5; overflow:hidden;
   position:relative;
 }
 .bar-fill{
@@ -229,7 +229,7 @@ img{ display:block; max-width:100%; }
   pointer-events:none; z-index:0; overflow:visible;
 }
 .path-svg path{
-  fill:none; stroke:#E9DCC7; stroke-width:8; stroke-linecap:round;
+  fill:none; stroke:#e0e0e0; stroke-width:8; stroke-linecap:round;
   stroke-dasharray:0.1 12;
 }
 
@@ -275,7 +275,7 @@ img{ display:block; max-width:100%; }
 }
 
 .node-label{
-  font-size:12.5px; font-weight:700; color:#9A90A2; letter-spacing:.5px;
+  font-size:12.5px; font-weight:700; color:#9a9a9a; letter-spacing:.5px;
   font-family:var(--font-cn);
 }
 .node-wrap[data-state="now"] .node-label{ color:var(--c); }
@@ -305,7 +305,7 @@ img{ display:block; max-width:100%; }
 .node.trophy{ background:var(--gold); box-shadow:0 6px 0 var(--gold-d); }
 .node.trophy::after{ background:rgba(255,255,255,.28); }
 .node-wrap[data-state="todo"] .node.trophy{
-  background:#F1E8D9; color:#CFC6D3; box-shadow:0 6px 0 #E4D6BF;
+  background:#ededed; color:#cfcfcf; box-shadow:0 6px 0 #dcdcdc;
 }
 .node-wrap[data-state="done"] .node.trophy{
   animation:goldGlow 2.6s ease-in-out infinite;
@@ -458,13 +458,13 @@ img{ display:block; max-width:100%; }
 .btn:hover{ filter:brightness(1.06); }
 .btn:active{ transform:translateY(4px); box-shadow:0 0 0 var(--green-d); }
 .btn.block{ width:100%; }
-.btn.done{ background:#EFE4D2; color:#A69CAE; box-shadow:0 4px 0 #E0D1B8; }
+.btn.done{ background:#e5e5e5; color:#afafaf; box-shadow:0 4px 0 #d8d8d8; }
 .btn.ghost{
   background:#fff; color:var(--ink2); border:2px solid var(--line);
   box-shadow:0 3px 0 var(--line);
 }
 .btn.ghost:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line); }
-.btn.gold{ background:var(--gold); color:#6E5410; box-shadow:0 4px 0 var(--gold-d); }
+.btn.gold{ background:var(--gold); color:#7a5c00; box-shadow:0 4px 0 var(--gold-d); }
 
 /* ============================================================
    9. 课程弹层（点节点后弹出）
@@ -534,7 +534,7 @@ img{ display:block; max-width:100%; }
    ============================================================ */
 .celebrate{
   position:fixed; inset:0; z-index:300; display:none;
-  background:linear-gradient(170deg,#6EC27C 0%,#5BB36A 42%,#3C8F4D 100%);
+  background:linear-gradient(170deg,#61cf35 0%,#56c22b 42%,#479e20 100%);
   padding:24px; overflow-y:auto;
 }
 .celebrate.on{ display:flex; animation:fadeIn .2s ease; }
@@ -610,11 +610,11 @@ img{ display:block; max-width:100%; }
 /* ============================================================
    12. 学科色映射（给节点和卡片共用）
    ============================================================ */
-.n-cn   { --c:var(--c-cn);    --cd:var(--c-cn-d);    --ct:var(--c-cn-t);    --ctd:#F5C5C0; }
-.n-math { --c:var(--c-math);  --cd:var(--c-math-d);  --ct:var(--c-math-t);  --ctd:#E2D3F2; }
-.n-en   { --c:var(--c-en);    --cd:var(--c-en-d);    --ct:var(--c-en-t);    --ctd:#C7E2F7; }
-.n-music{ --c:var(--c-music); --cd:var(--c-music-d); --ct:var(--c-music-t); --ctd:#FBDDB6; }
-.n-sport{ --c:var(--c-sport); --cd:var(--c-sport-d); --ct:var(--c-sport-t); --ctd:#C4E2C8; }
+.n-cn   { --c:var(--c-cn);    --cd:var(--c-cn-d);    --ct:var(--c-cn-t);    --ctd:#c6f0a4; }
+.n-math { --c:var(--c-math);  --cd:var(--c-math-d);  --ct:var(--c-math-t);  --ctd:#e0d0f5; }
+.n-en   { --c:var(--c-en);    --cd:var(--c-en-d);    --ct:var(--c-en-t);    --ctd:#c6e9fb; }
+.n-music{ --c:var(--c-music); --cd:var(--c-music-d); --ct:var(--c-music-t); --ctd:#ffe1b5; }
+.n-sport{ --c:var(--c-sport); --cd:var(--c-sport-d); --ct:var(--c-sport-t); --ctd:#ffd4d4; }
 
 /* ============================================================
    13. 吉祥物：小绿芽（原创形象）
@@ -650,8 +650,8 @@ img{ display:block; max-width:100%; }
 
 ::-webkit-scrollbar{ width:11px; height:11px; }
 ::-webkit-scrollbar-track{ background:#fff; }
-::-webkit-scrollbar-thumb{ background:#E4D6BF; border-radius:6px; border:3px solid #fff; }
-::-webkit-scrollbar-thumb:hover{ background:#C4BAC8; }
+::-webkit-scrollbar-thumb{ background:#dcdcdc; border-radius:6px; border:3px solid #fff; }
+::-webkit-scrollbar-thumb:hover{ background:#c8c8c8; }
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{

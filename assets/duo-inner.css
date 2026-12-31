@@ -29,26 +29,26 @@
 
 /* ---------- 令牌 ---------- */
 :root{
-  --green:#5BB36A;  --green-d:#3C8F4D;  --green-l:#93D39D;
-  --green-t:#DDF0DF; --green-s:#F6EEDF;
+  --green:#58cc02;  --green-d:#58a700;  --green-l:#a5ed6e;
+  --green-t:#d7feb9; --green-s:#f7f7f7;
 
   /* 学科基色（每页用 <body class="t-cn"> 之类切换 --accent） */
-  --cn:#E5534B;    --cn-d:#C43C35;    --cn-t:#FBE3DF;
-  --math:#9B6BC9;  --math-d:#7A4CAE;  --math-t:#EFE4FA;
-  --en:#4A90D9;    --en-d:#316FB8;    --en-t:#DFECFA;
-  --music:#F28C38; --music-d:#C9661A; --music-t:#FDE7D3;
-  --sport:#5BB36A; --sport-d:#3C8F4D; --sport-t:#DFF1E1;
-  --poem:#E07E9B;  --poem-d:#B9577A;  --poem-t:#FBE4EB;
+  --cn:#58cc02;    --cn-d:#58a700;    --cn-t:#d7feb9;
+  --math:#9069cd;  --math-d:#7550b3;  --math-t:#ede4f9;
+  --en:#1cb0f6;    --en-d:#1899d6;    --en-t:#ddf4ff;
+  --music:#ff9600; --music-d:#e08600; --music-t:#fff0d9;
+  --sport:#ff4b4b; --sport-d:#ea2b2b; --sport-t:#ffe4e4;
+  --poem:#22b8a6;  --poem-d:#199384;  --poem-t:#dcf6f2;
 
   --accent:var(--cn); --accent-d:var(--cn-d); --accent-t:var(--cn-t);
 
-  --gold:#F6C945;  --gold-d:#D9A521;  --pink:#F4A3B4;
+  --gold:#ffc800;  --gold-d:#e5b200;  --pink:#ff8fb1;
 
-  --ink:#4B4453;   --ink2:#7A7085;   --ink3:#A69CAE;
-  --line:#EFE4D2;  --line2:#E0D2B9;
-  --bg:#FBF6EC;    --bg2:#F6EEDF;
+  --ink:#4b4b4b;   --ink2:#777777;   --ink3:#afafaf;
+  --line:#e5e5e5;  --line2:#d5d5d5;
+  --bg:#fff;       --bg2:#f7f7f7;
 
-  --r-lg:24px; --r-md:20px; --r-sm:14px; --r-pill:999px;
+  --r-lg:20px; --r-md:16px; --r-sm:12px; --r-pill:999px;
 
   --font:"Nunito","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
   --font-d:"Nunito","MaoKenTangYuan","PingFang SC","Microsoft YaHei",sans-serif;
@@ -128,7 +128,7 @@ img,svg{ display:block; max-width:100%; }
 }
 .di-pill > *{ display:block; width:16px; height:16px; }
 .di-pill svg{ width:100%; height:100%; }
-.di-pill.gold{ background:#FDF3D0; color:#946F0F; }
+.di-pill.gold{ background:#fff8e0; color:#b58a00; }
 
 /* 小胶囊链接（返回、跳转） */
 .di-chip{
@@ -257,11 +257,11 @@ img,svg{ display:block; max-width:100%; }
 .di-opt:active{ transform:translateY(4px); box-shadow:0 0 0 var(--line); }
 .di-opt.ok{
   border-color:var(--green); background:var(--green-t); color:var(--green-d);
-  box-shadow:0 4px 0 #CBE7CD;
+  box-shadow:0 4px 0 #cbeab8;
 }
 .di-opt.no{
-  border-color:#F29B95; background:#FDF0EE; color:#CE4B44;
-  box-shadow:0 4px 0 #F9D5D2; animation:diShake .36s;
+  border-color:#ff9c9c; background:#fff2f2; color:#e35b5b;
+  box-shadow:0 4px 0 #ffd6d6; animation:diShake .36s;
 }
 @keyframes diShake{
   0%,100%{ transform:translateX(0) }
@@ -276,7 +276,7 @@ img,svg{ display:block; max-width:100%; }
 /* ---------- 进度 ---------- */
 .di-prog{ display:flex; align-items:center; gap:12px; margin:16px 0 4px; }
 .di-prog-track{
-  flex:1; height:14px; border-radius:var(--r-pill); background:#EFE5D4; overflow:hidden;
+  flex:1; height:14px; border-radius:var(--r-pill); background:#e8e8e8; overflow:hidden;
 }
 .di-prog-fill{
   display:block; height:100%; width:0; border-radius:var(--r-pill);
@@ -319,7 +319,7 @@ img,svg{ display:block; max-width:100%; }
   padding:12px 14px; font-size:12.5px; color:var(--ink2); line-height:1.75;
 }
 .di-tip b{ color:var(--ink); }
-.di-tip.warn{ background:#FEF5E4; color:#80603F; }
+.di-tip.warn{ background:#fff8ec; color:#8a6a3a; }
 
 /* ---------- 浮层小提示（答对时弹一下，页面里没有元素也能自己建） ---------- */
 .di-toast{
@@ -369,7 +369,7 @@ img,svg{ display:block; max-width:100%; }
 .di-done p{ font-size:13.5px; color:var(--ink2); margin-top:6px; }
 .di-done-stars{ display:flex; justify-content:center; gap:6px; margin:14px 0 4px; }
 .di-done-stars svg{ width:44px; height:44px; }
-.di-done-stars .s{ color:#EDE2D0; }
+.di-done-stars .s{ color:#e6e6e6; }
 .di-done-stars .s.lit{ color:var(--gold); animation:diPop .5s cubic-bezier(.22,1,.36,1) backwards; }
 .di-done-stars .s.lit:nth-child(2){ animation-delay:.14s; }
 .di-done-stars .s.lit:nth-child(3){ animation-delay:.28s; }
@@ -388,8 +388,8 @@ img,svg{ display:block; max-width:100%; }
 
 ::-webkit-scrollbar{ width:11px; height:11px; }
 ::-webkit-scrollbar-track{ background:#fff; }
-::-webkit-scrollbar-thumb{ background:#E4D6BF; border-radius:6px; border:3px solid #fff; }
-::-webkit-scrollbar-thumb:hover{ background:#C4BAC8; }
+::-webkit-scrollbar-thumb{ background:#dcdcdc; border-radius:6px; border:3px solid #fff; }
+::-webkit-scrollbar-thumb:hover{ background:#c8c8c8; }
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{

@@ -39,9 +39,9 @@
   var REVIEW_N = 10;    /* 随机复习每次抽出的字数 */
   var BY_CHAR = {};
   ALL.forEach(function (it) { BY_CHAR[it.c] = it; });
-  var UNIT_COLORS = ['#E98052', '#5FB878', '#6A9FD6', '#E4685C', '#F6C945',
-    '#9B8BC9', '#DC8AA2', '#D684A2', '#8CA84E', '#B98A5E',
-    '#E9A23B', '#7A8FD9', '#DC8AA2', '#C084A8', '#8DA33B'];
+  var UNIT_COLORS = ['#F0824F', '#5FB878', '#6FA8DC', '#E4685C', '#F4C251',
+    '#9B8BD4', '#4FB3A8', '#E08CB0', '#8CA84E', '#B98A5E',
+    '#E9A23B', '#7A8FD9', '#59B7A6', '#C77FA8', '#8DA33B'];
 
   /* 答对时的浮层小提示。自己建元素，不依赖任何外部组件 */
   var __ttEl = null, __ttTimer = null;
@@ -537,7 +537,7 @@
     var t = $('hwTarget');
     if (!t) return;
     if (!window.HanziWriter || !STROKES[it.c]) {
-      t.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-cn);font-size:150px;color:#EFE4D4">' + esc(it.c) + '</div>';
+      t.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-cn);font-size:150px;color:#EFE3D6">' + esc(it.c) + '</div>';
       return;
     }
     var size = t.clientWidth || 300;
@@ -547,9 +547,9 @@
         height: size,
         padding: 14,
         showOutline: true,
-        strokeColor: '#E98052',
-        radicalColor: '#E98052',
-        outlineColor: '#E6D6C0',
+        strokeColor: '#F0824F',
+        radicalColor: '#F0824F',
+        outlineColor: '#E4D5BE',
         strokeAnimationSpeed: 1.2,
         delayBetweenStrokes: 380,
         charDataLoader: function (ch, onLoad) {
@@ -559,7 +559,7 @@
       });
       writer.animateCharacter();
     } catch (e) {
-      t.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-cn);font-size:150px;color:#EFE4D4">' + esc(it.c) + '</div>';
+      t.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-cn);font-size:150px;color:#EFE3D6">' + esc(it.c) + '</div>';
     }
   }
   function playStrokes(it) {
@@ -923,7 +923,7 @@
     var box = $('confetti');
     if (!box) return;
     box.innerHTML = '';
-    var colors = ['#E98052', '#F6C945', '#5FB878', '#6A9FD6', '#E4685C', '#9B8BC9'];
+    var colors = ['#F0824F', '#F4C251', '#5FB878', '#6FA8DC', '#E4685C', '#9B8BD4'];
     for (var i = 0; i < 64; i++) {
       var p = document.createElement('i');
       p.style.left = (Math.random() * 100) + '%';
@@ -1068,8 +1068,8 @@
           sheetWriter = window.HanziWriter.create(t, it.c, {
             width: 168, height: 168, padding: 8,
             showOutline: true,
-            strokeColor: '#E98052',
-            outlineColor: '#E6D6C0',
+            strokeColor: '#F0824F',
+            outlineColor: '#E4D5BE',
             strokeAnimationSpeed: 1.2,
             delayBetweenStrokes: 340,
             charDataLoader: function (ch, onLoad) { onLoad(STROKES[ch] || null); }

@@ -2,7 +2,7 @@
 body {
   font-family:var(--font-cn);
   margin: 0;
-  background: #EFF6FD;
+  background: #f0f9ff;
 }
 .flex { display: flex; }
 .flex-center { display: flex; align-items: center; justify-content: center; }
@@ -42,12 +42,12 @@ select, button {
   padding: 6px 16px;
   font-size: 18px;
   border-radius: 8px;
-  border: 2px solid #5BB36A;
+  border: 2px solid #4CAF50;
   background: white;
   cursor: pointer;
 }
 button.on {
-  background: #D3E6D5;
+  background: #cfe1c5;
 }
 
 button:active {
@@ -94,7 +94,7 @@ button:active {
   text-align: center;
   margin-left: 4px;
   padding: 5px 6px;
-  background: #FBF0DF;
+  background: #fff3e0;
   border-radius: 6px;
   transition: all 0.3s;
 }
@@ -103,13 +103,13 @@ button:active {
 }
 
 .correct {
-  background: #CFE8D1 !important;
-  border: 2px solid #5BB36A;
+  background: #c8e6c9 !important;
+  border: 2px solid #4CAF50;
 }
 
 .wrong {
-  background: #FBEDEC !important;
-  border: 2px solid #E5534B;
+  background: #ffebee !important;
+  border: 2px solid #f44336;
 }
 
 .number-pad {
@@ -130,12 +130,12 @@ button:active {
   font-family:var(--font-cn);
   text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
   border-radius: 15px;
-  background: linear-gradient(145deg, #F4A3B4, #9CCBEA);
-  /* background: #4E7F58; */
+  background: linear-gradient(145deg, #FFB6C1, #87CEEB);
+  /* background: #538063; */
   box-shadow: 0 6px 10px rgba(255,182,193,0.3);
-  border: 4px solid #EE8FA8;
+  border: 4px solid #FF69B4;
   border-style: dotted;
-  color: #4B4453;
+  color: #2d3436;
   width: 15%;
   margin: 0 0.7% 8px;
   transition: all 0.2s;
@@ -147,11 +147,11 @@ button:active {
 
 .number-pad button:active {
   transform: scale(0.95);
-  background: #F5A85C;
+  background: #ffb347;
 }
 
 .number-pad button.btn-del {
-  background: #F8CFD2;
+  background: #ffcdd2;
   border-color: #ef9a9a;
   font-size: 24px;
   padding: 10px;
@@ -162,7 +162,7 @@ button:active {
   justify-content: flex-end;
   padding-right: 6px;
   font-weight: bold;
-  color: #E87E97;
+  color: #ff6f91;
   font-size: 0;
 }
 

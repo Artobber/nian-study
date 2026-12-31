@@ -49,7 +49,7 @@
     transition:transform .1s, box-shadow .1s, border-color .18s, background .18s;
   }
   .task:hover{ transform:translateY(-2px); box-shadow:0 5px 0 var(--line); }
-  .task.done{ border-color:var(--accent); background:var(--accent-t); box-shadow:0 3px 0 #F7C3BD; }
+  .task.done{ border-color:var(--accent); background:var(--accent-t); box-shadow:0 3px 0 #ffc9c9; }
   .task .top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
   .task .nm{
     font-family:var(--font-cn); font-size:16px; letter-spacing:.4px; line-height:1.45;
@@ -76,9 +76,9 @@
   .task .go:active{ transform:translateY(3px); box-shadow:0 0 0 var(--accent-d); }
   .task.done .go{
     background:#fff; color:var(--accent-d);
-    border:2px solid var(--accent); box-shadow:0 3px 0 #F7C3BD; padding:9px;
+    border:2px solid var(--accent); box-shadow:0 3px 0 #ffc9c9; padding:9px;
   }
-  .task.done .go:active{ transform:translateY(3px); box-shadow:0 0 0 #F7C3BD; }
+  .task.done .go:active{ transform:translateY(3px); box-shadow:0 0 0 #ffc9c9; }
 
   /* ---------- 计时浮层 ---------- */
   .overlay{
@@ -162,7 +162,6 @@
 <meta name="apple-mobile-web-app-title" content="年年学习角">
 <script src="../assets/pwa.js" defer></script>
 <link rel="stylesheet" href="../assets/typo.css?v=1231">
-  <link rel="stylesheet" href="../assets/pastelki.css?v=20261231">
 </head>
 <body class="t-sport">
 

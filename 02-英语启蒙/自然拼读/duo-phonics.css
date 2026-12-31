@@ -1,7 +1,7 @@
 /* ============================================================
    自然拼读页皮肤覆盖层 duo-phonics.css
    放在 css/style.css 之后加载，只换外观，不动任何逻辑。
-   主色：英蓝 #4A90D9
+   主色：英蓝 #1cb0f6
    ============================================================ */
 
 @font-face{
@@ -31,31 +31,31 @@
   --font-sans:"Nunito","MaoKenTangYuan","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --font-display:"Nunito","MaoKenTangYuan","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
 
-  --bg-main:#FBF6EC;
+  --bg-main:#ffffff;
   --bg-card:#ffffff;
-  --text-main:#4B4453;
-  --text-muted:#7A7085;
-  --border-soft:#EFE4D2;
-  --accent:#4A90D9;
+  --text-main:#3c3c3c;
+  --text-muted:#6f6f6f;
+  --border-soft:#e5e5e5;
+  --accent:#1cb0f6;
 
-  --shadow-sm:0 2px 0 #EFE4D2;
-  --shadow-md:0 3px 0 #EFE4D2;
-  --shadow-lg:0 6px 0 #EFE4D2;
+  --shadow-sm:0 2px 0 #e5e5e5;
+  --shadow-md:0 3px 0 #e5e5e5;
+  --shadow-lg:0 6px 0 #e5e5e5;
 
   /* 插图（illu.js）用到的调色板，本页不加载 duo-inner.css，这里补齐 */
-  --accent-d:#316FB8;
-  --accent-t:#DFECFA;
-  --gold:#F6C945;
-  --pink:#F4A3B4;
-  --green:#5BB36A;
-  --green-d:#3C8F4D;
-  --green-l:#6EC27C;
-  --line:#EFE4D2;
-  --ink:#4B4453;
+  --accent-d:#1899d6;
+  --accent-t:#ddf4ff;
+  --gold:#ffc800;
+  --pink:#ff8fb1;
+  --green:#56c22b;
+  --green-d:#479e20;
+  --green-l:#61cf35;
+  --line:#e5e5e5;
+  --ink:#3c3c3c;
 }
 
 body{
-  background:#FBF6EC;
+  background:#fff;
   color:var(--text-main);
   font-family:var(--font-cn);
   -webkit-font-smoothing:antialiased;
@@ -111,10 +111,10 @@ h1,h2,h3,h4{
 .nav-link:hover{ color:var(--text-main); }
 .nav-link:active{ transform:translateY(3px); box-shadow:0 0 0 var(--border-soft); }
 .nav-link.active{
-  background:var(--accent); border-color:#316FB8; color:#fff;
-  box-shadow:0 3px 0 #316FB8;
+  background:var(--accent); border-color:#1899d6; color:#fff;
+  box-shadow:0 3px 0 #1899d6;
 }
-.nav-link.active:active{ box-shadow:0 0 0 #316FB8; }
+.nav-link.active:active{ box-shadow:0 0 0 #1899d6; }
 
 .nav-back{
   display:inline-flex; align-items:center;
@@ -133,10 +133,10 @@ h1,h2,h3,h4{
 
 /* ---------- 本地提示条 ---------- */
 #local-audio-note{
-  background:#FEF5E4 !important;
-  border:2px solid #FBE7C8 !important;
+  background:#fff8ec !important;
+  border:2px solid #ffe6bf !important;
   border-radius:14px !important;
-  color:#80603F !important;
+  color:#8a6a3a !important;
   font-family:var(--font-cn);
   font-size:12.5px !important;
   line-height:1.8 !important;
@@ -213,12 +213,12 @@ h1,h2,h3,h4{
 .btn:active{ transform:translateY(3px); box-shadow:0 0 0 var(--border-soft); }
 .btn-primary{
   background:var(--accent);
-  border-color:#316FB8;
+  border-color:#1899d6;
   color:#fff;
-  box-shadow:0 4px 0 #316FB8;
+  box-shadow:0 4px 0 #1899d6;
 }
 .btn-primary:hover{ color:#fff; filter:brightness(1.06); }
-.btn-primary:active{ transform:translateY(4px); box-shadow:0 0 0 #316FB8; }
+.btn-primary:active{ transform:translateY(4px); box-shadow:0 0 0 #1899d6; }
 
 .nav-btn{
   border-radius:14px;
@@ -231,10 +231,10 @@ h1,h2,h3,h4{
 }
 .nav-btn:hover:not(:disabled){ border-color:var(--accent); }
 .nav-btn:active:not(:disabled){ transform:translateY(3px); box-shadow:0 0 0 var(--border-soft); }
-.nav-btn:disabled{ opacity:.4; box-shadow:0 3px 0 #F3EBDD; background:#FAF5EA; }
+.nav-btn:disabled{ opacity:.4; box-shadow:0 3px 0 #efefef; background:#fafafa; }
 .nav-btn.next{
-  background:var(--accent); border-color:#316FB8; color:#fff;
-  box-shadow:0 3px 0 #316FB8;
+  background:var(--accent); border-color:#1899d6; color:#fff;
+  box-shadow:0 3px 0 #1899d6;
 }
 
 /* ---------- 练习区 ---------- */
@@ -247,7 +247,7 @@ h1,h2,h3,h4{
 .practice-ipa{ color:var(--accent); font-family:var(--font-cn); }
 .practice-note{
   color:var(--text-muted);
-  background:#F6EEDF;
+  background:#f7f7f7;
   border-radius:12px;
   padding:10px 14px;
   font-size:13px;
@@ -285,7 +285,7 @@ h1,h2,h3,h4{
   font-weight:900;
 }
 .pattern-box{
-  background:#F6EEDF;
+  background:#f7f7f7;
   border:2px solid var(--border-soft);
   border-radius:16px;
 }
@@ -300,7 +300,7 @@ h1,h2,h3,h4{
 .pattern-chip:active{ transform:translateY(3px); box-shadow:0 0 0 var(--border-soft); }
 .pattern-chip.active{
   border-color:var(--accent);
-  box-shadow:0 3px 0 #C4DFF5;
+  box-shadow:0 3px 0 #bfe7fb;
 }
 /* 音素彩色保持不变（有区分音素的功能意义） */
 .phoneme{ font-weight:900; }
@@ -316,7 +316,7 @@ h1,h2,h3,h4{
 .sentence-box:active,
 .sentence-box.active{
   border-color:var(--accent);
-  box-shadow:0 3px 0 #C4DFF5;
+  box-shadow:0 3px 0 #bfe7fb;
   transform:none;
 }
 .sentence-en{ color:var(--text-main); font-weight:800; }

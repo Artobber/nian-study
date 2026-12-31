@@ -42,8 +42,8 @@
   .group span svg{ width:100%; height:100%; display:block; }
   .group:hover{ border-color:var(--line2); }
   .group:active{ transform:translateY(3px); box-shadow:0 0 0 var(--line); }
-  .group.ok{ border-color:var(--green); background:var(--green-t); box-shadow:0 3px 0 #CBE7CD; }
-  .group.no{ border-color:#F29B95; background:#FDF0EE; box-shadow:0 3px 0 #F9D5D2; }
+  .group.ok{ border-color:var(--green); background:var(--green-t); box-shadow:0 3px 0 #cbeab8; }
+  .group.no{ border-color:#ff9c9c; background:#fff2f2; box-shadow:0 3px 0 #ffd6d6; }
 
   .equation{
     font-family:var(--font-cn); font-size:38px; font-weight:900;
@@ -54,9 +54,9 @@
   .dots{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin:6px 0 10px; }
   .dotrow{ background:var(--accent-t); border-radius:10px; padding:4px 6px; display:grid; place-items:center; }
   .dt{ display:block; width:16px; height:16px; border-radius:50%; }
-  .dt.a{ background:#F6C945; box-shadow:inset 0 -2px 0 rgba(0,0,0,.12); }
-  .dt.b{ background:#4A90D9; box-shadow:inset 0 -2px 0 rgba(0,0,0,.12); }
-  .dt.empty{ background:#fff; box-shadow:inset 0 0 0 2.5px #EFE4D2; }
+  .dt.a{ background:#ffc800; box-shadow:inset 0 -2px 0 rgba(0,0,0,.12); }
+  .dt.b{ background:#1cb0f6; box-shadow:inset 0 -2px 0 rgba(0,0,0,.12); }
+  .dt.empty{ background:#fff; box-shadow:inset 0 0 0 2.5px #e5e5e5; }
 
   .shape-stage{ display:flex; justify-content:center; align-items:center; margin:10px 0 4px; min-height:190px; }
   .shape-stage svg{ max-width:min(56vw,200px); height:auto; filter:drop-shadow(0 8px 16px rgba(0,0,0,.1)); animation:popIn .3s ease-out both; }
@@ -73,8 +73,8 @@
   }
   .opt:hover{ border-color:var(--line2); }
   .opt:active{ transform:translateY(4px); box-shadow:0 0 0 var(--line); }
-  .opt.ok{ border-color:var(--green); background:var(--green-t); color:var(--green-d); box-shadow:0 4px 0 #CBE7CD; }
-  .opt.no{ border-color:#F29B95; background:#FDF0EE; color:#CE4B44; box-shadow:0 4px 0 #F9D5D2; animation:diShake .36s; }
+  .opt.ok{ border-color:var(--green); background:var(--green-t); color:var(--green-d); box-shadow:0 4px 0 #cbeab8; }
+  .opt.no{ border-color:#ff9c9c; background:#fff2f2; color:#e35b5b; box-shadow:0 4px 0 #ffd6d6; animation:diShake .36s; }
   @keyframes diShake{
     0%,100%{ transform:translateX(0) } 20%{ transform:translateX(-8px) }
     40%{ transform:translateX(7px) } 60%{ transform:translateX(-5px) } 80%{ transform:translateX(3px) }
@@ -86,7 +86,7 @@
   }
   .stars{ display:flex; align-items:center; gap:2px; }
   .stars .st{ width:15px; height:15px; }
-  .stars .more{ margin-left:3px; font-size:12px; font-weight:900; color:#946F0F; }
+  .stars .more{ margin-left:3px; font-size:12px; font-weight:900; color:#b58a00; }
 
   .again{
     display:none; margin-top:18px;
@@ -116,10 +116,10 @@
     font-family:var(--font-cn); font-size:26px; font-weight:900; color:var(--ink);
     animation:popIn .26s cubic-bezier(.22,1,.36,1) both;
   }
-  .numtile.blank{ color:#C89117; border-style:dashed; border-color:#F8D283; background:#FEFBF3; }
+  .numtile.blank{ color:#e8a000; border-style:dashed; border-color:#ffd479; background:#fffdf5; }
   .numtile.blank.okfilled{
     color:var(--green-d); border-style:solid; border-color:var(--green);
-    background:var(--green-t); box-shadow:0 3px 0 #CBE7CD;
+    background:var(--green-t); box-shadow:0 3px 0 #cbeab8;
   }
   .numtile.big{ width:78px; height:78px; font-size:38px; }
   .splittop{ display:flex; align-items:center; justify-content:center; gap:12px; }
@@ -130,8 +130,8 @@
 
   .seqtray{ display:flex; gap:8px; justify-content:center; margin-bottom:8px; }
   .seqslot{
-    width:52px; height:56px; border-radius:12px; border:2px dashed #E4D6BF;
-    display:grid; place-items:center; background:#FAF5EA;
+    width:52px; height:56px; border-radius:12px; border:2px dashed #dcdcdc;
+    display:grid; place-items:center; background:#fafafa;
     font-family:var(--font-cn); font-size:24px; font-weight:900; color:var(--ink3);
   }
   .seqslot.filled{
@@ -142,7 +142,7 @@
 
   .chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px; min-height:34px; }
   .chips .chip{
-    background:var(--green-t); border:2px solid #CBE7CD; color:var(--green-d);
+    background:var(--green-t); border:2px solid #cbeab8; color:var(--green-d);
     border-radius:999px; padding:5px 15px;
     font-family:var(--font-cn); font-size:17px; font-weight:900;
     animation:popIn .24s ease-out both;
@@ -157,7 +157,6 @@
 <meta name="apple-mobile-web-app-title" content="年年学习角">
 <script src="../assets/pwa.js" defer></script>
 <link rel="stylesheet" href="../assets/typo.css?v=1231">
-  <link rel="stylesheet" href="../assets/pastelki.css?v=20261231">
 </head>
 <body class="t-math">
 
@@ -257,28 +256,28 @@ const QQ = []; // 不用于业务，仅占位
    这套图形的规矩：48 网格居中、同色系深浅两层、顶部偏左一点白色高光。 */
 const HL = '<ellipse cx="18.5" cy="15.5" rx="6.2" ry="4.2" fill="#fff" opacity=".42" transform="rotate(-28 18.5 15.5)"/>';
 const FIG = {
-  apple:  '<path d="M24 13.2c-2.4-3.4-6.6-4.6-10-3.2C9.4 11.8 6.4 16.2 6.4 21.2c0 9.4 7.6 19.4 17.6 19.4s17.6-10 17.6-19.4c0-5-3-9.4-7.6-11.2-3.4-1.4-7.6-.2-10 3.2Z" fill="#E5534B"/>' +
-          '<path d="M24.4 12.6c.6-4 3.8-6.6 7.8-6.2.2 4.2-3.2 7-7.8 6.2Z" fill="#5BB36A"/>' +
-          '<path d="M23.6 13.6c-.5-2.6-.5-4.4-.3-6.2" stroke="#3C8F4D" stroke-width="2.6" stroke-linecap="round" fill="none"/>' + HL,
-  ball:   '<circle cx="24" cy="26" r="16" fill="#4A90D9"/>' +
+  apple:  '<path d="M24 13.2c-2.4-3.4-6.6-4.6-10-3.2C9.4 11.8 6.4 16.2 6.4 21.2c0 9.4 7.6 19.4 17.6 19.4s17.6-10 17.6-19.4c0-5-3-9.4-7.6-11.2-3.4-1.4-7.6-.2-10 3.2Z" fill="#ff4b4b"/>' +
+          '<path d="M24.4 12.6c.6-4 3.8-6.6 7.8-6.2.2 4.2-3.2 7-7.8 6.2Z" fill="#58cc02"/>' +
+          '<path d="M23.6 13.6c-.5-2.6-.5-4.4-.3-6.2" stroke="#58a700" stroke-width="2.6" stroke-linecap="round" fill="none"/>' + HL,
+  ball:   '<circle cx="24" cy="26" r="16" fill="#1cb0f6"/>' +
           '<path d="M10.4 30.6a14.2 14.2 0 0 0 13.6 9.2c5.6 0 10.6-3.4 13-8.6" fill="none" ' +
-          'stroke="#2C6CB0" stroke-width="3" stroke-linecap="round" opacity=".35"/>' + HL,
+          'stroke="#0b8fd0" stroke-width="3" stroke-linecap="round" opacity=".35"/>' + HL,
   star:   '<path d="M24 8 29.6 19.4 42 21.2 33 30 35.2 42.4 24 36.4 12.8 42.4 15 30 6 21.2 18.4 19.4Z" ' +
-          'fill="#F6C945" stroke="#F6C945" stroke-width="3.4" stroke-linejoin="round"/>' + HL,
+          'fill="#ffc800" stroke="#ffc800" stroke-width="3.4" stroke-linejoin="round"/>' + HL,
   heart:  '<path d="M24 42C14.5 34.4 6 27.4 6 19c0-6.4 5-11 11-11 3.6 0 6.2 2 7 4.4C24.8 10 27.4 8 31 8c6 0 11 4.6 11 11 0 8.4-8.5 15.4-18 23Z" ' +
-          'fill="#F4A3B4" stroke="#F4A3B4" stroke-width="3" stroke-linejoin="round"/>' + HL,
-  flower: '<g fill="#F4A3B4"><circle cx="24" cy="12.5" r="8.2"/><circle cx="35.4" cy="20.6" r="8.2"/>' +
+          'fill="#ff8fb1" stroke="#ff8fb1" stroke-width="3" stroke-linejoin="round"/>' + HL,
+  flower: '<g fill="#ff8fb1"><circle cx="24" cy="12.5" r="8.2"/><circle cx="35.4" cy="20.6" r="8.2"/>' +
           '<circle cx="31" cy="34" r="8.2"/><circle cx="17" cy="34" r="8.2"/><circle cx="12.6" cy="20.6" r="8.2"/></g>' +
-          '<circle cx="24" cy="24" r="6.6" fill="#F6C945"/>',
-  leaf:   '<path d="M41 7C20 7 7 18 7 30.5 7 36.6 11.4 41 17.5 41 30 41 41 28 41 7Z" fill="#5BB36A"/>' +
+          '<circle cx="24" cy="24" r="6.6" fill="#ffc800"/>',
+  leaf:   '<path d="M41 7C20 7 7 18 7 30.5 7 36.6 11.4 41 17.5 41 30 41 41 28 41 7Z" fill="#58cc02"/>' +
           '<path d="M35 13C26 22 20 30 14 38" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>',
-  drop:   '<path d="M24 6c8.4 10 14 16.6 14 23.4A14 14 0 0 1 10 29.4C10 22.6 15.6 16 24 6Z" fill="#4A90D9"/>' + HL,
-  cloud:  '<g fill="#9CC9EE"><circle cx="16" cy="27" r="9.6"/><circle cx="26" cy="20.5" r="12.4"/>' +
+  drop:   '<path d="M24 6c8.4 10 14 16.6 14 23.4A14 14 0 0 1 10 29.4C10 22.6 15.6 16 24 6Z" fill="#1cb0f6"/>' + HL,
+  cloud:  '<g fill="#84d8ff"><circle cx="16" cy="27" r="9.6"/><circle cx="26" cy="20.5" r="12.4"/>' +
           '<circle cx="35.6" cy="27.4" r="8.6"/><rect x="10" y="25" width="28" height="13" rx="6.5"/></g>' +
           '<ellipse cx="20" cy="16" rx="5.4" ry="3.6" fill="#fff" opacity=".4" transform="rotate(-24 20 16)"/>',
-  moon:   '<path d="M31.5 7.5a18 18 0 1 0 0 33 21 21 0 0 1 0-33Z" fill="#9B6BC9"/>' +
+  moon:   '<path d="M31.5 7.5a18 18 0 1 0 0 33 21 21 0 0 1 0-33Z" fill="#9069cd"/>' +
           '<ellipse cx="16.5" cy="17" rx="4.4" ry="3.2" fill="#fff" opacity=".32" transform="rotate(-28 16.5 17)"/>',
-  cookie: '<circle cx="24" cy="25" r="16" fill="#F6C36A"/>' +
+  cookie: '<circle cx="24" cy="25" r="16" fill="#f7bd5e"/>' +
           '<g fill="#d9903a"><circle cx="18" cy="19" r="2.9"/><circle cx="30" cy="17.4" r="2.4"/>' +
           '<circle cx="26" cy="29" r="3"/><circle cx="16.6" cy="30.4" r="2.2"/><circle cx="32.4" cy="27.6" r="2"/></g>' + HL
 };
@@ -307,7 +306,7 @@ function say(t){
 }
 
 function renderStars(){
-  var one = '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 15.1 9l7 1-5 4.9 1.2 6.9L12 18.5 5.7 21.8 6.9 14.9l-5-4.9 7-1Z" fill="#F6C945"/></svg>';
+  var one = '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 15.1 9l7 1-5 4.9 1.2 6.9L12 18.5 5.7 21.8 6.9 14.9l-5-4.9 7-1Z" fill="#ffc800"/></svg>';
   $('#stars').innerHTML = one.repeat(Math.min(stars, 10)) +
     (stars > 10 ? '<span class="more">+' + (stars - 10) + '</span>' : '');
 }
@@ -399,11 +398,11 @@ function newCalc(max){
 /* ---------- 认图形 ---------- */
 const SHAPES = [
   { n:'圆形',   make:()=>`<circle cx="80" cy="80" r="70" fill="#7cc6a0"/>` },
-  { n:'正方形', make:()=>`<rect x="12" y="12" width="136" height="136" rx="8" fill="#7FB4E8"/>` },
-  { n:'三角形', make:()=>`<polygon points="80,10 152,150 8,150" fill="#E6AC6E"/>` },
-  { n:'长方形', make:()=>`<rect x="6" y="34" width="148" height="92" rx="8" fill="#B7A4E3"/>` },
-  { n:'星形',   make:()=>`<polygon points="${starPoints()}" fill="#F6C945"/>` },
-  { n:'心形',   make:()=>`<path d="M80 148 C40 114 10 88 10 60 C10 34 30 16 52 16 C66 16 76 24 80 36 C84 24 94 16 108 16 C130 16 150 34 150 60 C150 88 120 114 80 148 Z" fill="#E07E9B"/>` }
+  { n:'正方形', make:()=>`<rect x="12" y="12" width="136" height="136" rx="8" fill="#7cb8f0"/>` },
+  { n:'三角形', make:()=>`<polygon points="80,10 152,150 8,150" fill="#f0b46b"/>` },
+  { n:'长方形', make:()=>`<rect x="6" y="34" width="148" height="92" rx="8" fill="#b4a3ea"/>` },
+  { n:'星形',   make:()=>`<polygon points="${starPoints()}" fill="#f2c94c"/>` },
+  { n:'心形',   make:()=>`<path d="M80 148 C40 114 10 88 10 60 C10 34 30 16 52 16 C66 16 76 24 80 36 C84 24 94 16 108 16 C130 16 150 34 150 60 C150 88 120 114 80 148 Z" fill="#e8859b"/>` }
 ];
 function starPoints(){
   const cx = 80, cy = 84, R = 72, r = 30, pts = [];

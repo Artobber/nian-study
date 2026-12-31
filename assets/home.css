@@ -5,30 +5,30 @@
       「问候 → 今日进度 → 今日五关」，其余内容落到第二屏。
 
    配色完全对齐 abc.duolingo.com（从站点 CSS 里逐值提取）：
-     绿   #5BB36A ／ 深绿 #3C8F4D ／ 中绿 #93D39D ／ 淡绿 #DDF0DF
-     蓝   #4A90D9 ／ 深蓝 #316FB8 ／ 淡蓝 #DFECFA ／ 浅蓝 #9CC9EE
-     深蓝 #316FB8 ／ #22456F ／ 紫 #9B6BC9
-     文字 #4B4453 ／ #7A7085 ／ #A69CAE
-     线   #EFE4D2 ／ 浅底 #F6EEDF ／ 白 #fff
+     绿   #58cc02 ／ 深绿 #58a700 ／ 中绿 #a5ed6e ／ 淡绿 #d7feb9
+     蓝   #1cb0f6 ／ 深蓝 #1899d6 ／ 淡蓝 #ddf4ff ／ 浅蓝 #84d8ff
+     深蓝 #2b70c9 ／ #1453a3 ／ 紫 #9069cd
+     文字 #4b4b4b ／ #777777 ／ #afafaf
+     线   #e5e5e5 ／ 浅底 #f7f7f7 ／ 白 #fff
    只被 index.html 引用，前缀 hx- / mi-，与 duo.css / 内页完全隔离。
    ============================================================ */
 
 /* ---------- 1. 色板（全部取自 ABC） ---------- */
 :root{
-  --hx-g:#F6C945;  --hx-gd:#D9A521;  --hx-gl:#FBE08F;  --hx-gt:#FDF3D0;
-  --hx-b:#4A90D9;  --hx-bd:#316FB8;  --hx-bt:#DFECFA;  --hx-bl:#9CC9EE;
-  --hx-db:#316FB8; --hx-db2:#22456F;
-  --hx-p:#9B6BC9;  --hx-pd:#7A4CAE;  --hx-pt:#EFE4FA;
+  --hx-g:#58cc02;  --hx-gd:#58a700;  --hx-gl:#a5ed6e;  --hx-gt:#d7feb9;
+  --hx-b:#1cb0f6;  --hx-bd:#1899d6;  --hx-bt:#ddf4ff;  --hx-bl:#84d8ff;
+  --hx-db:#2b70c9; --hx-db2:#1453a3;
+  --hx-p:#9069cd;  --hx-pd:#7550b3;  --hx-pt:#ede4f9;
 
-  --hx-ink:#4B4453;
-  --hx-ink2:#7A7085;
-  --hx-ink3:#A69CAE;
-  --hx-line:#EFE4D2;
-  --hx-bg2:#F6EEDF;
+  --hx-ink:#4b4b4b;
+  --hx-ink2:#777777;
+  --hx-ink3:#afafaf;
+  --hx-line:#e5e5e5;
+  --hx-bg2:#f7f7f7;
 
-  --hx-y:#F6C945;  --hx-yd:#D9A521;
-  --hx-o:#F28C38;  --hx-od:#C9661A;
-  --hx-r:#E5534B;  --hx-rt:#FBE3DF;
+  --hx-y:#ffc800;  --hx-yd:#e5b200;
+  --hx-o:#ff9600;  --hx-od:#e08600;
+  --hx-r:#ff4b4b;  --hx-rt:#ffe4e4;
 
   --hx-r1:26px;
   --hx-r2:20px;
@@ -158,7 +158,7 @@ body{ -webkit-tap-highlight-color:transparent; }
 .hx-btn.ghost:active{ transform:translateY(4px); box-shadow:0 0 0 var(--hx-line); }
 @media (hover:hover){
   .hx-btn:hover{ filter:brightness(1.05); }
-  .hx-btn.ghost:hover{ color:var(--hx-ink); background:#FCF8F0; }
+  .hx-btn.ghost:hover{ color:var(--hx-ink); background:#fcfcfc; }
 }
 
 /* 插画簇：脚踩在圆角绿底的上边缘
@@ -319,10 +319,10 @@ body{ -webkit-tap-highlight-color:transparent; }
 }
 .hx-trophy svg{ width:16px; height:16px; color:var(--hx-yd); }
 .hx-trophy.on{
-  background:var(--hx-y); color:#6E5410;
+  background:var(--hx-y); color:#7a5c00;
   box-shadow:0 2px 0 var(--hx-yd);
 }
-.hx-trophy.on svg{ color:#6E5410; }
+.hx-trophy.on svg{ color:#7a5c00; }
 .hx-trophy:active{ transform:translateY(2px); }
 
 /* 五张关卡卡：横向铺满一整行，是孩子手指的主目标 */
@@ -372,11 +372,11 @@ body{ -webkit-tap-highlight-color:transparent; }
 
 /* 已完成：淡绿底 + 白底勾徽章 */
 .mi[data-state="done"]{
-  background:var(--hx-gt); border-color:#BDDFC2;
-  box-shadow:0 4px 0 #BDDFC2;
+  background:var(--hx-gt); border-color:#c2ee9a;
+  box-shadow:0 4px 0 #c2ee9a;
 }
 .mi[data-state="done"] .mi-name{ color:var(--hx-gd); }
-.mi[data-state="done"] .mi-meta{ color:#4E7F58; }
+.mi[data-state="done"] .mi-meta{ color:#6b9a45; }
 .mi-check{
   position:absolute; right:9px; top:9px;
   width:25px; height:25px; border-radius:50%;
@@ -393,7 +393,7 @@ body{ -webkit-tap-highlight-color:transparent; }
 @media (hover:hover){
   .mi:hover{ transform:translateY(-3px); box-shadow:0 7px 0 var(--hx-line); }
   .mi[data-state="now"]:hover{ box-shadow:0 7px 0 var(--hx-gd); }
-  .mi[data-state="done"]:hover{ box-shadow:0 7px 0 #BDDFC2; }
+  .mi[data-state="done"]:hover{ box-shadow:0 7px 0 #c2ee9a; }
 }
 
 /* ---------- 7. 下半屏：左「随时练」 + 右「学习记录」 ---------- */
@@ -457,7 +457,7 @@ body{ -webkit-tap-highlight-color:transparent; }
 .hx-card-go svg{ width:13px; height:13px; }
 .hx-card.done .hx-card-go{
   background:var(--hx-line); color:var(--hx-ink3);
-  box-shadow:0 3px 0 #E0D2B9;
+  box-shadow:0 3px 0 #d4d4d4;
 }
 .hx-card-links{ display:flex; gap:10px; flex-wrap:wrap; }
 .hx-card-links a{
@@ -469,8 +469,8 @@ body{ -webkit-tap-highlight-color:transparent; }
 .hx-bonus{
   display:grid; grid-template-columns:88px minmax(0,1fr); align-items:center;
   gap:4px; padding:10px 14px 10px 2px;
-  background:var(--hx-gt); border:2px solid #BDDFC2; border-radius:18px;
-  box-shadow:0 4px 0 #BDDFC2; cursor:pointer;
+  background:var(--hx-gt); border:2px solid #c2ee9a; border-radius:18px;
+  box-shadow:0 4px 0 #c2ee9a; cursor:pointer;
   transition:transform .13s ease, box-shadow .13s ease, background .2s;
 }
 .hx-bonus-art{ width:72px; height:72px; margin:0 auto; line-height:0; }
@@ -481,14 +481,14 @@ body{ -webkit-tap-highlight-color:transparent; }
 }
 .hx-bonus-txt span{
   display:block; margin-top:4px; font-size:10.5px; line-height:1.55;
-  color:#4E7F58; font-weight:700;
+  color:#6b9a45; font-weight:700;
 }
 .hx-bonus.on{ background:#fff; border-color:var(--hx-y); box-shadow:0 4px 0 var(--hx-yd); }
-.hx-bonus.on .hx-bonus-txt b{ color:#806110; }
-.hx-bonus.on .hx-bonus-txt span{ color:#7E6714; }
-.hx-bonus:active{ transform:translateY(3px); box-shadow:0 1px 0 #BDDFC2; }
+.hx-bonus.on .hx-bonus-txt b{ color:#9a7200; }
+.hx-bonus.on .hx-bonus-txt span{ color:#a0820a; }
+.hx-bonus:active{ transform:translateY(3px); box-shadow:0 1px 0 #c2ee9a; }
 @media (hover:hover){
-  .hx-bonus:hover{ transform:translateY(-3px); box-shadow:0 7px 0 #BDDFC2; }
+  .hx-bonus:hover{ transform:translateY(-3px); box-shadow:0 7px 0 #c2ee9a; }
   .hx-bonus.on:hover{ box-shadow:0 7px 0 var(--hx-yd); }
   .hx-card-links a:hover{ color:var(--hx-gd); border-color:var(--hx-gt); }
 }
@@ -508,9 +508,9 @@ body{ -webkit-tap-highlight-color:transparent; }
 
 /* 状态面板：淡绿底，与左侧「可点击的学习卡」区分开 —— 右边是"看"的，左边是"点"的 */
 .hx-panel{
-  background:#EFF8E9; border-radius:18px;
-  border:2px solid #BFE3C4;
-  box-shadow:0 4px 0 #BFE3C4;
+  background:#f0fce6; border-radius:18px;
+  border:2px solid #b9ec96;
+  box-shadow:0 4px 0 #b9ec96;
   padding:13px 15px 14px;
   display:flex; flex-direction:column;
 }
@@ -565,17 +565,17 @@ body{ -webkit-tap-highlight-color:transparent; }
 
 /* 窄屏：三块是各自独立的淡绿小卡，零件要跟着换色，否则灰块叠绿底发浑 */
 @media (max-width:999px){
-  .hx-panel .hx-panel-head .k{ color:#5E8A66; }
+  .hx-panel .hx-panel-head .k{ color:#7a9a5f; }
   .hx-panel .hx-kv-row{ background:#fff; }
-  .hx-panel .hx-kv-row svg{ color:#7DA585; }
-  .hx-panel .hx-wd:not(.on) .hx-wd-dot{ background:#fff; color:#6B9873; }
+  .hx-panel .hx-kv-row svg{ color:#9ab884; }
+  .hx-panel .hx-wd:not(.on) .hx-wd-dot{ background:#fff; color:#8aa874; }
   .hx-panel .hx-wd.today:not(.on) .hx-wd-dot{
     background:#fff; color:var(--hx-gd);
     box-shadow:inset 0 0 0 2.5px var(--hx-gl);
   }
-  .hx-panel .hx-wd-lbl{ color:#5E8A66; }
+  .hx-panel .hx-wd-lbl{ color:#7a9a5f; }
   .hx-panel .art-badge{
-    border-color:#CBE9CF; box-shadow:0 2px 0 #CBE9CF;
+    border-color:#c9f0a8; box-shadow:0 2px 0 #c9f0a8;
   }
 }
 
@@ -619,7 +619,7 @@ body{ -webkit-tap-highlight-color:transparent; }
 }
 .hx-pbtn:active{ transform:translateY(3px); box-shadow:0 0 0 var(--hx-bl); }
 .hx-pbtn svg{ width:16px; height:16px; }
-@media (hover:hover){ .hx-pbtn:hover{ background:#F2F8FE; } }
+@media (hover:hover){ .hx-pbtn:hover{ background:#f4fbff; } }
 
 .hx-parent-note{
   margin-top:12px; font-size:11.5px; line-height:1.8; color:var(--hx-ink3);
@@ -652,7 +652,7 @@ body{ -webkit-tap-highlight-color:transparent; }
   color:var(--hx-gd);
 }
 .hx-end-txt span{
-  display:block; margin-top:2px; font-size:11px; color:#4E7F58; line-height:1.6;
+  display:block; margin-top:2px; font-size:11px; color:#6b9a45; line-height:1.6;
 }
 .hx-end-art .eye{
   transform-box:fill-box; transform-origin:center;

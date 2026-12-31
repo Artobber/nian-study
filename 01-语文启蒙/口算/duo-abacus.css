@@ -1,7 +1,7 @@
 /* ============================================================
    口算页皮肤覆盖层 duo-abacus.css
    放在 index.css 之后加载，只换外观，不动 Vue 逻辑。
-   主色：紫 #9B6BC9（--math）
+   主色：紫 #b96cff（--math）
    布局改动：整页改成纵向 flex，题目区独立滚动，数字键盘固定贴底。
    ============================================================ */
 
@@ -22,17 +22,17 @@
 }
 
 :root{
-  --accent:#9B6BC9;
-  --accent-d:#7A4CAE;
-  --accent-t:#EFE4FA;
-  --ink:#4B4453;
-  --ink2:#7A7085;
-  --ink3:#A69CAE;
-  --line:#EFE4D2;
-  --line2:#E0D2B9;
-  --green:#5BB36A;
-  --green-d:#3C8F4D;
-  --red:#E5534B;
+  --accent:#b96cff;
+  --accent-d:#9b52de;
+  --accent-t:#f3e6ff;
+  --ink:#3c3c3c;
+  --ink2:#6f6f6f;
+  --ink3:#a8a8a8;
+  --line:#e5e5e5;
+  --line2:#d5d5d5;
+  --green:#56c22b;
+  --green-d:#479e20;
+  --red:#ff4b4b;
   --font:"Nunito","MaoKenTangYuan","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --cn:"MaoKenTangYuan","Nunito","PingFang SC","Microsoft YaHei",sans-serif;
 }
@@ -41,7 +41,7 @@
 html,body{ height:100%; }
 body{
   font-family:var(--font-cn);
-  background:#FBF6EC;
+  background:#fff;
   color:var(--ink);
   -webkit-font-smoothing:antialiased;
   overflow:hidden;
@@ -113,7 +113,7 @@ body{
 .controls button:hover{ filter:brightness(1.06); }
 .controls button:active{ transform:translateY(3px); box-shadow:0 0 0 var(--accent-d); }
 .controls button.on{
-  background:var(--accent-d); box-shadow:0 3px 0 #6E43A8;
+  background:var(--accent-d); box-shadow:0 3px 0 #7f3cc0;
 }
 
 /* ---------- 题目区 ---------- */
@@ -152,7 +152,7 @@ body{
 .problem:hover{ transform:translateY(-2px); box-shadow:0 5px 0 var(--line); }
 .problem.active{
   border-color:var(--accent);
-  background:#F8F2FC;
+  background:#fdf9ff;
   box-shadow:0 3px 0 var(--accent-t);
 }
 .answer-box{
@@ -166,18 +166,18 @@ body{
   font-family:var(--font-cn); font-weight:900;
   transition:background .2s, border-color .2s, color .2s;
 }
-.answer-box.off{ color:#B7A3CC; }
+.answer-box.off{ color:#b9a3cc; }
 .answer-box.correct,
 .correct{
-  background:#E3F2E1 !important;
+  background:#e8f8de !important;
   border:2px solid var(--green) !important;
   color:var(--green-d) !important;
 }
 .answer-box.wrong,
 .wrong{
-  background:#FBE3DF !important;
-  border:2px solid #F29B95 !important;
-  color:#CE4B44 !important;
+  background:#ffe4e4 !important;
+  border:2px solid #ff9c9c !important;
+  color:#e35b5b !important;
 }
 
 /* ---------- 数字键盘 ---------- */
@@ -209,7 +209,7 @@ body{
   display:flex; align-items:center; justify-content:center;
   transition:transform .07s, box-shadow .07s, background .15s, border-color .15s;
 }
-.number-pad button:hover{ border-color:var(--line2); background:#FBF6EC; }
+.number-pad button:hover{ border-color:var(--line2); background:#fbfbfb; }
 .number-pad button:active{
   transform:translateY(3px);
   box-shadow:0 0 0 var(--line);
@@ -217,12 +217,12 @@ body{
   border-color:var(--accent);
 }
 .number-pad button.btn-del{
-  background:#FDF2F0; border-color:#F9D5D2;
-  box-shadow:0 3px 0 #F9D5D2;
-  color:#CE4B44; font-size:22px;
+  background:#fff4f4; border-color:#ffd6d6;
+  box-shadow:0 3px 0 #ffd6d6;
+  color:#e35b5b; font-size:22px;
 }
 .number-pad button.btn-del:active{
-  transform:translateY(3px); box-shadow:0 0 0 #F9D5D2; background:#FCEDEA;
+  transform:translateY(3px); box-shadow:0 0 0 #ffd6d6; background:#ffe9e9;
 }
 .number-pad button.btn-img{
   background-color:var(--accent-t);

@@ -121,12 +121,12 @@
   }
   .ps-btn.main:hover{ filter:brightness(1.06); }
   .ps-btn.main:active{ transform:translateY(3px); box-shadow:0 0 0 var(--accent-d); }
-  .ps-btn.on{ background:var(--accent-t); border-color:#BDDFC2; color:var(--accent-d); box-shadow:0 3px 0 #BDDFC2; }
+  .ps-btn.on{ background:var(--accent-t); border-color:#c2ee9a; color:var(--accent-d); box-shadow:0 3px 0 #c2ee9a; }
   .ps-btn[disabled]{ opacity:.45; filter:grayscale(.4); }
   /* 正在朗读：按钮变暖色 + 三点跳动，孩子一眼看出「已经点上了」，不用反复点 */
   .ps-btn.playing{
-    background:var(--accent-t); border-color:#BDDFC2; color:var(--accent-d);
-    box-shadow:0 3px 0 #BDDFC2;
+    background:var(--accent-t); border-color:#c2ee9a; color:var(--accent-d);
+    box-shadow:0 3px 0 #c2ee9a;
   }
   .ps-btn.playing .say-wave{ display:inline-flex; align-items:flex-end; gap:2.5px; height:15px; }
   .ps-btn.playing .say-wave i{
@@ -141,16 +141,16 @@
   .ps-todaybar{
     display:flex; align-items:center; gap:10px; flex-wrap:wrap;
     margin-top:14px; padding:10px 14px; border-radius:14px;
-    background:#FEF5E4; color:#80603F; font-size:13px; line-height:1.7;
+    background:#FFF8EC; color:#8A6A3A; font-size:13px; line-height:1.7;
   }
-  .ps-todaybar b{ color:#6B4B2C; }
+  .ps-todaybar b{ color:#7a5522; }
   .ps-todaybar .sp{ flex:1 1 auto; }
   .ps-mini{
-    border:2px solid #F3E3B5; background:#fff; color:#80603F; cursor:pointer;
+    border:2px solid #f0dfa8; background:#fff; color:#8A6A3A; cursor:pointer;
     border-radius:999px; padding:5px 13px; font-family:var(--font-cn);
-    font-size:12.5px; letter-spacing:.4px; box-shadow:0 2px 0 #F3E3B5;
+    font-size:12.5px; letter-spacing:.4px; box-shadow:0 2px 0 #f0dfa8;
   }
-  .ps-mini:active{ transform:translateY(2px); box-shadow:0 0 0 #F3E3B5; }
+  .ps-mini:active{ transform:translateY(2px); box-shadow:0 0 0 #f0dfa8; }
 
   /* 作者网格 */
   .ps-authors{
@@ -164,7 +164,7 @@
     transition:transform .1s, box-shadow .1s, border-color .15s, background .15s;
   }
   .ps-author:hover{ transform:translateY(-2px); box-shadow:0 5px 0 var(--line); }
-  .ps-author.on{ border-color:var(--accent); background:var(--accent-t); box-shadow:0 3px 0 #BDDFC2; }
+  .ps-author.on{ border-color:var(--accent); background:var(--accent-t); box-shadow:0 3px 0 #c2ee9a; }
   .ps-author b{ font-family:var(--font-cn); font-size:15px; letter-spacing:1px; color:var(--ink); font-weight:400; }
   .ps-author span{
     font-family:var(--font-cn); font-weight:900; font-size:12px;
@@ -182,7 +182,7 @@
     transition:transform .1s, box-shadow .1s, border-color .15s;
   }
   .ps-item:hover{ transform:translateY(-2px); box-shadow:0 4px 0 var(--line); border-color:var(--line2); }
-  .ps-item.cur{ border-color:var(--accent); box-shadow:0 2px 0 #BDDFC2; background:var(--accent-t); }
+  .ps-item.cur{ border-color:var(--accent); box-shadow:0 2px 0 #c2ee9a; background:var(--accent-t); }
   .ps-item .idx{
     font-family:var(--font-cn); font-weight:900; font-size:11px; color:var(--ink3);
     background:var(--bg2); border-radius:7px; min-width:22px; height:22px;
@@ -199,9 +199,9 @@
 
   .ps-tip{
     margin-top:16px; padding:12px 16px; border-radius:14px;
-    background:#FEF5E4; color:#80603F; font-size:12.5px; line-height:1.8;
+    background:#FFF8EC; color:#8A6A3A; font-size:12.5px; line-height:1.8;
   }
-  .ps-tip b{ color:#6B4B2C; }
+  .ps-tip b{ color:#7a5522; }
 
   /* 完成后的小庆祝 */
   .ps-done{
@@ -230,7 +230,6 @@
 <meta name="apple-mobile-web-app-title" content="年年学习角">
 <script src="../../assets/pwa.js" defer></script>
 <link rel="stylesheet" href="../../assets/typo.css?v=1231">
-  <link rel="stylesheet" href="../../assets/pastelki.css?v=20261231">
 </head>
 <body class="t-cn">
 

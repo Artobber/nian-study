@@ -60,7 +60,7 @@ function listHanzi(target, val, size) {
 
 function renderFanningStrokes(target, strokes, size) {
   var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.style = `width: ${size}px; height: ${size}px; border: 1px solid #F1E8DA; margin-right: 3px`
+  svg.style = `width: ${size}px; height: ${size}px; border: 1px solid #EEE; margin-right: 3px`
   target.appendChild(svg);
   var group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   var transformData = HanziWriter.getScalingTransform(size, size);
@@ -70,8 +70,8 @@ function renderFanningStrokes(target, strokes, size) {
   strokes.forEach(function (strokePath, ind) {
     var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttributeNS(null, 'd', strokePath);
-    path.style.fill = '#6B6276';
-    if (ind === strokes.length - 1) path.style.fill = '#E5534B'; // 最后一个笔画不填充颜色（即不闭合路径
+    path.style.fill = '#555';
+    if (ind === strokes.length - 1) path.style.fill = '#ff6347'; // 最后一个笔画不填充颜色（即不闭合路径
     group.appendChild(path);
   });
 }
@@ -136,7 +136,7 @@ function dnotify(txt, time) {
     var notEle = document.createElement('div');
     notEle.id = 'dnotify'
     notEle.innerHTML = txt;
-    notEle.style = `display: flex; min-width: 330px;max-width: 40%; padding: 6px 12px 6px 12px; color:#4B4453; box-sizing: border-box; border: 1px solid #F1ECE2; 
+    notEle.style = `display: flex; min-width: 330px;max-width: 40%; padding: 6px 12px 6px 12px; color:#333; box-sizing: border-box; border: 1px solid #ebeef5; 
     position: fixed; background-color: #fff; top:10px;right:10px;z-index: 9999999; box-shadow: 0 2px 12px 0 rgba(0,0,0,.1); text-align: center;justify-content: center;
     transition: opacity .3s,transform .3s,left .3s,right .3s,top .4s,bottom .3s;  overflow: hidden;font-size: 14px;line-height: 1.4; border-radius: 8px; `
     document.body.append(notEle)
