@@ -549,7 +549,6 @@
       '<div class="hw-target" id="hwTarget"></div>' +
       '<canvas class="pen" id="penCanvas"></canvas>' +
       '</div>';
-    h += '<div class="hint">先看它是怎么写出来的，再用手指（或鼠标）照着描一遍</div>';
     h += '<div class="actions">' +
       '<button class="btn ghost" id="b-again">▶ 看笔顺</button>' +
       '<button class="btn ghost" id="b-clear">擦掉重来</button>' +
