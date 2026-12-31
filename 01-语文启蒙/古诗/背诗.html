@@ -280,12 +280,6 @@
 
   <!-- ============ 背诗 ============ -->
   <section id="panel-one">
-    <div class="ps-todaybar" id="todayBar">
-      <span id="todayTxt">今天这首</span>
-      <span class="sp"></span>
-      <button class="ps-mini" id="btnNextUndone">换下一首没背的</button>
-    </div>
-
     <div class="ps-card" id="card">
       <div class="ps-head">
         <span class="no" id="pNo">第 1 首</span>
@@ -319,11 +313,6 @@
       <div class="ps-done" id="doneMsg"></div>
     </div>
 
-    <div class="ps-tip">
-      <b>怎么用</b>：先点「听一遍」让他听两遍，再一句一句跟着念。念顺了，用「遮一半」到「全遮住」一级级试，
-      想不起来就点一下空格子，会露出那个字。整首能自己背下来，再点「我会背了」。
-      <b>一天一首就够</b>，第二天开头先把昨天那首背一遍，比学新的更有用。
-    </div>
   </section>
 
   <!-- ============ 按作者 ============ -->
@@ -348,10 +337,6 @@
       <span>按建议顺序排，短的在前</span>
     </div>
     <div class="ps-list" id="allList"></div>
-    <div class="ps-tip">
-      <b>顺序说明</b>：前 12 首都是四句的五言绝句，句子短、画面清楚，最适合刚开口的孩子。
-      孩子背顺了再往后走，不用按顺序硬来——他今天想背哪首就背哪首。
-    </div>
   </section>
 
   <p class="di-foot">
@@ -560,7 +545,7 @@ function renderPoem(){
   else if (store.done[P.t]) t = '这首 <b>' + store.done[P.t] + '</b> 背过了，可以复习一遍，或者换下一首。';
   else if (cur === firstUndone()) t = '<b>今天这首</b>：今天背完它，连续天数就 +1。';
   else t = '你在复习第 <b>' + (cur + 1) + '</b> 首。';
-  $('#todayTxt').innerHTML = t;
+  if ($('#todayTxt')) $('#todayTxt').innerHTML = t;
   $('#doneMsg').style.display = 'none';
   highlightLists();
 }
@@ -700,12 +685,15 @@ $('#btnRough').addEventListener('click', function(){
   msg.style.display = 'block';
   msg.innerHTML = '<b>记下了：这首还不熟练。</b>「' + P.t + '」标成了<b>生疏</b>，接下来几天多听几遍、再遮着背一背；背顺了重新点「我会背了」，这个标记会自动消掉。';
 });
-$('#btnNextUndone').addEventListener('click', function(){
-  cur = firstUndone(); renderPoem(); window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+if ($('#btnNextUndone')) {
+  $('#btnNextUndone').addEventListener('click', function(){
+    cur = firstUndone(); renderPoem(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
 function renderTodoBtn(){
+  var el = $('#btnNextUndone'); if (!el) return;
   var left = TOTAL - doneCount();
-  $('#btnNextUndone').textContent = left > 0 ? ('还有 ' + left + ' 首没背 · 换下一首') : '全部背完了 · 从头再来';
+  el.textContent = left > 0 ? ('还有 ' + left + ' 首没背 · 换下一首') : '全部背完了 · 从头再来';
 }
 
 /* ---------- 状态数字 ---------- */
