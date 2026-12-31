@@ -721,7 +721,6 @@
     h += '<div class="step-tag">复习 · ① 听音找字</div>';
     h += '<div class="pick-py">' + esc(it.p) + '</div>';
     h += '<div class="q-title" style="margin-top:6px">哪个字读「<span style="color:var(--primary)">' + esc(it.p) + '</span>」？</div>';
-    h += '<div class="q-sub">先听一遍，再从下面四个字里把它挑出来</div>';
     h += '<button class="q-speaker" id="b-play"><span class="ico">' + spkIco() + '</span> 再听一遍</button>';
     h += '<div class="opts">';
     opts.forEach(function (o, idx) {
