@@ -1,5 +1,5 @@
 /* 自动生成，请勿手改。改了站点文件后运行 _tools\更新发布.ps1 重新生成。 */
-self.NIAN_VERSION = '20261231-1233';
+self.NIAN_VERSION = '20261231-1240';
 self.NIAN_FILES = [
   './01-语文启蒙/古诗/背诗.html',
   './01-语文启蒙/古诗/来源与许可.txt',
@@ -138,6 +138,7 @@ self.NIAN_FILES = [
   './01-语文启蒙/data/char-strokes.js',
   './01-语文启蒙/data/char-words.js',
   './01-语文启蒙/data/characters.js',
+  './01-语文启蒙/data/unit-icons.js',
   './01-语文启蒙/img/step.webp',
   './01-语文启蒙/index.html',
   './01-语文启蒙/js/lib/vue.global.prod.min.js',

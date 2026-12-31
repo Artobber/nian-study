@@ -393,15 +393,15 @@
     box.innerHTML = '';
     UNITS.forEach(function (u, i) {
       var p = unitProgress(u);
-      var color = COLORS_BY_UNIT[u.id];
+      var icoHtml = (window.UNIT_ICON ? UNIT_ICON.svg(u.id) : esc(u.icon));
       var div = document.createElement('div');
       div.className = 'unit' + (p.got === p.total ? ' done' : '');
       div.innerHTML =
         '<div class="cnt">' + p.got + '/' + p.total + '</div>' +
-        '<div class="ico" style="background:' + color + '1F;color:' + color + '">' + esc(u.icon) + '</div>' +
+        '<div class="ico">' + icoHtml + '</div>' +
         '<div class="nm">' + esc(u.name) + '</div>' +
         '<div class="ds">' + esc(u.desc) + '</div>' +
-        '<div class="bar"><i style="width:' + (p.got / p.total * 100) + '%;background:' + color + '"></i></div>';
+        '<div class="bar"><i style="width:' + (p.got / p.total * 100) + '%"></i></div>';
       div.onclick = function () { startUnit(u); };
       box.appendChild(div);
     });
