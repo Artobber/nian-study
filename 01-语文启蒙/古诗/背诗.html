@@ -50,6 +50,10 @@
     color:var(--green-d); background:var(--green-t); border-radius:999px;
     padding:2px 10px;
   }
+  .ps-head .rough-badge{
+    display:inline-block; margin-top:7px; margin-left:6px; font-size:12px; font-weight:700;
+    color:#a86b00; background:#fff1d6; border-radius:999px; padding:2px 10px;
+  }
 
   /* 诗句：一个字一列（上拼音、下汉字），列宽取两者较宽者，自动对齐 */
   .ps-lines{
@@ -122,6 +126,10 @@
   .ps-btn.main:hover{ filter:brightness(1.06); }
   .ps-btn.main:active{ transform:translateY(3px); box-shadow:0 0 0 var(--accent-d); }
   .ps-btn.on{ background:var(--accent-t); border-color:#c2ee9a; color:var(--accent-d); box-shadow:0 3px 0 #c2ee9a; }
+  /* 「生疏」按钮：橙色调，和主按钮区分开；已标记时填成浅橙 */
+  .ps-btn.rough{ border-color:#f0c27f; color:#a86b00; background:#fffaf1; box-shadow:0 3px 0 #f0c27f; }
+  .ps-btn.rough:active{ transform:translateY(3px); box-shadow:0 0 0 #f0c27f; }
+  .ps-btn.rough.on{ background:#ffe7bd; border-color:#e3a03a; color:#8a5300; box-shadow:0 3px 0 #e3a03a; }
   .ps-btn[disabled]{ opacity:.45; filter:grayscale(.4); }
   /* 正在朗读：按钮变暖色 + 三点跳动，孩子一眼看出「已经点上了」，不用反复点 */
   .ps-btn.playing{
@@ -196,6 +204,8 @@
   }
   .ps-item .nm small{ display:block; font-size:11px; color:var(--ink3); margin-top:1px; }
   .ps-item .ck{ width:16px; height:16px; color:var(--green); flex:0 0 auto; }
+  .ps-item .rk{ font-family:var(--font-cn); font-weight:900; font-size:10.5px; color:#a86b00;
+    background:#fff1d6; border-radius:999px; padding:1px 7px; flex:0 0 auto; letter-spacing:.3px; }
 
   .ps-tip{
     margin-top:16px; padding:12px 16px; border-radius:14px;
@@ -210,6 +220,7 @@
     display:none;
   }
   .ps-done b{ font-size:15px; }
+  .ps-done.warn{ background:#FFF4E0; color:#8A5300; }
 
   @media (max-width:720px){
     .ps-stats{ grid-template-columns:1fr 1fr; }
@@ -281,6 +292,7 @@
         <h2 id="pTitle">静夜思</h2>
         <div class="meta" id="pMeta">唐 · 李白</div>
         <div class="done" id="pDone" style="display:none">✓ 已经背过</div>
+        <div class="rough-badge" id="pRough" style="display:none">● 还不熟练 · 多背几遍</div>
       </div>
 
       <div class="ps-lines" id="pLines"></div>
@@ -301,6 +313,7 @@
         </button>
         <button class="ps-btn" id="btnPy">拼音</button>
         <button class="ps-btn main" id="btnDone">我会背了</button>
+        <button class="ps-btn rough" id="btnRough">生疏</button>
       </div>
 
       <div class="ps-done" id="doneMsg"></div>
@@ -464,10 +477,11 @@ var POEMS = LIST.map(function(it, i){
 POEMS.forEach(function(p){});
 
 /* ---------- 存储 ---------- */
-var store = { done: {} };
+var store = { done: {}, rough: {} };
 try{
   var raw = localStorage.getItem(KEY);
   if (raw){ var o = JSON.parse(raw); if (o && o.done) store = o; }
+  if (!store.rough) store.rough = {};
 }catch(e){}
 function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
@@ -522,6 +536,8 @@ function renderPoem(){
   $('#pTitle').textContent = P.t;
   $('#pMeta').textContent = (P.dy ? P.dy + ' · ' : '') + P.a;
   $('#pDone').style.display = store.done[P.t] ? 'inline-block' : 'none';
+  $('#pRough').style.display = store.rough[P.t] ? 'inline-block' : 'none';
+  $('#btnRough').classList.toggle('on', !!store.rough[P.t]);
   $('#pTrans').textContent = P.short || '';
   $('#pTrans').style.display = P.short ? 'block' : 'none';
 
@@ -540,7 +556,8 @@ function renderPoem(){
   $('#btnDone').textContent = store.done[P.t] ? '再背一遍记上' : '我会背了';
 
   var t = '';
-  if (store.done[P.t]) t = '这首 <b>' + store.done[P.t] + '</b> 背过了，可以复习一遍，或者换下一首。';
+  if (store.rough[P.t]) t = '这首标了 <b>生疏</b>：多听几遍、再遮着背几次，背顺了重新点「我会背了」。';
+  else if (store.done[P.t]) t = '这首 <b>' + store.done[P.t] + '</b> 背过了，可以复习一遍，或者换下一首。';
   else if (cur === firstUndone()) t = '<b>今天这首</b>：今天背完它，连续天数就 +1。';
   else t = '你在复习第 <b>' + (cur + 1) + '</b> 首。';
   $('#todayTxt').innerHTML = t;
@@ -649,9 +666,11 @@ $('#btnDone').addEventListener('click', function(){
   var P = POEMS[cur];
   var isNew = !store.done[P.t];
   store.done[P.t] = today();
+  if (store.rough && store.rough[P.t]) delete store.rough[P.t];
   save();
   paintStats();
   var msg = $('#doneMsg');
+  msg.classList.remove('warn');
   msg.style.display = 'block';
   if (isNew){
     msg.innerHTML = '<b>记上了！</b>这是第 ' + doneCount() + ' 首，连续 ' + streak() + ' 天。' +
@@ -660,9 +679,26 @@ $('#btnDone').addEventListener('click', function(){
     msg.innerHTML = '<b>又背了一遍，很好。</b>已经背了 ' + doneCount() + ' / ' + TOTAL + ' 首。';
   }
   $('#pDone').style.display = 'inline-block';
+  $('#pRough').style.display = 'none';
+  $('#btnRough').classList.remove('on');
   renderTodoBtn();
+  renderAuthorList();
+  renderAll();
   highlightLists();
   this.textContent = '再背一遍记上';
+});
+$('#btnRough').addEventListener('click', function(){
+  var P = POEMS[cur];
+  if (!store.rough) store.rough = {};
+  store.rough[P.t] = today();
+  save();
+  renderPoem();
+  renderAll();
+  renderAuthorList();
+  var msg = $('#doneMsg');
+  msg.classList.add('warn');
+  msg.style.display = 'block';
+  msg.innerHTML = '<b>记下了：这首还不熟练。</b>「' + P.t + '」标成了<b>生疏</b>，接下来几天多听几遍、再遮着背一背；背顺了重新点「我会背了」，这个标记会自动消掉。';
 });
 $('#btnNextUndone').addEventListener('click', function(){
   cur = firstUndone(); renderPoem(); window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -707,9 +743,11 @@ function renderAuthorList(){
 }
 function itemHTML(p){
   var done = !!store.done[p.t];
+  var rough = !!(store.rough && store.rough[p.t]);
   return '<div class="ps-item' + (p.i === cur ? ' cur' : '') + '" data-i="' + p.i + '">' +
            '<span class="idx">' + (p.i + 1) + '</span>' +
            '<span class="nm"><b>' + p.t + '</b><small>' + p.a + (p.dy ? ' · ' + p.dy : '') + '</small></span>' +
+           (rough ? '<span class="rk">生疏</span>' : '') +
            (done ? '<svg class="ck" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
          '</div>';
 }
