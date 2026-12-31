@@ -293,6 +293,41 @@
     if (c) c.innerHTML = n + '<small>个</small>';
   }
 
+  /* 选项右上角的「＋ 错题本」小标签：点一下就把这个字记进错题本，不算答对也不算答错 */
+  function mkTagHtml(c) {
+    var on = !!(mistakes()[c]);
+    return '<span class="mk-tag' + (on ? ' on' : '') + '" role="button" data-mk="' + esc(c) + '">' +
+      (on ? '✓ 已在错题本' : '＋ 错题本') + '</span>';
+  }
+  function syncOptTags(root) {
+    if (!root) return;
+    var m = mistakes();
+    var tags = root.querySelectorAll('.opt .mk-tag');
+    for (var i = 0; i < tags.length; i++) {
+      var on = !!m[tags[i].getAttribute('data-mk')];
+      tags[i].classList.toggle('on', on);
+      tags[i].textContent = on ? '✓ 已在错题本' : '＋ 错题本';
+    }
+  }
+  function bindOptTags(root) {
+    if (!root) return;
+    var tags = root.querySelectorAll('.opt .mk-tag');
+    for (var i = 0; i < tags.length; i++) {
+      tags[i].addEventListener('click', function (e) {
+        e.stopPropagation();
+        e.preventDefault();
+        var c = this.getAttribute('data-mk');
+        var it = BY_CHAR[c];
+        if (!it) return;
+        var m = mistakes();
+        if (m[c]) { sfxTap(); popTip('「' + c + '」已经在错题本里啦'); return; }
+        addMistake(it);
+        sfxTap();
+        if (root.querySelectorAll) syncOptTags(root);
+        popTip('「' + c + '」已加入错题本');
+      });
+    }
+  }
   /* ================= 首页 ================= */
   var COLORS_BY_UNIT = {};
   UNITS.forEach(function (u, i) { COLORS_BY_UNIT[u.id] = UNIT_COLORS[i % UNIT_COLORS.length]; });
@@ -679,10 +714,11 @@
     h += '<div class="opts">';
     opts.forEach(function (o, idx) {
       h += '<button class="opt" data-c="' + esc(o.c) + '" data-i="' + idx + '"' +
-        (o.c === it.c ? ' data-ok="1"' : '') + '>' + esc(o.c) + '</button>';
+        (o.c === it.c ? ' data-ok="1"' : '') + '>' + esc(o.c) + mkTagHtml(o.c) + '</button>';
     });
     h += '</div></div>';
     $('learn-body').innerHTML = h;
+    bindOptTags($('learn-body'));
 
     setTimeout(function () { speak(it.c); }, 320);
     $('b-play').onclick = function () { sfxTap(); speak(it.c); };
@@ -699,6 +735,7 @@
             sfxRight();
             popTip('听对了！');
             clearMistake(it);
+            syncOptTags($('learn-body'));
             setTimeout(function () {
               if (!sess) return;
               sess.step = 'words';
@@ -710,6 +747,7 @@
             speak(it.c);
             sess.curWrong = true;
             addMistake(it);
+            syncOptTags($('learn-body'));
             setTimeout(function () { btn.classList.remove('wrong'); }, 620);
           }
         };
@@ -822,11 +860,12 @@
     h += '<div class="opts">';
     opts.forEach(function (o, idx) {
       h += '<button class="opt" data-c="' + esc(o.c) + '" data-i="' + idx + '"' +
-        (o.c === it.c ? ' data-ok="1"' : '') + '>' + esc(o.c) + '</button>';
+        (o.c === it.c ? ' data-ok="1"' : '') + '>' + esc(o.c) + mkTagHtml(o.c) + '</button>';
     });
     h += '</div>';
     h += '</div>';
     $('learn-body').innerHTML = h;
+    bindOptTags($('learn-body'));
 
     setTimeout(function () { speak(it.c); }, 320);
     $('b-play').onclick = function () { sfxTap(); speak(it.c); };
@@ -845,6 +884,7 @@
             if (sess.type === 'review') markReview(it, true);
             sess.ok++;
             clearMistake(it);
+            syncOptTags($('learn-body'));
             if (!sess.curWrong) sess.firstOk = (sess.firstOk || 0) + 1;
             setTimeout(function () { advance(); }, 720);
           } else {
@@ -854,6 +894,7 @@
             if (sess.type === 'review' && S.learned[it.c]) markReview(it, false);
             sess.curWrong = true;
             addMistake(it);
+            syncOptTags($('learn-body'));
             setTimeout(function () { btn.classList.remove('wrong'); }, 620);
           }
         };
