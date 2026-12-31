@@ -227,3 +227,4 @@ self.addEventListener('fetch', function (e) {
     })
   );
 });
+/* 版本戳: 20261231-1058（发布脚本自动写入，用来触发 iPad 识别新版本） */
