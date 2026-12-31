@@ -133,7 +133,7 @@
             <span title="一首接一首" @click="repeatPlay = !repeatPlay" :class="[repeatPlay && 'on']">连播</span>
             <input type="text" v-show="showList" v-model="keyword" placeholder="搜诗名或作者" />
             <!-- <input type="range" min="0" max="100" v-show="!showList" v-model="rangVal" /> -->
-             <audio src="" v-show="!showList" controls id="audio-item"></audio>
+             <audio v-show="!showList" controls id="audio-item"></audio>
         </div>
     </div>
 

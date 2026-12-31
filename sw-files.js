@@ -1,5 +1,5 @@
 /* 自动生成，请勿手改。改了站点文件后运行 _tools\更新发布.ps1 重新生成。 */
-self.NIAN_VERSION = '20261231-1321';
+self.NIAN_VERSION = '20261231-1331';
 self.NIAN_FILES = [
   './01-语文启蒙/古诗/背诗.html',
   './01-语文启蒙/古诗/来源与许可.txt',
@@ -153,7 +153,6 @@ self.NIAN_FILES = [
   './02-英语启蒙/自然拼读/admin.html',
   './02-英语启蒙/自然拼读/css/style.css',
   './02-英语启蒙/自然拼读/data/generated-words.json',
-  './02-英语启蒙/自然拼读/data/rules-master.before-enrich.json',
   './02-英语启蒙/自然拼读/data/rules-master.js',
   './02-英语启蒙/自然拼读/data/rules-master.json',
   './02-英语启蒙/自然拼读/duo-phonics.css',
