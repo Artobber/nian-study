@@ -514,6 +514,19 @@
       '</svg>';
   }
 
+  /* 绿色拼音卡（拼音启蒙入口用）：亮绿卡片 + 白色拼音字母 ā + 后面斜靠一张深绿卡，加一点金色星光 */
+  function objPinyin() {
+    return '<svg viewBox="0 0 120 120" aria-hidden="true" preserveAspectRatio="xMidYMid meet">' +
+      '<g transform="rotate(-13 47 60)">' +
+        '<rect x="14" y="27" width="60" height="66" rx="13" fill="' + ACCD + '" opacity=".55"/>' +
+        '<rect x="27" y="17" width="60" height="66" rx="13" fill="#fff" opacity=".9"/>' +
+      '</g>' +
+      '<rect x="38" y="22" width="64" height="76" rx="15" fill="' + ACC + '"/>' +
+      '<path d="M90 22h1a11 11 0 0 1 11 11v54a11 11 0 0 1-11 11h-1V22Z" fill="' + ACCD + '" opacity=".3"/>' +
+      '<text x="69" y="79" text-anchor="middle" font-family="MaoKenTangYuan, Nunito, sans-serif" font-size="52" font-weight="700" fill="#fff">ā</text>' +
+      sp(101, 20, .85, GOLD) +
+      '</svg>';
+  }
   /* 绿色小本子（错题本入口用）：绿封面 + 白标签 + 金书签，和书堆/气泡/铅笔同一套画法 */
   function objNotebook() {
     return '<svg viewBox="0 0 120 120" aria-hidden="true" preserveAspectRatio="xMidYMid meet">' +
@@ -748,6 +761,7 @@
       case 'obj-spark': return objSpark();
       case 'obj-bubble': return objBubble();
       case 'obj-notebook': return objNotebook();
+      case 'obj-pinyin': return objPinyin();
       case 'hero-cn': return heroCn();
       case 'hero-math': return heroMath();
       case 'hero-en': return heroEn();
